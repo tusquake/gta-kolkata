@@ -7,6 +7,19 @@ browser, Fastify + PostgreSQL for saves and leaderboards, everything runs with D
 
 All characters, art and story are original. No Rockstar assets, brand logos or real people.
 
+## Screenshots
+
+Taken from the running game in headless Chromium (`make shots`).
+
+| | |
+|---|---|
+| ![A Kolkata street by day](docs/screenshots/street-day.png) **Street by day** | ![Golden hour on the road](docs/screenshots/street-golden.png) **Golden hour** |
+| ![A Durga Puja pandal with fairy lights and the idol](docs/screenshots/pandal-street.png) **A roadside Durga Puja pandal you can walk into** | ![The big Puja pandal district at night](docs/screenshots/puja-night.png) **Puja district at night** |
+| ![Victoria Memorial with a mission marker](docs/screenshots/victoria.png) **Victoria Memorial, with a mission start** | ![Vehicles parked near the start](docs/screenshots/vehicle-lot.png) **Vehicles to drive** |
+| ![A street at night](docs/screenshots/street-night.png) **Night street** | ![The expanded HUD](docs/screenshots/hud-expanded.png) **Expanded HUD (Tab)** |
+
+The card at the top is the guide: it tells you what to do next and points an arrow at the goal.
+
 ## Quick start
 
 Requires Docker with Compose v2. No Node install needed.

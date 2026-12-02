@@ -18,6 +18,7 @@ const SCENES = [
   { name: 'bridge-day', hour: 15, weather: 'clear', at: [150, 60], yaw: -1.0, pitch: 0.05 },
   { name: 'vehicle-lot', hour: 15, weather: 'clear', at: [57, 30], yaw: 0.2, pitch: 0.2 },
   { name: 'victoria', hour: 16.5, weather: 'clear', at: [212, 172], yaw: 0, pitch: 0.12 },
+  { name: 'pandal-street', hour: 18.9, weather: 'clear', at: [263, 186], yaw: 0, pitch: 0.1 },
   { name: 'puja-night', hour: 20, weather: 'clear', at: [115, 215], yaw: 0, pitch: 0.12 },
 ];
 
