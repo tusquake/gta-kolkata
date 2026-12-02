@@ -1,0 +1,2183 @@
+[
+  {
+    "id": "greet-ki-holo-dada",
+    "category": "greeting",
+    "bengaliScript": "কী হলো দাদা?",
+    "romanised": "Ki holo dada?",
+    "englishMeaning": "What happened, brother?",
+    "context": "player-near-npc",
+    "reviewed": false
+  },
+  {
+    "id": "greet-nomoshkar",
+    "category": "greeting",
+    "bengaliScript": "নমস্কার! কেমন আছেন?",
+    "romanised": "Nomoshkar! Kemon achhen?",
+    "englishMeaning": "Greetings! How are you?",
+    "context": "player-near-npc",
+    "reviewed": false
+  },
+  {
+    "id": "greet-ki-khobor",
+    "category": "greeting",
+    "bengaliScript": "কী খবর? সব ভালো তো?",
+    "romanised": "Ki khobor? Shob bhalo to?",
+    "englishMeaning": "What's the news? All well, I hope?",
+    "context": "player-near-npc",
+    "reviewed": false
+  },
+  {
+    "id": "greet-ei-je-bhai",
+    "category": "greeting",
+    "bengaliScript": "এই যে ভাই, একটু শুনবেন?",
+    "romanised": "Ei je bhai, ektu shunben?",
+    "englishMeaning": "Excuse me, brother, could you listen for a moment?",
+    "context": "player-near-npc",
+    "reviewed": false
+  },
+  {
+    "id": "greet-bhalo-thakben",
+    "category": "greeting",
+    "bengaliScript": "ভালো থাকবেন!",
+    "romanised": "Bhalo thakben!",
+    "englishMeaning": "Take care!",
+    "context": "player-leaves-npc",
+    "reviewed": false
+  },
+  {
+    "id": "taxi-kothay-jaben",
+    "category": "taxi-haggling",
+    "bengaliScript": "কোথায় যাবেন দাদা?",
+    "romanised": "Kothay jaben dada?",
+    "englishMeaning": "Where are you headed, brother?",
+    "context": "taxi-hail",
+    "reviewed": false
+  },
+  {
+    "id": "taxi-meter-e-jabo",
+    "category": "taxi-haggling",
+    "bengaliScript": "মিটারে যাব, চিন্তা নেই।",
+    "romanised": "Mitare jabo, chinta nei.",
+    "englishMeaning": "I'll go by the meter, no worries.",
+    "context": "taxi-fare-offer",
+    "reviewed": false
+  },
+  {
+    "id": "taxi-ektu-beshi",
+    "category": "taxi-haggling",
+    "bengaliScript": "ভাড়াটা একটু বেশি হয়ে যাচ্ছে না?",
+    "romanised": "Bharata ektu beshi hoye jachhe na?",
+    "englishMeaning": "Isn't the fare getting a bit high?",
+    "context": "taxi-fare-offer",
+    "reviewed": false
+  },
+  {
+    "id": "taxi-aar-kom-hobe-na",
+    "category": "taxi-haggling",
+    "bengaliScript": "আর কম হবে না দাদা, তেলের দাম জানেন তো?",
+    "romanised": "Aar kom hobe na dada, teler dam janen to?",
+    "englishMeaning": "It can't go any lower, brother. You know the price of fuel, right?",
+    "context": "taxi-fare-offer",
+    "reviewed": false
+  },
+  {
+    "id": "taxi-shotti-bolchi",
+    "category": "taxi-haggling",
+    "bengaliScript": "সত্যি বলছি!",
+    "romanised": "Shotti bolchi!",
+    "englishMeaning": "I'm telling you the truth!",
+    "context": "taxi-fare-offer",
+    "reviewed": false
+  },
+  {
+    "id": "taxi-aste-aste",
+    "category": "taxi-haggling",
+    "bengaliScript": "আস্তে আস্তে চালাও!",
+    "romanised": "Aste aste chalao!",
+    "englishMeaning": "Drive slowly, please!",
+    "context": "ride-fast",
+    "reviewed": false
+  },
+  {
+    "id": "taxi-uthe-poren",
+    "category": "taxi-haggling",
+    "bengaliScript": "উঠে পড়ুন, দেরি হয়ে যাবে!",
+    "romanised": "Uthe porun, deri hoye jabe!",
+    "englishMeaning": "Hop in, we'll be late!",
+    "context": "ride-start",
+    "reviewed": false
+  },
+  {
+    "id": "taxi-eshe-gechhi",
+    "category": "taxi-haggling",
+    "bengaliScript": "এসে গেছি, নামুন দাদা।",
+    "romanised": "Eshe gechhi, namun dada.",
+    "englishMeaning": "We've arrived, brother. Please get down.",
+    "context": "ride-end",
+    "reviewed": false
+  },
+  {
+    "id": "taxi-khuchro",
+    "category": "taxi-haggling",
+    "bengaliScript": "খুচরো আছে তো?",
+    "romanised": "Khuchro achhe to?",
+    "englishMeaning": "You have some change, right?",
+    "context": "ride-end",
+    "reviewed": false
+  },
+  {
+    "id": "traffic-ki-jhamela",
+    "category": "traffic-reaction",
+    "bengaliScript": "কী ঝামেলা!",
+    "romanised": "Ki jhamela!",
+    "englishMeaning": "What a hassle!",
+    "context": "chaos-high",
+    "reviewed": false
+  },
+  {
+    "id": "traffic-ki-jam",
+    "category": "traffic-reaction",
+    "bengaliScript": "আজ রাস্তায় কী জ্যাম!",
+    "romanised": "Aaj rastay ki jam!",
+    "englishMeaning": "What a traffic jam on the road today!",
+    "context": "traffic-jam",
+    "reviewed": false
+  },
+  {
+    "id": "traffic-oto-horn",
+    "category": "traffic-reaction",
+    "bengaliScript": "অত হর্ন বাজাচ্ছ কেন? একটু ধৈর্য ধরো!",
+    "romanised": "Oto horn bajachho keno? Ektu dhairjo dharo!",
+    "englishMeaning": "Why honk so much? Have a little patience!",
+    "context": "horn-honked",
+    "reviewed": false
+  },
+  {
+    "id": "traffic-are-baba",
+    "category": "traffic-reaction",
+    "bengaliScript": "আরে বাবা, সবাই তো যাবে!",
+    "romanised": "Are baba, shobai to jabe!",
+    "englishMeaning": "Oh dear, everybody will get through!",
+    "context": "horn-honked",
+    "reviewed": false
+  },
+  {
+    "id": "traffic-bap-re",
+    "category": "traffic-reaction",
+    "bengaliScript": "বাপ রে! একটুর জন্য বেঁচে গেলাম!",
+    "romanised": "Bap re! Ektur jonno benche gelam!",
+    "englishMeaning": "Goodness! That was a close one!",
+    "context": "near-miss",
+    "reviewed": false
+  },
+  {
+    "id": "traffic-dekhe-chalao",
+    "category": "traffic-reaction",
+    "bengaliScript": "দেখে চালাও, ভাই!",
+    "romanised": "Dekhe chalao, bhai!",
+    "englishMeaning": "Drive carefully, brother!",
+    "context": "near-miss",
+    "reviewed": false
+  },
+  {
+    "id": "traffic-hoichoi",
+    "category": "traffic-reaction",
+    "bengaliScript": "এ তো পুরো হইচই কাণ্ড!",
+    "romanised": "E to puro hoichoi kando!",
+    "englishMeaning": "This is total commotion!",
+    "context": "chaos-high",
+    "reviewed": false
+  },
+  {
+    "id": "shop-ektu-cha",
+    "category": "shopkeeper",
+    "bengaliScript": "একটু চা খাবে?",
+    "romanised": "Ektu cha khabe?",
+    "englishMeaning": "Will you have some tea?",
+    "context": "near-chai-stall",
+    "reviewed": false
+  },
+  {
+    "id": "shop-bharer-cha",
+    "category": "shopkeeper",
+    "bengaliScript": "ভাঁড়ের চা, গরম গরম!",
+    "romanised": "Bharer cha, gorom gorom!",
+    "englishMeaning": "Clay-cup tea, piping hot!",
+    "context": "near-chai-stall",
+    "reviewed": false
+  },
+  {
+    "id": "shop-adda",
+    "category": "shopkeeper",
+    "bengaliScript": "বসুন, একটু আড্ডা দিয়ে যান!",
+    "romanised": "Boshun, ektu adda diye jan!",
+    "englishMeaning": "Sit down and chat a while before you go!",
+    "context": "near-chai-stall",
+    "reviewed": false
+  },
+  {
+    "id": "shop-mishti-mukh",
+    "category": "shopkeeper",
+    "bengaliScript": "মিষ্টি মুখ করে যান!",
+    "romanised": "Mishti mukh kore jan!",
+    "englishMeaning": "Have something sweet before you go!",
+    "context": "near-sweet-shop",
+    "reviewed": false
+  },
+  {
+    "id": "shop-rosogolla",
+    "category": "shopkeeper",
+    "bengaliScript": "রসগোল্লা নেবেন? একদম টাটকা!",
+    "romanised": "Rosogolla neben? Ekdom tatka!",
+    "englishMeaning": "Will you take some rosogolla? Perfectly fresh!",
+    "context": "near-sweet-shop",
+    "reviewed": false
+  },
+  {
+    "id": "shop-phuchka",
+    "category": "shopkeeper",
+    "bengaliScript": "ফুচকা খাবে? ঝাল, টক, মিষ্টি সব আছে!",
+    "romanised": "Phuchka khabe? Jhal, tok, mishti shob achhe!",
+    "englishMeaning": "Want some phuchka? Spicy, tangy and sweet, we have it all!",
+    "context": "near-phuchka-stall",
+    "reviewed": false
+  },
+  {
+    "id": "shop-dam-niye",
+    "category": "shopkeeper",
+    "bengaliScript": "দাম নিয়ে চিন্তা করবেন না, ভালো জিনিস দেব।",
+    "romanised": "Dam niye chinta korben na, bhalo jinish debo.",
+    "englishMeaning": "Don't worry about the price, I'll give you good stuff.",
+    "context": "near-shop",
+    "reviewed": false
+  },
+  {
+    "id": "mission-cholo-kaje",
+    "category": "mission",
+    "bengaliScript": "চলো, কাজে নামা যাক!",
+    "romanised": "Cholo, kaje nama jak!",
+    "englishMeaning": "Come on, let's get to work!",
+    "context": "mission-start",
+    "reviewed": false
+  },
+  {
+    "id": "mission-tomakei",
+    "category": "mission",
+    "bengaliScript": "এই কাজটা তোমাকেই করতে হবে!",
+    "romanised": "Ei kajta tomakei korte hobe!",
+    "englishMeaning": "You are the one who has to do this job!",
+    "context": "mission-start",
+    "reviewed": false
+  },
+  {
+    "id": "mission-darun",
+    "category": "mission",
+    "bengaliScript": "দারুণ! কাজ শেষ!",
+    "romanised": "Darun! Kaj shesh!",
+    "englishMeaning": "Fantastic! Job done!",
+    "context": "mission-complete",
+    "reviewed": false
+  },
+  {
+    "id": "mission-paka-haat",
+    "category": "mission",
+    "bengaliScript": "বাহ্, একদম পাকা হাত!",
+    "romanised": "Bah, ekdom paka haat!",
+    "englishMeaning": "Wow, a truly skilled hand!",
+    "context": "mission-complete",
+    "reviewed": false
+  },
+  {
+    "id": "mission-abar-chesta",
+    "category": "mission",
+    "bengaliScript": "কোনো ব্যাপার না, আবার চেষ্টা করো!",
+    "romanised": "Kono byapar na, abar chesta koro!",
+    "englishMeaning": "No problem, try again!",
+    "context": "mission-fail",
+    "reviewed": false
+  },
+  {
+    "id": "mission-bamdike",
+    "category": "mission",
+    "bengaliScript": "সামনের মোড়ে বাঁদিকে ঘোরো!",
+    "romanised": "Samner more bamdike ghoro!",
+    "englishMeaning": "Turn left at the next corner!",
+    "context": "mission-hint",
+    "reviewed": false
+  },
+  {
+    "id": "festival-joy-maa-durga",
+    "category": "festival",
+    "bengaliScript": "জয় মা দুর্গা!",
+    "romanised": "Joy Maa Durga!",
+    "englishMeaning": "Victory to Mother Durga!",
+    "context": "durga-puja",
+    "reviewed": false
+  },
+  {
+    "id": "festival-shubho-pujo",
+    "category": "festival",
+    "bengaliScript": "শুভ পুজো!",
+    "romanised": "Shubho Pujo!",
+    "englishMeaning": "Happy Puja!",
+    "context": "durga-puja",
+    "reviewed": false
+  },
+  {
+    "id": "festival-dhak",
+    "category": "festival",
+    "bengaliScript": "ঢাক বাজছে, পুজো এসে গেল!",
+    "romanised": "Dhak bajchhe, pujo eshe gelo!",
+    "englishMeaning": "The dhak is playing, Puja has arrived!",
+    "context": "durga-puja",
+    "reviewed": false
+  },
+  {
+    "id": "festival-pandal",
+    "category": "festival",
+    "bengaliScript": "চলো, প্যান্ডেল ঘুরে আসি!",
+    "romanised": "Cholo, pandal ghure ashi!",
+    "englishMeaning": "Come on, let's go around the pandals!",
+    "context": "durga-puja",
+    "reviewed": false
+  },
+  {
+    "id": "festival-bhog",
+    "category": "festival",
+    "bengaliScript": "ভোগ খেয়ে যেও কিন্তু!",
+    "romanised": "Bhog kheye yeyo kintu!",
+    "englishMeaning": "Do stay and have the bhog!",
+    "context": "durga-puja",
+    "reviewed": false
+  },
+  {
+    "id": "festival-noboborsho",
+    "category": "festival",
+    "bengaliScript": "শুভ নববর্ষ!",
+    "romanised": "Shubho Noboborsho!",
+    "englishMeaning": "Happy Bengali New Year!",
+    "context": "poila-boishakh",
+    "reviewed": false
+  },
+  {
+    "id": "festival-dipaboli",
+    "category": "festival",
+    "bengaliScript": "শুভ দীপাবলি!",
+    "romanised": "Shubho Dipaboli!",
+    "englishMeaning": "Happy Diwali!",
+    "context": "kali-puja",
+    "reviewed": false
+  },
+  {
+    "id": "police-thamun",
+    "category": "police-chase",
+    "bengaliScript": "এই এই, একটু থামুন তো!",
+    "romanised": "Ei ei, ektu thamun to!",
+    "englishMeaning": "Hey hey, please stop for a moment!",
+    "context": "police-chase",
+    "reviewed": false
+  },
+  {
+    "id": "police-whistle",
+    "category": "police-chase",
+    "bengaliScript": "হুইসেল বাজছে, সাবধান!",
+    "romanised": "Huishel bajchhe, shabdhan!",
+    "englishMeaning": "The whistle is blowing, be careful!",
+    "context": "police-chase",
+    "reviewed": false
+  },
+  {
+    "id": "police-niyom",
+    "category": "police-chase",
+    "bengaliScript": "নিয়ম মেনে চললে সবারই ভালো!",
+    "romanised": "Niyom mene cholle shobarei bhalo!",
+    "englishMeaning": "Following the rules is good for everyone!",
+    "context": "police-chase",
+    "reviewed": false
+  },
+  {
+    "id": "police-eto-tara",
+    "category": "police-chase",
+    "bengaliScript": "আরে, এত তাড়া কীসের?",
+    "romanised": "Are, eto tara kisher?",
+    "englishMeaning": "Oh, what's the big hurry?",
+    "context": "police-chase",
+    "reviewed": false
+  },
+  {
+    "id": "rain-brishti-namlo",
+    "category": "rain",
+    "bengaliScript": "বৃষ্টি নামল, ছাতা কোথায়?",
+    "romanised": "Brishti namlo, chhata kothay?",
+    "englishMeaning": "It has started raining, where is the umbrella?",
+    "context": "rain-start",
+    "reviewed": false
+  },
+  {
+    "id": "rain-ki-shundor",
+    "category": "rain",
+    "bengaliScript": "আহা, কী সুন্দর বৃষ্টি!",
+    "romanised": "Aha, ki shundor brishti!",
+    "englishMeaning": "Ah, what lovely rain!",
+    "context": "rain-start",
+    "reviewed": false
+  },
+  {
+    "id": "rain-khichuri-ilish",
+    "category": "rain",
+    "bengaliScript": "বর্ষায় খিচুড়ি আর ইলিশ, জমে যাবে!",
+    "romanised": "Borshay khichuri ar ilish, jome jabe!",
+    "englishMeaning": "Khichuri and hilsa in the monsoon, what a treat!",
+    "context": "rain-heavy",
+    "reviewed": false
+  },
+  {
+    "id": "rain-jol-jome",
+    "category": "rain",
+    "bengaliScript": "রাস্তায় জল জমে গেছে, সাবধানে!",
+    "romanised": "Rastay jol jome gechhe, shabdhane!",
+    "englishMeaning": "Water has collected on the road, be careful!",
+    "context": "rain-heavy",
+    "reviewed": false
+  },
+  {
+    "id": "ped-abohawa",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "আজ আবহাওয়াটা বেশ ভালো, তাই না?",
+    "romanised": "Aaj abohawata besh bhalo, tai na?",
+    "englishMeaning": "The weather is quite nice today, isn't it?",
+    "context": "pedestrian-idle",
+    "reviewed": false
+  },
+  {
+    "id": "ped-moydane",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "চলো, ময়দানে একটু হাঁটি।",
+    "romanised": "Cholo, moydane ektu hati.",
+    "englishMeaning": "Come on, let's take a little walk at the Maidan.",
+    "context": "pedestrian-idle",
+    "reviewed": false
+  },
+  {
+    "id": "ped-football",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "ফুটবল নিয়ে তোমার কী মত?",
+    "romanised": "Football niye tomar ki moto?",
+    "englishMeaning": "What's your take on football?",
+    "context": "pedestrian-idle",
+    "reviewed": false
+  },
+  {
+    "id": "ped-howrah-bridge",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "ভাই, হাওড়া ব্রিজ কোন দিকে?",
+    "romanised": "Bhai, Howrah Bridge kon dike?",
+    "englishMeaning": "Brother, which way is Howrah Bridge?",
+    "context": "pedestrian-idle",
+    "reviewed": false
+  },
+  {
+    "id": "time-morning-suprobhat",
+    "category": "greeting",
+    "bengaliScript": "সুপ্রভাত! চা খেয়েছেন?",
+    "romanised": "Suprobhat! Cha kheyechhen?",
+    "englishMeaning": "Good morning! Have you had your tea?",
+    "context": "greet-morning",
+    "reviewed": false
+  },
+  {
+    "id": "time-morning-shokal",
+    "category": "greeting",
+    "bengaliScript": "শুভ সকাল! আজকের দিনটা ভালো কাটুক।",
+    "romanised": "Shubho shokal! Aajker dinta bhalo katuk.",
+    "englishMeaning": "Good morning! May your day go well.",
+    "context": "greet-morning",
+    "reviewed": false
+  },
+  {
+    "id": "time-afternoon-dupur",
+    "category": "greeting",
+    "bengaliScript": "দুপুরে খেয়েছ তো? না খেয়ে ঘুরো না।",
+    "romanised": "Dupure kheyecho to? Na kheye ghuro na.",
+    "englishMeaning": "Have you had lunch? Do not wander around hungry.",
+    "context": "greet-afternoon",
+    "reviewed": false
+  },
+  {
+    "id": "time-afternoon-bhat-ghum",
+    "category": "greeting",
+    "bengaliScript": "শুভ অপরাহ্ন! ভাতঘুম আসছে নাকি?",
+    "romanised": "Shubho oporahno! Bhatghum aschhe naki?",
+    "englishMeaning": "Good afternoon! Feeling the after-lunch nap coming on?",
+    "context": "greet-afternoon",
+    "reviewed": false
+  },
+  {
+    "id": "time-evening-shondhya",
+    "category": "greeting",
+    "bengaliScript": "শুভ সন্ধ্যা! চলো, একটু আড্ডা হোক।",
+    "romanised": "Shubho shondhya! Cholo, ektu adda hok.",
+    "englishMeaning": "Good evening! Come on, let us have a little adda.",
+    "context": "greet-evening",
+    "reviewed": false
+  },
+  {
+    "id": "time-evening-shankho",
+    "category": "greeting",
+    "bengaliScript": "সন্ধে হলো, শাঁখ বাজছে, কী সুন্দর!",
+    "romanised": "Shondhe holo, shankh bajchhe, ki shundor!",
+    "englishMeaning": "Evening has come, conch shells are sounding, how lovely!",
+    "context": "greet-evening",
+    "reviewed": false
+  },
+  {
+    "id": "time-night-ratri",
+    "category": "greeting",
+    "bengaliScript": "শুভ রাত্রি, ভালো থেকো!",
+    "romanised": "Shubho ratri, bhalo theko!",
+    "englishMeaning": "Good night, take care!",
+    "context": "greet-night",
+    "reviewed": false
+  },
+  {
+    "id": "time-night-bari",
+    "category": "greeting",
+    "bengaliScript": "রাত হলো, এবার বাড়ি ফেরো।",
+    "romanised": "Raat holo, ebar bari phero.",
+    "englishMeaning": "It is late, head home now.",
+    "context": "greet-night",
+    "reviewed": false
+  },
+  {
+    "id": "fam-thakuma-1",
+    "category": "family",
+    "bengaliScript": "দাদুভাই, খেয়েছিস?",
+    "romanised": "Dadubhai, kheyechhish?",
+    "englishMeaning": "Dear one, have you eaten?",
+    "context": "chat-thakuma",
+    "speaker": "thakuma",
+    "reviewed": false
+  },
+  {
+    "id": "fam-thakuma-2",
+    "category": "family",
+    "bengaliScript": "আয়, কাছে এসে বোস। একটু মিষ্টি খা।",
+    "romanised": "Aay, kachhe eshe bosh. Ektu mishti kha.",
+    "englishMeaning": "Come, sit close to me. Have a little sweet.",
+    "context": "chat-thakuma",
+    "speaker": "thakuma",
+    "reviewed": false
+  },
+  {
+    "id": "fam-thakuma-3",
+    "category": "family",
+    "bengaliScript": "সাবধানে যাস, রাস্তায় গাড়ি-ঘোড়া অনেক।",
+    "romanised": "Shabdhane jash, rastay gari-ghora onek.",
+    "englishMeaning": "Go carefully, there is a lot of traffic on the road.",
+    "context": "chat-thakuma",
+    "speaker": "thakuma",
+    "reviewed": false
+  },
+  {
+    "id": "fam-thakuma-4",
+    "category": "family",
+    "bengaliScript": "ছাতাটা নিয়ে যা, মেঘ করেছে।",
+    "romanised": "Chhatata niye ja, megh korechhe.",
+    "englishMeaning": "Take the umbrella, clouds are gathering.",
+    "context": "chat-thakuma",
+    "speaker": "thakuma",
+    "reviewed": false
+  },
+  {
+    "id": "fam-thakuma-5",
+    "category": "family",
+    "bengaliScript": "ঠাকুরের আশীর্বাদ সঙ্গে থাকুক।",
+    "romanised": "Thakurer ashirbad shonge thakuk.",
+    "englishMeaning": "May God's blessing be with you.",
+    "context": "chat-thakuma",
+    "speaker": "thakuma",
+    "reviewed": false
+  },
+  {
+    "id": "fam-pishi-1",
+    "category": "family",
+    "bengaliScript": "ওমা, কত বড়ো হয়ে গেছিস!",
+    "romanised": "Oma, koto boro hoye gechhish!",
+    "englishMeaning": "Oh my, how much you have grown!",
+    "context": "chat-pishi",
+    "speaker": "pishi",
+    "reviewed": false
+  },
+  {
+    "id": "fam-pishi-2",
+    "category": "family",
+    "bengaliScript": "আজ তোর জন্য লুচি আর আলুর দম করেছি।",
+    "romanised": "Aaj tor jonno luchi ar alur dom korechhi.",
+    "englishMeaning": "I made luchi and aloor dom for you today.",
+    "context": "chat-pishi",
+    "speaker": "pishi",
+    "reviewed": false
+  },
+  {
+    "id": "fam-pishi-3",
+    "category": "family",
+    "bengaliScript": "পড়াশোনা কেমন চলছে রে?",
+    "romanised": "Porashona kemon cholchhe re?",
+    "englishMeaning": "How are your studies going?",
+    "context": "chat-pishi",
+    "speaker": "pishi",
+    "reviewed": false
+  },
+  {
+    "id": "fam-pishi-4",
+    "category": "family",
+    "bengaliScript": "আর একটু মাছ নে, ভালো ইলিশ এনেছি।",
+    "romanised": "Aar ektu machh ne, bhalo ilish enechhi.",
+    "englishMeaning": "Take a little more fish, I brought good hilsa.",
+    "context": "chat-pishi",
+    "speaker": "pishi",
+    "reviewed": false
+  },
+  {
+    "id": "chr-taxi-dada-1",
+    "category": "character-chat",
+    "bengaliScript": "উঠুন দাদা, শহরটা ঘুরিয়ে দেখাই!",
+    "romanised": "Uthun dada, shohorta ghuriye dekhai!",
+    "englishMeaning": "Hop in, brother, let me show you the city!",
+    "context": "chat-taxi-dada",
+    "speaker": "taxi-dada",
+    "reviewed": false
+  },
+  {
+    "id": "chr-taxi-dada-2",
+    "category": "character-chat",
+    "bengaliScript": "এই শহরের প্রতিটা গলি আমার চেনা।",
+    "romanised": "Ei shohorer protita goli amar chena.",
+    "englishMeaning": "I know every lane of this city.",
+    "context": "chat-taxi-dada",
+    "speaker": "taxi-dada",
+    "reviewed": false
+  },
+  {
+    "id": "chr-taxi-dada-3",
+    "category": "character-chat",
+    "bengaliScript": "হলুদ ট্যাক্সি মানেই কলকাতা, বুঝলেন?",
+    "romanised": "Holud taxi manei Kolkata, bujhlen?",
+    "englishMeaning": "Yellow taxi means Kolkata, you see?",
+    "context": "chat-taxi-dada",
+    "speaker": "taxi-dada",
+    "reviewed": false
+  },
+  {
+    "id": "chr-taxi-dada-4",
+    "category": "character-chat",
+    "bengaliScript": "মিটার ঠিকই চলছে, দেখে নিন।",
+    "romanised": "Mitar thik-i cholchhe, dekhe nin.",
+    "englishMeaning": "The meter is running fine, see for yourself.",
+    "context": "chat-taxi-dada",
+    "speaker": "taxi-dada",
+    "reviewed": false
+  },
+  {
+    "id": "chr-chawala-kaku-1",
+    "category": "character-chat",
+    "bengaliScript": "কী গো, আজ চিনি কম না বেশি?",
+    "romanised": "Ki go, aaj chini kom na beshi?",
+    "englishMeaning": "So, less sugar or more today?",
+    "context": "chat-chawala-kaku",
+    "speaker": "chawala-kaku",
+    "reviewed": false
+  },
+  {
+    "id": "chr-chawala-kaku-2",
+    "category": "character-chat",
+    "bengaliScript": "ভাঁড়ে চা না খেলে কলকাতা খাওয়াই হয় না!",
+    "romanised": "Bhare cha na khele Kolkata khawa-i hoy na!",
+    "englishMeaning": "You have not really tasted Kolkata without tea in a bhar!",
+    "context": "chat-chawala-kaku",
+    "speaker": "chawala-kaku",
+    "reviewed": false
+  },
+  {
+    "id": "chr-chawala-kaku-3",
+    "category": "character-chat",
+    "bengaliScript": "বসো বসো, বিস্কুটও আছে।",
+    "romanised": "Boso boso, biskut-o achhe.",
+    "englishMeaning": "Sit, sit, there are biscuits too.",
+    "context": "chat-chawala-kaku",
+    "speaker": "chawala-kaku",
+    "reviewed": false
+  },
+  {
+    "id": "chr-chawala-kaku-4",
+    "category": "character-chat",
+    "bengaliScript": "আজ নগদ, কাল ধার!",
+    "romanised": "Aaj nogod, kal dhar!",
+    "englishMeaning": "Cash today, credit tomorrow!",
+    "context": "chat-chawala-kaku",
+    "speaker": "chawala-kaku",
+    "reviewed": false
+  },
+  {
+    "id": "chr-college-friend-1",
+    "category": "character-chat",
+    "bengaliScript": "আরে! কতদিন পর! চল, কফি হাউসে যাই।",
+    "romanised": "Are! Kotodin por! Chol, Coffee House-e jai.",
+    "englishMeaning": "Hey! After so long! Come, let us go to the Coffee House.",
+    "context": "chat-college-friend",
+    "speaker": "college-friend",
+    "reviewed": false
+  },
+  {
+    "id": "chr-college-friend-2",
+    "category": "character-chat",
+    "bengaliScript": "তোর সেই নোটসটা আছে রে?",
+    "romanised": "Tor shei notesta achhe re?",
+    "englishMeaning": "Do you still have those notes of yours?",
+    "context": "chat-college-friend",
+    "speaker": "college-friend",
+    "reviewed": false
+  },
+  {
+    "id": "chr-college-friend-3",
+    "category": "character-chat",
+    "bengaliScript": "আজ পরীক্ষা শেষ, চল ফুচকা খাই!",
+    "romanised": "Aaj porikkha shesh, chol phuchka khai!",
+    "englishMeaning": "Exams are over today, let us go eat phuchka!",
+    "context": "chat-college-friend",
+    "speaker": "college-friend",
+    "reviewed": false
+  },
+  {
+    "id": "chr-college-friend-4",
+    "category": "character-chat",
+    "bengaliScript": "তুই একদম বদলাসনি রে!",
+    "romanised": "Tui ekdom bodlashni re!",
+    "englishMeaning": "You have not changed one bit!",
+    "context": "chat-college-friend",
+    "speaker": "college-friend",
+    "reviewed": false
+  },
+  {
+    "id": "chr-idol-maker-1",
+    "category": "character-chat",
+    "bengaliScript": "মা আসছেন, তাই হাত থামে না।",
+    "romanised": "Ma aschhen, tai haat thame na.",
+    "englishMeaning": "Ma is coming, so my hands never rest.",
+    "context": "chat-idol-maker",
+    "speaker": "idol-maker",
+    "reviewed": false
+  },
+  {
+    "id": "chr-idol-maker-2",
+    "category": "character-chat",
+    "bengaliScript": "এঁটেল মাটি আসে গঙ্গার পাড় থেকে।",
+    "romanised": "Entel mati ashe Gongar par theke.",
+    "englishMeaning": "The sticky clay comes from the banks of the Ganga.",
+    "context": "chat-idol-maker",
+    "speaker": "idol-maker",
+    "reviewed": false
+  },
+  {
+    "id": "chr-idol-maker-3",
+    "category": "character-chat",
+    "bengaliScript": "চক্ষুদান হবে মহালয়ায়, তখন এসো।",
+    "romanised": "Chokkhudan hobe Mahalayay, tokhon esho.",
+    "englishMeaning": "The eyes are painted on Mahalaya, come then.",
+    "context": "chat-idol-maker",
+    "speaker": "idol-maker",
+    "reviewed": false
+  },
+  {
+    "id": "chr-idol-maker-4",
+    "category": "character-chat",
+    "bengaliScript": "প্রতিমার চোখ আঁকাই সবচেয়ে কঠিন কাজ।",
+    "romanised": "Protimar chokh anka-i shobcheye kothin kaj.",
+    "englishMeaning": "Painting the eyes of the idol is the hardest task.",
+    "context": "chat-idol-maker",
+    "speaker": "idol-maker",
+    "reviewed": false
+  },
+  {
+    "id": "chr-bookseller-1",
+    "category": "character-chat",
+    "bengaliScript": "বই দেখুন, ঘেঁটে দেখুন, পয়সা লাগবে না!",
+    "romanised": "Boi dekhun, ghete dekhun, poysha lagbe na!",
+    "englishMeaning": "Look at the books, browse as you like, it costs nothing!",
+    "context": "chat-bookseller",
+    "speaker": "bookseller",
+    "reviewed": false
+  },
+  {
+    "id": "chr-bookseller-2",
+    "category": "character-chat",
+    "bengaliScript": "রবীন্দ্রনাথ আছে, শরৎচন্দ্র আছে, সত্যজিৎও আছে।",
+    "romanised": "Robindronath achhe, Shorotchondro achhe, Shotyajit-o achhe.",
+    "englishMeaning": "We have Tagore, Sarat Chandra and Satyajit too.",
+    "context": "chat-bookseller",
+    "speaker": "bookseller",
+    "reviewed": false
+  },
+  {
+    "id": "chr-bookseller-3",
+    "category": "character-chat",
+    "bengaliScript": "পুরোনো বইয়ের গন্ধটাই আলাদা, তাই না?",
+    "romanised": "Purono boiyer gondhotai alada, tai na?",
+    "englishMeaning": "The smell of old books is something special, is it not?",
+    "context": "chat-bookseller",
+    "speaker": "bookseller",
+    "reviewed": false
+  },
+  {
+    "id": "chr-bookseller-4",
+    "category": "character-chat",
+    "bengaliScript": "এই বইটা পড়লে আর ছাড়তে পারবেন না।",
+    "romanised": "Ei boita porle ar chharte parben na.",
+    "englishMeaning": "Once you start this book you will not put it down.",
+    "context": "chat-bookseller",
+    "speaker": "bookseller",
+    "reviewed": false
+  },
+  {
+    "id": "fest-bijoya-1",
+    "category": "festival",
+    "bengaliScript": "শুভ বিজয়া!",
+    "romanised": "Shubho Bijoya!",
+    "englishMeaning": "Happy Bijoya!",
+    "context": "festival-bijoya",
+    "reviewed": false
+  },
+  {
+    "id": "fest-bijoya-2",
+    "category": "festival",
+    "bengaliScript": "বিজয়ার প্রণাম নিন, মিষ্টি খান।",
+    "romanised": "Bijoyar pronam nin, mishti khan.",
+    "englishMeaning": "Accept my Bijoya greetings, have some sweets.",
+    "context": "festival-bijoya",
+    "reviewed": false
+  },
+  {
+    "id": "fest-bijoya-3",
+    "category": "festival",
+    "bengaliScript": "আসছে বছর আবার হবে!",
+    "romanised": "Aschhe bochhor abar hobe!",
+    "englishMeaning": "It will happen again next year!",
+    "context": "festival-bijoya",
+    "reviewed": false
+  },
+  {
+    "id": "fest-sharodiya-1",
+    "category": "festival",
+    "bengaliScript": "শুভ শারদীয়া!",
+    "romanised": "Shubho Sharodiya!",
+    "englishMeaning": "Happy Sharodiya!",
+    "context": "festival-sharodiya",
+    "reviewed": false
+  },
+  {
+    "id": "fest-sharodiya-2",
+    "category": "festival",
+    "bengaliScript": "মাঠে কাশফুল দুলছে, পুজো এসে গেল!",
+    "romanised": "Mathe kashphul dulchhe, pujo eshe gelo!",
+    "englishMeaning": "Kash flowers sway in the fields, Pujo has arrived!",
+    "context": "festival-sharodiya",
+    "reviewed": false
+  },
+  {
+    "id": "fest-poila-boishakh-1",
+    "category": "festival",
+    "bengaliScript": "শুভ পয়লা বৈশাখ!",
+    "romanised": "Shubho Poila Boishakh!",
+    "englishMeaning": "Happy Poila Boishakh!",
+    "context": "poila-boishakh",
+    "reviewed": false
+  },
+  {
+    "id": "fest-poila-boishakh-2",
+    "category": "festival",
+    "bengaliScript": "হালখাতায় মিষ্টি মুখ করে যান!",
+    "romanised": "Halkhatay mishti mukh kore jan!",
+    "englishMeaning": "Have a sweet at the new account book ceremony!",
+    "context": "poila-boishakh",
+    "reviewed": false
+  },
+  {
+    "id": "fest-poila-boishakh-3",
+    "category": "festival",
+    "bengaliScript": "নতুন বছর, নতুন জামা, নতুন আশা!",
+    "romanised": "Notun bochhor, notun jama, notun asha!",
+    "englishMeaning": "New year, new clothes, new hopes!",
+    "context": "festival-noboborsho",
+    "reviewed": false
+  },
+  {
+    "id": "fest-eid-1",
+    "category": "festival",
+    "bengaliScript": "ঈদ মোবারক!",
+    "romanised": "Eid Mubarak!",
+    "englishMeaning": "Eid Mubarak!",
+    "context": "festival-eid",
+    "reviewed": false
+  },
+  {
+    "id": "fest-eid-2",
+    "category": "festival",
+    "bengaliScript": "ঈদ মোবারক! আসুন, সেমাই খেয়ে যান।",
+    "romanised": "Eid Mubarak! Ashun, shemai kheye jan.",
+    "englishMeaning": "Eid Mubarak! Come, have some sweet vermicelli.",
+    "context": "festival-eid",
+    "reviewed": false
+  },
+  {
+    "id": "fest-christmas-1",
+    "category": "festival",
+    "bengaliScript": "মেরি ক্রিসমাস!",
+    "romanised": "Merry Christmas!",
+    "englishMeaning": "Merry Christmas!",
+    "context": "festival-christmas",
+    "reviewed": false
+  },
+  {
+    "id": "fest-christmas-2",
+    "category": "festival",
+    "bengaliScript": "পার্ক স্ট্রিটে আলোর মেলা, কেক খেয়েছ?",
+    "romanised": "Park Street-e alor mela, cake kheyecho?",
+    "englishMeaning": "Park Street is a fair of lights, have you had cake?",
+    "context": "festival-christmas",
+    "reviewed": false
+  },
+  {
+    "id": "fest-diwali-1",
+    "category": "festival",
+    "bengaliScript": "শুভ কালীপুজো! প্রদীপ জ্বালাও!",
+    "romanised": "Shubho Kali Pujo! Prodip jalao!",
+    "englishMeaning": "Happy Kali Puja! Light the lamps!",
+    "context": "kali-puja",
+    "reviewed": false
+  },
+  {
+    "id": "fest-diwali-2",
+    "category": "festival",
+    "bengaliScript": "শুভ দীপাবলি! আলোয় আলোয় ভরে যাক!",
+    "romanised": "Shubho Dipaboli! Aloy aloy bhore jak!",
+    "englishMeaning": "Happy Diwali! May everything fill with light!",
+    "context": "festival-diwali",
+    "reviewed": false
+  },
+  {
+    "id": "fest-diwali-3",
+    "category": "festival",
+    "bengaliScript": "প্রদীপ আর মোমবাতিতে ছাদ ঝলমল করছে।",
+    "romanised": "Prodip ar mombatite chhad jholmol korchhe.",
+    "englishMeaning": "The rooftop glitters with lamps and candles.",
+    "context": "festival-diwali",
+    "reviewed": false
+  },
+  {
+    "id": "fest-bhai-phonta-1",
+    "category": "festival",
+    "bengaliScript": "শুভ ভাইফোঁটা!",
+    "romanised": "Shubho Bhai Phonta!",
+    "englishMeaning": "Happy Bhai Phonta!",
+    "context": "festival-bhai-phonta",
+    "reviewed": false
+  },
+  {
+    "id": "fest-bhai-phonta-2",
+    "category": "festival",
+    "bengaliScript": "ভাইয়ের কপালে ফোঁটা দিলাম, ভালো থেকো সারাজীবন।",
+    "romanised": "Bhaiyer kopale phonta dilam, bhalo theko sharajibon.",
+    "englishMeaning": "I put the tilak on my brother's forehead, stay well all your life.",
+    "context": "festival-bhai-phonta",
+    "reviewed": false
+  },
+  {
+    "id": "fest-bhai-phonta-3",
+    "category": "festival",
+    "bengaliScript": "ফোঁটার দিন মিষ্টি আর উপহার, দুটোই চাই!",
+    "romanised": "Phontar din mishti ar upohar, duto-i chai!",
+    "englishMeaning": "On Phonta day we want both sweets and gifts!",
+    "context": "festival-bhai-phonta",
+    "reviewed": false
+  },
+  {
+    "id": "fest-saraswati-1",
+    "category": "festival",
+    "bengaliScript": "জয় মা সরস্বতী!",
+    "romanised": "Joy Ma Soroswoti!",
+    "englishMeaning": "Hail Ma Saraswati!",
+    "context": "festival-saraswati-puja",
+    "reviewed": false
+  },
+  {
+    "id": "fest-saraswati-2",
+    "category": "festival",
+    "bengaliScript": "বাসন্তী রঙের শাড়িতে আজ সবাই সেজেছে!",
+    "romanised": "Basonti ranger shari-te aaj shobai sejechhe!",
+    "englishMeaning": "Everyone is dressed up in saffron-yellow saris today!",
+    "context": "festival-saraswati-puja",
+    "reviewed": false
+  },
+  {
+    "id": "fest-saraswati-3",
+    "category": "festival",
+    "bengaliScript": "বই-খাতা মায়ের পায়ে রেখে এসো।",
+    "romanised": "Boi-khata mayer paye rekhe esho.",
+    "englishMeaning": "Go and place your books and notebooks at the Goddess's feet.",
+    "context": "festival-saraswati-puja",
+    "reviewed": false
+  },
+  {
+    "id": "fest-rabindra-1",
+    "category": "festival",
+    "bengaliScript": "পঁচিশে বৈশাখে রবীন্দ্রনাথকে প্রণাম!",
+    "romanised": "Pochishe Boishakhe Robindronathke pronam!",
+    "englishMeaning": "Salutations to Tagore on the twenty-fifth of Boishakh!",
+    "context": "festival-rabindra-jayanti",
+    "reviewed": false
+  },
+  {
+    "id": "fest-rabindra-2",
+    "category": "festival",
+    "bengaliScript": "আজ পাড়ায় পাড়ায় রবীন্দ্রসংগীত বাজছে।",
+    "romanised": "Aaj paray paray Robindroshongit bajchhe.",
+    "englishMeaning": "Tagore songs are playing in every neighbourhood today.",
+    "context": "festival-rabindra-jayanti",
+    "reviewed": false
+  },
+  {
+    "id": "fest-boi-mela-1",
+    "category": "festival",
+    "bengaliScript": "বইমেলায় যাবে? নতুন বইয়ের গন্ধ!",
+    "romanised": "Boimelay jabe? Notun boiyer gondho!",
+    "englishMeaning": "Going to the Book Fair? That new-book smell!",
+    "context": "festival-boi-mela",
+    "reviewed": false
+  },
+  {
+    "id": "fest-boi-mela-2",
+    "category": "festival",
+    "bengaliScript": "ভিড় ঠেলে একটা বই কিনলাম, তবু আনন্দ!",
+    "romanised": "Bhir thele ekta boi kinlam, tobu anondo!",
+    "englishMeaning": "I pushed through the crowd for one book, and I am still happy!",
+    "context": "festival-boi-mela",
+    "reviewed": false
+  },
+  {
+    "id": "fest-boi-mela-3",
+    "category": "festival",
+    "bengaliScript": "বইমেলা মানেই বই, আড্ডা আর রোল।",
+    "romanised": "Boimela manei boi, adda ar roll.",
+    "englishMeaning": "Book Fair means books, adda and rolls.",
+    "context": "festival-boi-mela",
+    "reviewed": false
+  },
+  {
+    "id": "adda-1",
+    "category": "adda",
+    "bengaliScript": "বসে পড়ি, আড্ডা দিই!",
+    "romanised": "Boshe pori, adda dei!",
+    "englishMeaning": "Let us sit down and chat!",
+    "context": "adda",
+    "reviewed": false
+  },
+  {
+    "id": "adda-2",
+    "category": "adda",
+    "bengaliScript": "আড্ডা মানেই চা, মুড়ি আর গল্প।",
+    "romanised": "Adda manei cha, muri ar golpo.",
+    "englishMeaning": "Adda means tea, puffed rice and stories.",
+    "context": "adda",
+    "reviewed": false
+  },
+  {
+    "id": "adda-3",
+    "category": "adda",
+    "bengaliScript": "গল্পে গল্পে সন্ধে হয়ে গেল!",
+    "romanised": "Golpe golpe shondhe hoye gelo!",
+    "englishMeaning": "Chatting away, evening has fallen!",
+    "context": "adda",
+    "reviewed": false
+  },
+  {
+    "id": "adda-4",
+    "category": "adda",
+    "bengaliScript": "রোয়াকে বসে আড্ডা, এর চেয়ে সুখ আর নেই।",
+    "romanised": "Roake boshe adda, er cheye shukh ar nei.",
+    "englishMeaning": "Adda on the front step, there is no joy greater.",
+    "context": "adda",
+    "reviewed": false
+  },
+  {
+    "id": "adda-5",
+    "category": "adda",
+    "bengaliScript": "আজকের আড্ডার বিষয় কী? সিনেমা না খেলা?",
+    "romanised": "Aajker addar bishoy ki? Cinema na khela?",
+    "englishMeaning": "What is today's adda topic? Cinema or sport?",
+    "context": "adda",
+    "reviewed": false
+  },
+  {
+    "id": "adda-6",
+    "category": "adda",
+    "bengaliScript": "আরেক কাপ চা হোক!",
+    "romanised": "Arek cup cha hok!",
+    "englishMeaning": "Let us have one more cup of tea!",
+    "context": "adda",
+    "reviewed": false
+  },
+  {
+    "id": "adda-7",
+    "category": "adda",
+    "bengaliScript": "সেই গল্পটা আবার বলো তো!",
+    "romanised": "Shei golpota abar bolo to!",
+    "englishMeaning": "Tell that story again, will you!",
+    "context": "adda",
+    "reviewed": false
+  },
+  {
+    "id": "food-phuchka-1",
+    "category": "food",
+    "bengaliScript": "ফুচকা, ফুচকা! টকজল একদম ঝাঝালো!",
+    "romanised": "Phuchka, phuchka! Tokjol ekdom jhajhalo!",
+    "englishMeaning": "Phuchka, phuchka! The tangy water is fiery!",
+    "context": "call-phuchka",
+    "reviewed": false
+  },
+  {
+    "id": "food-phuchka-2",
+    "category": "food",
+    "bengaliScript": "আর একটা দাও, আর একটা!",
+    "romanised": "Aar ekta dao, aar ekta!",
+    "englishMeaning": "Give me one more, and one more!",
+    "context": "call-phuchka",
+    "reviewed": false
+  },
+  {
+    "id": "food-phuchka-3",
+    "category": "food",
+    "bengaliScript": "শেষে একটা মিষ্টি জলের ফুচকা, ফাউ!",
+    "romanised": "Sheshe ekta mishti joler phuchka, phau!",
+    "englishMeaning": "One last sweet-water phuchka, on the house!",
+    "context": "call-phuchka",
+    "reviewed": false
+  },
+  {
+    "id": "food-jhalmuri-1",
+    "category": "food",
+    "bengaliScript": "ঝালমুড়ি! ঝাল দেব, না কম ঝাল?",
+    "romanised": "Jhalmuri! Jhal debo, na kom jhal?",
+    "englishMeaning": "Jhalmuri! Spicy, or less spicy?",
+    "context": "call-jhalmuri",
+    "reviewed": false
+  },
+  {
+    "id": "food-jhalmuri-2",
+    "category": "food",
+    "bengaliScript": "ঝালমুড়িতে সর্ষের তেল দিতেই হয়।",
+    "romanised": "Jhalmurite shorsher tel dite-i hoy.",
+    "englishMeaning": "Mustard oil must go into jhalmuri.",
+    "context": "call-jhalmuri",
+    "reviewed": false
+  },
+  {
+    "id": "food-mishti-doi-1",
+    "category": "food",
+    "bengaliScript": "মিষ্টি দই, ভাঁড়ে জমানো!",
+    "romanised": "Mishti doi, bhare jomano!",
+    "englishMeaning": "Sweet yoghurt, set in a clay pot!",
+    "context": "call-mishti-doi",
+    "reviewed": false
+  },
+  {
+    "id": "food-mishti-doi-2",
+    "category": "food",
+    "bengaliScript": "মিষ্টি দইয়ের স্বাদই আলাদা, চেখে দেখুন।",
+    "romanised": "Mishti doiyer shad-i alada, chekhe dekhun.",
+    "englishMeaning": "Mishti doi has a taste all its own, do try it.",
+    "context": "call-mishti-doi",
+    "reviewed": false
+  },
+  {
+    "id": "food-kathi-roll-1",
+    "category": "food",
+    "bengaliScript": "গরম গরম কাঠি রোল! ডিম দিয়ে?",
+    "romanised": "Gorom gorom kathi roll! Dim diye?",
+    "englishMeaning": "Hot hot kathi roll! With egg?",
+    "context": "call-kathi-roll",
+    "reviewed": false
+  },
+  {
+    "id": "food-kathi-roll-2",
+    "category": "food",
+    "bengaliScript": "এগ রোল একটা, পেঁয়াজ লঙ্কা বেশি করে!",
+    "romanised": "Egg roll ekta, peyaj lonka beshi kore!",
+    "englishMeaning": "One egg roll, with extra onion and chilli!",
+    "context": "call-kathi-roll",
+    "reviewed": false
+  },
+  {
+    "id": "food-ghugni-1",
+    "category": "food",
+    "bengaliScript": "ঘুগনি, ঘুগনি! মটরের ঘুগনি গরম!",
+    "romanised": "Ghugni, ghugni! Motorer ghugni gorom!",
+    "englishMeaning": "Ghugni, ghugni! Hot yellow-pea ghugni!",
+    "context": "call-ghugni",
+    "reviewed": false
+  },
+  {
+    "id": "food-ghugni-2",
+    "category": "food",
+    "bengaliScript": "ঘুগনির ওপর পেঁয়াজ আর লেবু, অপূর্ব!",
+    "romanised": "Ghugnir opor peyaj ar lebu, opurbo!",
+    "englishMeaning": "Onion and lemon over the ghugni, wonderful!",
+    "context": "call-ghugni",
+    "reviewed": false
+  },
+  {
+    "id": "food-chop-cutlet-1",
+    "category": "food",
+    "bengaliScript": "ভেজিটেবল চপ, মাছের কাটলেট, গরম গরম!",
+    "romanised": "Vegetable chop, machher cutlet, gorom gorom!",
+    "englishMeaning": "Vegetable chop, fish cutlet, piping hot!",
+    "context": "call-chop-cutlet",
+    "reviewed": false
+  },
+  {
+    "id": "food-chop-cutlet-2",
+    "category": "food",
+    "bengaliScript": "কাসুন্দি দিয়ে চপ, দারুণ জমে!",
+    "romanised": "Kashundi diye chop, darun jome!",
+    "englishMeaning": "Chop with kasundi, it is a perfect match!",
+    "context": "call-chop-cutlet",
+    "reviewed": false
+  },
+  {
+    "id": "food-cha-bhar-1",
+    "category": "food",
+    "bengaliScript": "ভাঁড়ের চা, মাটির গন্ধ!",
+    "romanised": "Bharer cha, matir gondho!",
+    "englishMeaning": "Tea in a clay cup, with the scent of earth!",
+    "context": "call-cha-bhar",
+    "reviewed": false
+  },
+  {
+    "id": "food-cha-bhar-2",
+    "category": "food",
+    "bengaliScript": "চা শেষ? ভাঁড়টা ফেলে দিন, মাটিতে মিশে যাবে।",
+    "romanised": "Cha shesh? Bharta phele din, matite mishe jabe.",
+    "englishMeaning": "Finished your tea? Toss the cup, it returns to the earth.",
+    "context": "call-cha-bhar",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-tram-1",
+    "category": "conductor",
+    "bengaliScript": "টিকিট, টিকিট! টিকিট কেটেছেন?",
+    "romanised": "Tikit, tikit! Tikit ketechhen?",
+    "englishMeaning": "Tickets, tickets! Have you bought your ticket?",
+    "context": "tram-conductor",
+    "speaker": "tram-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-tram-2",
+    "category": "conductor",
+    "bengaliScript": "ঢং ঢং! ট্রাম ছাড়ছে, উঠে পড়ুন!",
+    "romanised": "Dhong dhong! Tram chharchhe, uthe porun!",
+    "englishMeaning": "Ding ding! The tram is leaving, hop on!",
+    "context": "tram-conductor",
+    "speaker": "tram-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-tram-3",
+    "category": "conductor",
+    "bengaliScript": "আস্তে উঠুন দিদি, ট্রাম ধীরে চলে।",
+    "romanised": "Aste uthun didi, tram dhire chole.",
+    "englishMeaning": "Climb up slowly, didi, the tram goes at an easy pace.",
+    "context": "tram-conductor",
+    "speaker": "tram-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-tram-4",
+    "category": "conductor",
+    "bengaliScript": "জানালার ধারে বসুন, কলকাতা দেখুন।",
+    "romanised": "Janalar dhare boshun, Kolkata dekhun.",
+    "englishMeaning": "Sit by the window and watch Kolkata go by.",
+    "context": "tram-conductor",
+    "speaker": "tram-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-bus-1",
+    "category": "conductor",
+    "bengaliScript": "আরও এগিয়ে যান, দাদা!",
+    "romanised": "Aro egiye jan, dada!",
+    "englishMeaning": "Move further ahead, brother!",
+    "context": "bus-conductor",
+    "speaker": "bus-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-bus-2",
+    "category": "conductor",
+    "bengaliScript": "পেছনে অনেক জায়গা, সামনে ভিড় করবেন না!",
+    "romanised": "Pechhone onek jayga, shamne bhir korben na!",
+    "englishMeaning": "Plenty of room at the back, do not crowd the front!",
+    "context": "bus-conductor",
+    "speaker": "bus-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-bus-3",
+    "category": "conductor",
+    "bengaliScript": "ধর্মতলা, ধর্মতলা! নামবেন কে?",
+    "romanised": "Dhormotola, Dhormotola! Namben ke?",
+    "englishMeaning": "Dharmatala, Dharmatala! Who is getting off?",
+    "context": "bus-conductor",
+    "speaker": "bus-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-bus-4",
+    "category": "conductor",
+    "bengaliScript": "ভাড়া দিন, খুচরো ফেরত পাবেন।",
+    "romanised": "Bhara din, khuchro ferot paben.",
+    "englishMeaning": "Pay the fare, you will get your change back.",
+    "context": "bus-conductor",
+    "speaker": "bus-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-bus-5",
+    "category": "conductor",
+    "bengaliScript": "ঝুলবেন না দাদা, ভেতরে আসুন!",
+    "romanised": "Jhulben na dada, bhetore ashun!",
+    "englishMeaning": "Do not hang on the door, brother, come inside!",
+    "context": "bus-conductor",
+    "speaker": "bus-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-bus-6",
+    "category": "conductor",
+    "bengaliScript": "দিদি, সামনের সিটে বসুন।",
+    "romanised": "Didi, shamner shite boshun.",
+    "englishMeaning": "Didi, please take the front seat.",
+    "context": "bus-conductor",
+    "speaker": "bus-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "market-1",
+    "category": "market",
+    "bengaliScript": "দাদা, এটার দাম কত?",
+    "romanised": "Dada, etar dam koto?",
+    "englishMeaning": "Brother, how much is this?",
+    "context": "market-haggle",
+    "reviewed": false
+  },
+  {
+    "id": "market-2",
+    "category": "market",
+    "bengaliScript": "দিদি, একটু কমে হবে না?",
+    "romanised": "Didi, ektu kome hobe na?",
+    "englishMeaning": "Sister, can it not be a little less?",
+    "context": "market-haggle",
+    "reviewed": false
+  },
+  {
+    "id": "market-3",
+    "category": "market",
+    "bengaliScript": "আচ্ছা, শেষ কথা: একশো টাকা!",
+    "romanised": "Achchha, shesh kotha: eksho taka!",
+    "englishMeaning": "All right, final word: one hundred rupees!",
+    "context": "market-haggle",
+    "reviewed": false
+  },
+  {
+    "id": "market-4",
+    "category": "market",
+    "bengaliScript": "এই দামে আমারই লোকসান, বিশ্বাস করুন।",
+    "romanised": "Ei dame amar-i loksan, bishshash korun.",
+    "englishMeaning": "At this price I lose money, believe me.",
+    "context": "market-haggle",
+    "reviewed": false
+  },
+  {
+    "id": "market-5",
+    "category": "market",
+    "bengaliScript": "ঠিক আছে, আপনি চেনা লোক বলে কমে দিলাম।",
+    "romanised": "Thik achhe, apni chena lok bole kome dilam.",
+    "englishMeaning": "Fine, since you are a familiar face I will lower it.",
+    "context": "market-haggle",
+    "reviewed": false
+  },
+  {
+    "id": "market-6",
+    "category": "market",
+    "bengaliScript": "আরেকটু ফাউ দিন, তবেই নেব!",
+    "romanised": "Arektu phau din, tobei nebo!",
+    "englishMeaning": "Add a little extra for free, then I will buy!",
+    "context": "market-haggle",
+    "reviewed": false
+  },
+  {
+    "id": "market-7",
+    "category": "market",
+    "bengaliScript": "দর-দাম করে কেনার মজাই আলাদা!",
+    "romanised": "Dor-dam kore kenar mojai alada!",
+    "englishMeaning": "The fun of buying is in the haggling!",
+    "context": "market-haggle",
+    "reviewed": false
+  },
+  {
+    "id": "market-8",
+    "category": "market",
+    "bengaliScript": "দুটো নিলে কত পড়বে?",
+    "romanised": "Duto nile koto porbe?",
+    "englishMeaning": "How much if I take two?",
+    "context": "market-haggle",
+    "reviewed": false
+  },
+  {
+    "id": "season-shorot-1",
+    "category": "season",
+    "bengaliScript": "শরতের আকাশ নীল, মেঘ যেন তুলোর মতো।",
+    "romanised": "Shoroter akash nil, megh jeno tulor moto.",
+    "englishMeaning": "The autumn sky is blue, the clouds like cotton.",
+    "context": "season-shorot",
+    "reviewed": false
+  },
+  {
+    "id": "season-shorot-2",
+    "category": "season",
+    "bengaliScript": "শিউলি ফুলের গন্ধে ভোর হলো।",
+    "romanised": "Shiuli phuler gondhe bhor holo.",
+    "englishMeaning": "Dawn broke with the scent of shiuli flowers.",
+    "context": "season-shorot",
+    "reviewed": false
+  },
+  {
+    "id": "season-borsha-1",
+    "category": "season",
+    "bengaliScript": "ঝমঝম বৃষ্টি, আজ আর বেরোনো নয়!",
+    "romanised": "Jhomjhom brishti, aaj ar berono noy!",
+    "englishMeaning": "Pouring rain, no going out today!",
+    "context": "season-borsha",
+    "reviewed": false
+  },
+  {
+    "id": "season-borsha-2",
+    "category": "season",
+    "bengaliScript": "বর্ষার দিনে ভুনি খিচুড়ি আর ইলিশ ভাজা!",
+    "romanised": "Borshar dine bhuni khichuri ar ilish bhaja!",
+    "englishMeaning": "On a monsoon day, bhuni khichuri and fried hilsa!",
+    "context": "season-borsha",
+    "reviewed": false
+  },
+  {
+    "id": "season-borsha-3",
+    "category": "season",
+    "bengaliScript": "মেঘ ডাকছে, ছাদের জামাকাপড় তুলে আনো!",
+    "romanised": "Megh dakchhe, chhader jamakapor tule ano!",
+    "englishMeaning": "Thunder is rumbling, bring the clothes in from the roof!",
+    "context": "season-borsha",
+    "reviewed": false
+  },
+  {
+    "id": "season-sheet-1",
+    "category": "season",
+    "bengaliScript": "শীতের সকালে নলেন গুড়ের পায়েস, আহা!",
+    "romanised": "Sheeter shokale nolen gurer payesh, aha!",
+    "englishMeaning": "Nolen gur payesh on a winter morning, ah!",
+    "context": "season-sheet",
+    "reviewed": false
+  },
+  {
+    "id": "season-sheet-2",
+    "category": "season",
+    "bengaliScript": "কমলালেবু আর রোদ, শীতের সুখ।",
+    "romanised": "Komolalebu ar rod, sheeter shukh.",
+    "englishMeaning": "Oranges and sunshine, the joy of winter.",
+    "context": "season-sheet",
+    "reviewed": false
+  },
+  {
+    "id": "season-sheet-3",
+    "category": "season",
+    "bengaliScript": "গায়ে একটা চাদর জড়িয়ে নাও, ঠান্ডা পড়েছে।",
+    "romanised": "Gaye ekta chadar joriye nao, thanda poreche.",
+    "englishMeaning": "Wrap a shawl around you, it has turned cold.",
+    "context": "season-sheet",
+    "reviewed": false
+  },
+  {
+    "id": "season-grishmo-1",
+    "category": "season",
+    "bengaliScript": "কী গরম! ডাবের জল খাবে?",
+    "romanised": "Ki gorom! Daber jol khabe?",
+    "englishMeaning": "What heat! Will you have coconut water?",
+    "context": "season-grishmo",
+    "reviewed": false
+  },
+  {
+    "id": "season-grishmo-2",
+    "category": "season",
+    "bengaliScript": "আম পাকার দিন, আমের শরবত খাবে?",
+    "romanised": "Aam pakar din, aamer shorbot khabe?",
+    "englishMeaning": "It is mango season, will you have a mango drink?",
+    "context": "season-grishmo",
+    "reviewed": false
+  },
+  {
+    "id": "season-grishmo-3",
+    "category": "season",
+    "bengaliScript": "দুপুরে রোদ কড়া, ছাতা নিয়ে বেরোও।",
+    "romanised": "Dupure rod kora, chhata niye berao.",
+    "englishMeaning": "The afternoon sun is harsh, take an umbrella.",
+    "context": "season-grishmo",
+    "reviewed": false
+  },
+  {
+    "id": "season-boshonto-1",
+    "category": "season",
+    "bengaliScript": "বসন্তের হাওয়া দিয়েছে, কোকিল ডাকছে।",
+    "romanised": "Boshonter hawa diyechhe, kokil dakchhe.",
+    "englishMeaning": "The spring breeze has set in, a koel is calling.",
+    "context": "season-boshonto",
+    "reviewed": false
+  },
+  {
+    "id": "season-boshonto-2",
+    "category": "season",
+    "bengaliScript": "পলাশ আর শিমুল ফুটেছে, দোল আসছে!",
+    "romanised": "Polash ar shimul phutechhe, dol aschhe!",
+    "englishMeaning": "Palash and shimul are in bloom, Dol is coming!",
+    "context": "season-boshonto",
+    "reviewed": false
+  },
+  {
+    "id": "season-boshonto-3",
+    "category": "season",
+    "bengaliScript": "বসন্তে মন ভালো হয়ে যায়।",
+    "romanised": "Boshonte mon bhalo hoye jay.",
+    "englishMeaning": "Spring puts the heart at ease.",
+    "context": "season-boshonto",
+    "reviewed": false
+  },
+  {
+    "id": "visit-victoria-memorial",
+    "category": "landmark",
+    "bengaliScript": "ভিক্টোরিয়ার বাগানে বিকেলে হাঁটার মজাই আলাদা।",
+    "romanised": "Victoriar bagane bikele hatar mojai alada.",
+    "englishMeaning": "An afternoon stroll in the Victoria gardens is something special.",
+    "context": "visit-victoria-memorial",
+    "reviewed": false
+  },
+  {
+    "id": "visit-howrah-bridge",
+    "category": "landmark",
+    "bengaliScript": "হাওড়া ব্রিজ, কলকাতার লোহার হার!",
+    "romanised": "Howrah Bridge, Kolkatar lohar har!",
+    "englishMeaning": "Howrah Bridge, Kolkata's necklace of iron!",
+    "context": "visit-howrah-bridge",
+    "reviewed": false
+  },
+  {
+    "id": "visit-eden-gardens",
+    "category": "landmark",
+    "bengaliScript": "ইডেনে ক্রিকেটের দিন, গোটা শহর গর্জে ওঠে!",
+    "romanised": "Eden-e cricketer din, gota shohor gorje othe!",
+    "englishMeaning": "On a cricket day at Eden, the whole city roars!",
+    "context": "visit-eden-gardens",
+    "reviewed": false
+  },
+  {
+    "id": "visit-science-city",
+    "category": "landmark",
+    "bengaliScript": "সায়েন্স সিটিতে আজ নতুন কিছু শিখে যাই!",
+    "romanised": "Science City-te aaj notun kichhu shikhe jai!",
+    "englishMeaning": "Let us learn something new at Science City today!",
+    "context": "visit-science-city",
+    "reviewed": false
+  },
+  {
+    "id": "visit-princep-ghat",
+    "category": "landmark",
+    "bengaliScript": "প্রিন্সেপ ঘাটে গঙ্গার হাওয়া, মন ভালো হয়ে যায়।",
+    "romanised": "Princep Ghate Gongar hawa, mon bhalo hoye jay.",
+    "englishMeaning": "The Ganga breeze at Prinsep Ghat lifts the spirits.",
+    "context": "visit-princep-ghat",
+    "reviewed": false
+  },
+  {
+    "id": "visit-puja-pandals",
+    "category": "landmark",
+    "bengaliScript": "পুজো প্যান্ডেলে কত আলো, কত ভিড়, কত আনন্দ!",
+    "romanised": "Pujo pandele koto alo, koto bhir, koto anondo!",
+    "englishMeaning": "So many lights, so much crowd, so much joy at the Puja pandals!",
+    "context": "visit-puja-pandals",
+    "reviewed": false
+  },
+  {
+    "id": "visit-birla-planetarium",
+    "category": "landmark",
+    "bengaliScript": "প্ল্যানেটোরিয়ামে বসে তারাদের গল্প শুনি।",
+    "romanised": "Planetarium-e boshe tarader golpo shuni.",
+    "englishMeaning": "Let us sit in the planetarium and hear the stories of the stars.",
+    "context": "visit-birla-planetarium",
+    "reviewed": false
+  },
+  {
+    "id": "visit-st-pauls-cathedral",
+    "category": "landmark",
+    "bengaliScript": "সেন্ট পলসের ঘণ্টা বাজছে, কী শান্ত এই জায়গা।",
+    "romanised": "St. Pauls-er ghonta bajchhe, ki shanto ei jayga.",
+    "englishMeaning": "St. Paul's bell is ringing, what a peaceful place.",
+    "context": "visit-st-pauls-cathedral",
+    "reviewed": false
+  },
+  {
+    "id": "visit-marble-palace",
+    "category": "landmark",
+    "bengaliScript": "মার্বেল প্যালেসে কত পুরোনো দিনের গল্প জমে আছে।",
+    "romanised": "Marble Palace-e koto purono diner golpo jome achhe.",
+    "englishMeaning": "So many stories of old days are gathered in the Marble Palace.",
+    "context": "visit-marble-palace",
+    "reviewed": false
+  },
+  {
+    "id": "visit-jorasanko-thakurbari",
+    "category": "landmark",
+    "bengaliScript": "জোড়াসাঁকোর ঠাকুরবাড়ি, যেখানে রবীন্দ্রনাথের শৈশব কেটেছে।",
+    "romanised": "Jorasankor Thakurbari, jekhane Robindronather shoishob ketechhe.",
+    "englishMeaning": "Jorasanko Thakurbari, where Tagore's childhood passed.",
+    "context": "visit-jorasanko-thakurbari",
+    "reviewed": false
+  },
+  {
+    "id": "visit-dakshineswar-kali-temple",
+    "category": "landmark",
+    "bengaliScript": "মা ভবতারিণীকে প্রণাম জানাই।",
+    "romanised": "Ma Bhobotarinike pronam janai.",
+    "englishMeaning": "I bow in reverence to Ma Bhavatarini.",
+    "context": "visit-dakshineswar-kali-temple",
+    "reviewed": false
+  },
+  {
+    "id": "visit-belur-math",
+    "category": "landmark",
+    "bengaliScript": "বেলুড় মঠের গঙ্গার ঘাটে মনটা শান্ত হয়ে যায়।",
+    "romanised": "Belur Mather Gongar ghate monta shanto hoye jay.",
+    "englishMeaning": "The heart grows calm at the Ganga ghat of Belur Math.",
+    "context": "visit-belur-math",
+    "reviewed": false
+  },
+  {
+    "id": "visit-kalighat-temple",
+    "category": "landmark",
+    "bengaliScript": "কালীঘাটে মা কালীকে ভক্তিভরে প্রণাম।",
+    "romanised": "Kalighate Ma Kalike bhoktibhore pronam.",
+    "englishMeaning": "A devoted bow to Ma Kali at Kalighat.",
+    "context": "visit-kalighat-temple",
+    "reviewed": false
+  },
+  {
+    "id": "visit-nakhoda-mosque",
+    "category": "landmark",
+    "bengaliScript": "নাখোদা মসজিদের মিনার আকাশ ছুঁয়েছে, কী গম্ভীর শান্তি!",
+    "romanised": "Nakhoda Mosjider minar akash chhuyechhe, ki gombhir shanti!",
+    "englishMeaning": "The minarets of Nakhoda Mosque touch the sky, what solemn peace!",
+    "context": "visit-nakhoda-mosque",
+    "reviewed": false
+  },
+  {
+    "id": "visit-pareshnath-jain-temple",
+    "category": "landmark",
+    "bengaliScript": "পরেশনাথ মন্দিরের কাচের কাজ দেখে মুগ্ধ হয়ে যাই।",
+    "romanised": "Pareshnath mondirer kacher kaj dekhe mugdho hoye jai.",
+    "englishMeaning": "I am enchanted by the glasswork of the Pareshnath temple.",
+    "context": "visit-pareshnath-jain-temple",
+    "reviewed": false
+  },
+  {
+    "id": "visit-armenian-church",
+    "category": "landmark",
+    "bengaliScript": "আর্মেনিয়ান গির্জার প্রাচীন নীরবতা মনে শান্তি আনে।",
+    "romanised": "Armenian girjar prachin nirobota mone shanti ane.",
+    "englishMeaning": "The ancient quiet of the Armenian church brings peace to the mind.",
+    "context": "visit-armenian-church",
+    "reviewed": false
+  },
+  {
+    "id": "visit-mother-house",
+    "category": "landmark",
+    "bengaliScript": "মাদার হাউসে মাদার টেরেসার সেবার কথা মনে পড়ে।",
+    "romanised": "Mother House-e Mother Teresar sebar kotha mone pore.",
+    "englishMeaning": "At Mother House I remember Mother Teresa's service.",
+    "context": "visit-mother-house",
+    "reviewed": false
+  },
+  {
+    "id": "visit-shahid-minar",
+    "category": "landmark",
+    "bengaliScript": "শহিদ মিনারের নিচে দাঁড়িয়ে ইতিহাসকে শ্রদ্ধা জানাই।",
+    "romanised": "Shahid Minarer niche dariye itihashke shroddha janai.",
+    "englishMeaning": "Standing beneath the Shahid Minar, I pay respect to history.",
+    "context": "visit-shahid-minar",
+    "reviewed": false
+  },
+  {
+    "id": "visit-fort-william",
+    "category": "landmark",
+    "bengaliScript": "ফোর্ট উইলিয়ামের পাশেই ময়দানের খোলা হাওয়া!",
+    "romanised": "Fort William-er pashei moydaner khola hawa!",
+    "englishMeaning": "Right beside Fort William, the open air of the Maidan!",
+    "context": "visit-fort-william",
+    "reviewed": false
+  },
+  {
+    "id": "visit-raj-bhavan",
+    "category": "landmark",
+    "bengaliScript": "রাজভবনের সামনে সাজানো বাগান আর সুন্দর স্থাপত্য।",
+    "romanised": "Rajbhabaner shamne shajano bagan ar shundor sthapotto.",
+    "englishMeaning": "Tidy gardens and fine architecture before Raj Bhavan.",
+    "context": "visit-raj-bhavan",
+    "reviewed": false
+  },
+  {
+    "id": "visit-writers-building",
+    "category": "landmark",
+    "bengaliScript": "রাইটার্স বিল্ডিংয়ের লাল রং বিকেলের আলোয় ঝলমল করে।",
+    "romanised": "Writers' Building-er lal rong bikeler aloy jholmol kore.",
+    "englishMeaning": "The red of Writers' Building glows in the afternoon light.",
+    "context": "visit-writers-building",
+    "reviewed": false
+  },
+  {
+    "id": "visit-general-post-office",
+    "category": "landmark",
+    "bengaliScript": "জিপিওর বিশাল গম্বুজ, চিঠি লেখার দিন যেন ফিরে এল।",
+    "romanised": "GPO-r bishal gombuj, chithi lekhar din jeno phire elo.",
+    "englishMeaning": "The great dome of the GPO, as if the days of letter writing came back.",
+    "context": "visit-general-post-office",
+    "reviewed": false
+  },
+  {
+    "id": "visit-calcutta-high-court",
+    "category": "landmark",
+    "bengaliScript": "হাইকোর্টের সামনে দাঁড়ালে গাম্ভীর্য টের পাওয়া যায়।",
+    "romanised": "High Courter shamne darale gambhirjo ter pawa jay.",
+    "englishMeaning": "Standing before the High Court, one feels its gravity.",
+    "context": "visit-calcutta-high-court",
+    "reviewed": false
+  },
+  {
+    "id": "visit-town-hall",
+    "category": "landmark",
+    "bengaliScript": "টাউন হলের থামগুলো কত পুরোনো সভার সাক্ষী।",
+    "romanised": "Town Haller thamgulo koto purono shobhar shakkhi.",
+    "englishMeaning": "The pillars of Town Hall are witnesses to so many old gatherings.",
+    "context": "visit-town-hall",
+    "reviewed": false
+  },
+  {
+    "id": "visit-rabindra-sadan",
+    "category": "landmark",
+    "bengaliScript": "রবীন্দ্র সদনে আজ কোন অনুষ্ঠান, গান না নাটক?",
+    "romanised": "Robindro Sadane aaj kon onushthan, gaan na natok?",
+    "englishMeaning": "Which programme is at Rabindra Sadan today, music or drama?",
+    "context": "visit-rabindra-sadan",
+    "reviewed": false
+  },
+  {
+    "id": "visit-nandan",
+    "category": "landmark",
+    "bengaliScript": "নন্দনে ভালো সিনেমা আর আড্ডা, দুটোই জমে।",
+    "romanised": "Nandane bhalo cinema ar adda, duto-i jome.",
+    "englishMeaning": "Good cinema and adda both thrive at Nandan.",
+    "context": "visit-nandan",
+    "reviewed": false
+  },
+  {
+    "id": "visit-academy-of-fine-arts",
+    "category": "landmark",
+    "bengaliScript": "অ্যাকাডেমি অফ ফাইন আর্টসে ছবি দেখে চোখ জুড়িয়ে গেল।",
+    "romanised": "Academy of Fine Arts-e chhobi dekhe chokh juriye gelo.",
+    "englishMeaning": "My eyes were soothed by the paintings at the Academy of Fine Arts.",
+    "context": "visit-academy-of-fine-arts",
+    "reviewed": false
+  },
+  {
+    "id": "visit-indian-museum",
+    "category": "landmark",
+    "bengaliScript": "ইন্ডিয়ান মিউজিয়ামে ঢুকলে হাজার বছরের ইতিহাস হাতছানি দেয়।",
+    "romanised": "Indian Museum-e dhukle hajar bochhorer itihash hatchhani dey.",
+    "englishMeaning": "Step into the Indian Museum and a thousand years of history beckon.",
+    "context": "visit-indian-museum",
+    "reviewed": false
+  },
+  {
+    "id": "visit-sealdah-station",
+    "category": "landmark",
+    "bengaliScript": "শিয়ালদা স্টেশনে লোকে লোকারণ্য, তবু সবাই ঠিক পথ খুঁজে নেয়।",
+    "romanised": "Shiyaldah Station-e loke lokaronyo, tobu shobai thik poth khunje ney.",
+    "englishMeaning": "Sealdah Station is packed with people, yet everyone finds the right way.",
+    "context": "visit-sealdah-station",
+    "reviewed": false
+  },
+  {
+    "id": "visit-howrah-station",
+    "category": "landmark",
+    "bengaliScript": "হাওড়া স্টেশন থেকে কত যাত্রার শুরু!",
+    "romanised": "Howrah Station theke koto jatrar shuru!",
+    "englishMeaning": "So many journeys begin at Howrah Station!",
+    "context": "visit-howrah-station",
+    "reviewed": false
+  },
+  {
+    "id": "visit-vidyasagar-setu",
+    "category": "landmark",
+    "bengaliScript": "বিদ্যাসাগর সেতুর কেবলগুলো যেন বীণার তার।",
+    "romanised": "Bidyashagar Shetur cablegulo jeno binar tar.",
+    "englishMeaning": "The cables of Vidyasagar Setu are like the strings of a veena.",
+    "context": "visit-vidyasagar-setu",
+    "reviewed": false
+  },
+  {
+    "id": "visit-millennium-park",
+    "category": "landmark",
+    "bengaliScript": "মিলেনিয়াম পার্কে গঙ্গার ধারে বসে আইসক্রিম খাই।",
+    "romanised": "Millennium Parke Gongar dhare boshe ice-cream khai.",
+    "englishMeaning": "Let us sit by the Ganga in Millennium Park and eat ice cream.",
+    "context": "visit-millennium-park",
+    "reviewed": false
+  },
+  {
+    "id": "visit-mullick-ghat",
+    "category": "landmark",
+    "bengaliScript": "মল্লিক ঘাটে ফুলের বাজার, গন্ধে মন ভরে যায়।",
+    "romanised": "Mullick Ghate phuler bajar, gondhe mon bhore jay.",
+    "englishMeaning": "The flower market at Mullick Ghat fills the heart with fragrance.",
+    "context": "visit-mullick-ghat",
+    "reviewed": false
+  },
+  {
+    "id": "visit-kumartuli",
+    "category": "landmark",
+    "bengaliScript": "কুমোরটুলিতে মূর্তি গড়ার ব্যস্ততা, দেখে মুগ্ধ হই।",
+    "romanised": "Kumortulite murti gorar byastota, dekhe mugdho hoi.",
+    "englishMeaning": "The bustle of idol making in Kumartuli leaves me spellbound.",
+    "context": "visit-kumartuli",
+    "reviewed": false
+  },
+  {
+    "id": "visit-hogg-market",
+    "category": "landmark",
+    "bengaliScript": "নিউ মার্কেটে ঢুকলে কেনাকাটা আর দরদাম দুটোই চাই!",
+    "romanised": "New Market-e dhukle kenakata ar dordam duto-i chai!",
+    "englishMeaning": "Step into New Market and you want shopping and haggling both!",
+    "context": "visit-hogg-market",
+    "reviewed": false
+  },
+  {
+    "id": "visit-coffee-house",
+    "category": "landmark",
+    "bengaliScript": "কফি হাউসে এক কাপ কফি, আর অফুরন্ত আড্ডা!",
+    "romanised": "Coffee House-e ek cup coffee, ar ophuronto adda!",
+    "englishMeaning": "A cup of coffee at the Coffee House, and endless adda!",
+    "context": "visit-coffee-house",
+    "reviewed": false
+  },
+  {
+    "id": "visit-presidency-senate-house",
+    "category": "landmark",
+    "bengaliScript": "প্রেসিডেন্সির বারান্দায় কত বড়ো মানুষের পায়ের ছাপ।",
+    "romanised": "Presidency-r baranday koto boro manusher payer chhap.",
+    "englishMeaning": "The verandas of Presidency carry the footprints of so many great people.",
+    "context": "visit-presidency-senate-house",
+    "reviewed": false
+  },
+  {
+    "id": "visit-alipore-zoo-gate",
+    "category": "landmark",
+    "bengaliScript": "চিড়িয়াখানায় চলো, বাচ্চারা খুব খুশি হবে!",
+    "romanised": "Chiriyakhanay cholo, bachchara khub khushi hobe!",
+    "englishMeaning": "Let us go to the zoo, the children will be so happy!",
+    "context": "visit-alipore-zoo-gate",
+    "reviewed": false
+  },
+  {
+    "id": "visit-great-banyan",
+    "category": "landmark",
+    "bengaliScript": "বিশাল বটগাছের ছায়ায় বসে একটু জিরিয়ে নিই।",
+    "romanised": "Bishal botgachher chhayay boshe ektu jiriye nei.",
+    "englishMeaning": "Let us rest a while in the shade of the great banyan.",
+    "context": "visit-great-banyan",
+    "reviewed": false
+  },
+  {
+    "id": "visit-eco-park",
+    "category": "landmark",
+    "bengaliScript": "ইকো পার্কে সবুজ আর শান্তি, মন ভালো করার জায়গা।",
+    "romanised": "Eco Parke shobuj ar shanti, mon bhalo korar jayga.",
+    "englishMeaning": "Green and calm at Eco Park, a place to lift the heart.",
+    "context": "visit-eco-park",
+    "reviewed": false
+  },
+  {
+    "id": "visit-rabindra-sarobar",
+    "category": "landmark",
+    "bengaliScript": "রবীন্দ্র সরোবরে ভোরবেলা হাঁটতে কী ভালো লাগে!",
+    "romanised": "Robindro Sarobore bhorbela hatte ki bhalo lage!",
+    "englishMeaning": "How lovely it is to walk at Rabindra Sarobar at dawn!",
+    "context": "visit-rabindra-sarobar",
+    "reviewed": false
+  },
+  {
+    "id": "visit-tangra-chinatown",
+    "category": "landmark",
+    "bengaliScript": "টাংরায় গরম মোমো আর স্যুপ, চীনা পাড়ার স্বাদই আলাদা!",
+    "romanised": "Tangray gorom momo ar soup, chine parar shad-i alada!",
+    "englishMeaning": "Hot momos and soup in Tangra, the Chinese quarter has a flavour of its own!",
+    "context": "visit-tangra-chinatown",
+    "reviewed": false
+  },
+  {
+    "id": "visit-gariahat-crossing",
+    "category": "landmark",
+    "bengaliScript": "গড়িয়াহাটের মোড়ে ভিড় আর কেনাকাটার ধুম!",
+    "romanised": "Goriyahater more bhir ar kenakatar dhum!",
+    "englishMeaning": "Crowds and a shopping frenzy at the Gariahat crossing!",
+    "context": "visit-gariahat-crossing",
+    "reviewed": false
+  },
+  {
+    "id": "visit-shyambazar-crossing",
+    "category": "landmark",
+    "bengaliScript": "শ্যামবাজারের পাঁচ মাথার মোড়ে এসে পড়েছি!",
+    "romanised": "Shyambazarer panch mathar more eshe porechhi!",
+    "englishMeaning": "I have reached the five-way crossing of Shyambazar!",
+    "context": "visit-shyambazar-crossing",
+    "reviewed": false
+  },
+  {
+    "id": "visit-dhakuria-rowing",
+    "category": "landmark",
+    "bengaliScript": "ঢাকুরিয়ার লেকে দাঁড় টানার ছন্দ, ভারী সুন্দর।",
+    "romanised": "Dhakuriar leke dar tanar chhondo, bhari shundor.",
+    "englishMeaning": "The rhythm of rowing on the Dhakuria lake is truly beautiful.",
+    "context": "visit-dhakuria-rowing",
+    "reviewed": false
+  },
+  {
+    "id": "visit-metro-station",
+    "category": "landmark",
+    "bengaliScript": "দেশের প্রথম মেট্রো এই কলকাতাতেই!",
+    "romanised": "Desher prothom metro ei Kolkatatei!",
+    "englishMeaning": "The country's first metro is right here in Kolkata!",
+    "context": "visit-metro-station",
+    "reviewed": false
+  },
+  {
+    "id": "river-1",
+    "category": "river",
+    "bengaliScript": "গঙ্গার ওপর দিয়ে ভাসতে ভাসতে যাওয়া, আহা!",
+    "romanised": "Gongar opor diye bhashte bhashte jawa, aha!",
+    "englishMeaning": "Floating along on the Ganga, ah!",
+    "context": "ferry-ride",
+    "reviewed": false
+  },
+  {
+    "id": "river-2",
+    "category": "river",
+    "bengaliScript": "ভটভটি লঞ্চে চেপে হাওড়া যাবে?",
+    "romanised": "Bhotbhoti lonche chepe Howrah jabe?",
+    "englishMeaning": "Shall we ride the little launch over to Howrah?",
+    "context": "ferry-ride",
+    "reviewed": false
+  },
+  {
+    "id": "river-3",
+    "category": "river",
+    "bengaliScript": "ঘাটে বসে চা আর ঝালমুড়ি, আর কী চাই?",
+    "romanised": "Ghate boshe cha ar jhalmuri, ar ki chai?",
+    "englishMeaning": "Tea and jhalmuri on the ghat, what more could one want?",
+    "context": "ferry-ride",
+    "reviewed": false
+  },
+  {
+    "id": "river-4",
+    "category": "river",
+    "bengaliScript": "নদীর হাওয়ায় মনটা জুড়িয়ে গেল।",
+    "romanised": "Nodir haway monta juriye gelo.",
+    "englishMeaning": "The river breeze has cooled my heart.",
+    "context": "ferry-ride",
+    "reviewed": false
+  },
+  {
+    "id": "river-5",
+    "category": "river",
+    "bengaliScript": "ওই দেখো, হাওড়া ব্রিজ জলে ঝিলমিল করছে!",
+    "romanised": "Oi dekho, Howrah Bridge jole jhilmil korchhe!",
+    "englishMeaning": "Look, Howrah Bridge is shimmering on the water!",
+    "context": "ferry-ride",
+    "reviewed": false
+  },
+  {
+    "id": "river-6",
+    "category": "river",
+    "bengaliScript": "মাঝি, আস্তে চালান, নদীটা দেখতে দিন।",
+    "romanised": "Majhi, aste chalan, nodita dekhte din.",
+    "englishMeaning": "Boatman, row slowly, let us look at the river.",
+    "context": "ferry-ride",
+    "reviewed": false
+  },
+  {
+    "id": "river-7",
+    "category": "river",
+    "bengaliScript": "সূর্য ডুবছে, গঙ্গা সোনালি হয়ে গেল।",
+    "romanised": "Shurjo dubchhe, Gonga shonali hoye gelo.",
+    "englishMeaning": "The sun is setting, the Ganga has turned golden.",
+    "context": "river-ghat",
+    "reviewed": false
+  },
+  {
+    "id": "river-8",
+    "category": "river",
+    "bengaliScript": "ঘাটে নৌকোর ভিড়, মাঝিরা হাঁক দিচ্ছে।",
+    "romanised": "Ghate noukor bhir, majhira hank dichchhe.",
+    "englishMeaning": "Boats crowd the ghat, boatmen are calling out.",
+    "context": "river-ghat",
+    "reviewed": false
+  },
+  {
+    "id": "mission-hint-shoja",
+    "category": "mission",
+    "bengaliScript": "সোজা এগিয়ে যাও, মোড়ের কাছেই!",
+    "romanised": "Shoja egiye jao, morer kachhei!",
+    "englishMeaning": "Go straight ahead, it is near the corner!",
+    "context": "mission-hint",
+    "reviewed": false
+  },
+  {
+    "id": "mission-hint-dandike",
+    "category": "mission",
+    "bengaliScript": "ডানদিকে ঘোরো, ওই তো দেখা যাচ্ছে!",
+    "romanised": "Dandike ghoro, oi to dekha jachchhe!",
+    "englishMeaning": "Turn right, there it is, you can see it!",
+    "context": "mission-hint",
+    "reviewed": false
+  },
+  {
+    "id": "mission-hint-manchitro",
+    "category": "mission",
+    "bengaliScript": "মানচিত্রটা একবার দেখে নাও।",
+    "romanised": "Manchitrota ekbar dekhe nao.",
+    "englishMeaning": "Take a quick look at the map.",
+    "context": "mission-hint",
+    "reviewed": false
+  },
+  {
+    "id": "mission-hint-tarahuro",
+    "category": "mission",
+    "bengaliScript": "তাড়াহুড়ো নয়, সাবধানে চালাও!",
+    "romanised": "Tarahuro noy, shabdhane chalao!",
+    "englishMeaning": "No rush, drive carefully!",
+    "context": "mission-hint",
+    "reviewed": false
+  },
+  {
+    "id": "mission-hint-chihnito",
+    "category": "mission",
+    "bengaliScript": "চিহ্নিত জায়গাটার দিকে যাও।",
+    "romanised": "Chihnito jayga-tar dike jao.",
+    "englishMeaning": "Head towards the marked spot.",
+    "context": "mission-hint",
+    "reviewed": false
+  },
+  {
+    "id": "mission-complete-shabash",
+    "category": "mission",
+    "bengaliScript": "শাবাশ! বাড়ি গিয়ে মিষ্টি খাওয়া যাক।",
+    "romanised": "Shabash! Bari giye mishti khawa jak.",
+    "englishMeaning": "Well done! Let us go home and have sweets.",
+    "context": "mission-complete",
+    "reviewed": false
+  },
+  {
+    "id": "mission-fail-abar-hobe",
+    "category": "mission",
+    "bengaliScript": "হয়নি তো কী, আবার হবে!",
+    "romanised": "Hoyni to ki, abar hobe!",
+    "englishMeaning": "So it did not work, it will next time!",
+    "context": "mission-fail",
+    "reviewed": false
+  },
+  {
+    "id": "mission-start-chalo-ashi",
+    "category": "mission",
+    "bengaliScript": "চলো, কাজটা সেরে আসি।",
+    "romanised": "Cholo, kajta shere ashi.",
+    "englishMeaning": "Come on, let us get this job done.",
+    "context": "mission-start",
+    "reviewed": false
+  },
+  {
+    "id": "proverb-1",
+    "category": "proverb",
+    "bengaliScript": "যত মত, তত পথ।",
+    "romanised": "Joto mot, toto poth.",
+    "englishMeaning": "As many opinions, so many paths.",
+    "context": "proverb",
+    "reviewed": false
+  },
+  {
+    "id": "proverb-2",
+    "category": "proverb",
+    "bengaliScript": "সবুরে মেওয়া ফলে।",
+    "romanised": "Shaburey meoa fole.",
+    "englishMeaning": "Patience bears fruit.",
+    "context": "proverb",
+    "reviewed": false
+  },
+  {
+    "id": "proverb-3",
+    "category": "proverb",
+    "bengaliScript": "অতি লোভে তাঁতি নষ্ট।",
+    "romanised": "Oti lobhe tanti noshto.",
+    "englishMeaning": "Too much greed ruins the weaver.",
+    "context": "proverb",
+    "reviewed": false
+  },
+  {
+    "id": "proverb-4",
+    "category": "proverb",
+    "bengaliScript": "দশের লাঠি একের বোঝা।",
+    "romanised": "Dosher lathi, eker bojha.",
+    "englishMeaning": "The stick of ten is the burden of one: shared work is light work.",
+    "context": "proverb",
+    "reviewed": false
+  },
+  {
+    "id": "proverb-5",
+    "category": "proverb",
+    "bengaliScript": "যেমন কর্ম, তেমন ফল।",
+    "romanised": "Jemon kormo, temon fol.",
+    "englishMeaning": "As the deed, so the result.",
+    "context": "proverb",
+    "reviewed": false
+  },
+  {
+    "id": "proverb-6",
+    "category": "proverb",
+    "bengaliScript": "আগে দর্শনধারী, পরে গুণবিচারী।",
+    "romanised": "Age dorshonodhari, pore gunobichari.",
+    "englishMeaning": "First the looks, then the merit.",
+    "context": "proverb",
+    "reviewed": false
+  }
+]

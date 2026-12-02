@@ -1,0 +1,57 @@
+import type { VehicleSpec } from './vehicleSpecs';
+
+/** Player intent. steer: -1 = left, +1 = right. throttle: -1 = reverse/brake, +1 = accelerate. */
+export interface DriveInput {
+  throttle: number;
+  steer: number;
+  handbrake: boolean;
+}
+
+export interface DriveOutput {
+  /** Force per driven (rear) wheel. */
+  engine: number;
+  /** Brake applied to every wheel. */
+  brake: number;
+  /** Extra brake on the rear wheels. */
+  handbrake: number;
+  /** Steering angle in radians; positive = right. */
+  steer: number;
+}
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+/**
+ * Pure arcade drive logic: turns pedals/steering into wheel forces.
+ * - Opposite pedal while rolling brakes first, then reverses.
+ * - Engine force fades out towards top speed.
+ * - Steering lock shrinks with speed and the wheel turns at a limited rate.
+ */
+export function computeDrive(
+  spec: VehicleSpec,
+  input: DriveInput,
+  forwardSpeed: number,
+  currentSteer: number,
+  dt: number,
+): DriveOutput {
+  let engine = 0;
+  let brake = 0;
+  const t = clamp(input.throttle, -1, 1);
+
+  if (t > 0) {
+    if (forwardSpeed < -1) brake = spec.brakeForce * t;
+    else engine = t * spec.engineForce * (1 - clamp(forwardSpeed / spec.maxSpeed, 0, 1));
+  } else if (t < 0) {
+    if (forwardSpeed > 1) brake = spec.brakeForce * -t;
+    else
+      engine = t * spec.engineForce * 0.6 * (1 - clamp(-forwardSpeed / spec.reverseMaxSpeed, 0, 1));
+  } else {
+    brake = spec.coastBrake;
+  }
+
+  const speedFrac = clamp(Math.abs(forwardSpeed) / spec.maxSpeed, 0, 1);
+  const target = clamp(input.steer, -1, 1) * spec.maxSteer * (1 - 0.65 * speedFrac);
+  const maxDelta = spec.steerSpeed * dt;
+  const steer = currentSteer + clamp(target - currentSteer, -maxDelta, maxDelta);
+
+  return { engine, brake, handbrake: input.handbrake ? spec.handbrakeForce : 0, steer };
+}

@@ -1,0 +1,84 @@
+#settings-panel {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 10, 16, 0.65);
+  z-index: 46;
+}
+#settings-panel .card {
+  width: min(520px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: #151a26;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f1e8;
+}
+#settings-panel h3 {
+  margin: 0 0 10px;
+  color: #f7c600;
+  font-size: 22px;
+}
+#settings-panel .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+#settings-panel select,
+#settings-panel input[type='range'] {
+  min-width: 160px;
+}
+#settings-panel select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #2a3350;
+  color: #f4f1e8;
+  border: 0;
+}
+#settings-panel button.close {
+  margin-top: 10px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #f7c600;
+  color: #1b1b1b;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* Accessibility switches applied on <html> by the game. */
+html {
+  --gk-subtitle-scale: 1;
+}
+.dlg-sub,
+.dlg-bubble {
+  font-size: calc(1em * var(--gk-subtitle-scale));
+}
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-colorblind='true'] #bar .chaos .fill {
+  background: linear-gradient(90deg, #4aa3ff, #ffd23f, #ff7a00);
+}
+html[data-colorblind='true'] #bar .money {
+  color: #7fc8ff;
+}
+html[data-colorblind='true'] #bar .dot {
+  background: #4aa3ff;
+}
+html[data-colorblind='true'] #bar .dot.bad {
+  background: #ff9a00;
+}
+html[data-colorblind='true'] #toast.good {
+  border-color: #4aa3ff;
+}
+html[data-colorblind='true'] #toast.bad {
+  border-color: #ff9a00;
+}

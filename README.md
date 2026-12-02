@@ -1,0 +1,115 @@
+# GTA Kolkata
+
+An original, GTA-inspired open-world browser game set in a stylised Kolkata: drive a yellow taxi
+across Howrah Bridge, ride the tram down Park Street, dodge monsoon rain and friendly cartoon
+police, and visit the Durga Puja pandals at night. TypeScript + Vite + Three.js + Rapier in the
+browser, Fastify + PostgreSQL for saves and leaderboards, everything runs with Docker.
+
+All characters, art and story are original. No Rockstar assets, brand logos or real people.
+
+## Quick start
+
+Requires Docker with Compose v2. No Node install needed.
+
+```bash
+docker compose up --build
+```
+
+Then open **http://localhost:5173** and click **Play**.
+
+| Service | URL                          | Notes                        |
+| ------- | ---------------------------- | ---------------------------- |
+| web     | http://localhost:5173        | Vite dev server, hot reload  |
+| api     | http://localhost:3000/health | Fastify, hot reload via tsx  |
+| db      | localhost:5432               | Postgres 16, volume `pgdata` |
+
+Optional: `cp .env.example .env` to change ports/credentials. The first load builds a lot of world
+at once, so give it a few seconds (a "Loading Kolkata" screen shows).
+
+## Controls
+
+| Input                      | Action                                                            |
+| -------------------------- | ----------------------------------------------------------------- |
+| click canvas               | capture the mouse (Esc opens the pause menu); drag to look if capture is blocked |
+| W A S D / arrows           | walk, or accelerate / brake / steer in a vehicle                  |
+| Shift / Space              | run / jump (Space = handbrake while driving)                      |
+| F                          | enter or leave a vehicle, board or leave the tram                 |
+| E                          | start a mission while standing in a yellow beacon                 |
+| H                          | horn (nearby people react, and so does the traffic)               |
+| R / G / M                  | cycle weather / graphics quality / mute                           |
+| P                          | pause menu (save, load, quality, weather, sound, scores)          |
+| V, `[` `]`, hold T         | free camera / step the clock an hour / fast-forward time          |
+
+Touch devices get an on-screen joystick, look pad and buttons automatically.
+
+## What to do
+
+- **Missions** (yellow beacons on the minimap): *Taxi Run*, *Howrah Bridge Dash* (race), *Postcards
+  from Kolkata* (collect at six landmarks), *Runaway Auto* (chase it down Park Street), *Durga Puja
+  Night*. Rewards are rupees; scores go to the API leaderboard.
+- **Chaos meter**: bumping pedestrians (they tumble comically and get up), crashing, running red
+  lights and horn spam raise it. At 60% friendly police cars chase you; lose them or get a small fine.
+- **Weather and time**: day/night cycle with hazy golden hours; monsoon rain makes roads wet and
+  reflective.
+- **Dialogue**: pedestrians, shopkeepers, drivers and taxi fares talk in Bengali script with
+  romanised text and English meaning (subtitles and speech bubbles). See [docs/dialogue.md](docs/dialogue.md).
+- **Saving**: automatic every 45 s and after missions, or from the pause menu. Saves go to the API
+  and to this browser (localStorage) so the game works with the API down.
+
+## Commands
+
+| Command      | Does                                   |
+| ------------ | -------------------------------------- |
+| `make up`    | start the dev stack                    |
+| `make down`  | stop it (`make down V=1` wipes the DB) |
+| `make logs`  | tail logs                              |
+| `make test`  | Vitest (web + api) in containers       |
+| `make lint`  | ESLint + Prettier check                |
+| `make build` | production images (nginx + node)       |
+| `make prod`  | production-like stack on :8080         |
+
+Production uses `docker-compose.prod.yml` and needs `POSTGRES_USER`, `POSTGRES_PASSWORD` and
+`POSTGRES_DB` in the environment or `.env`.
+
+## Project layout
+
+```
+apps/web     game client, organised by system (see docs/architecture.md)
+apps/api     Fastify API: /health, /saves/:slot, /leaderboard
+assets/      models, textures, audio, decoders (see assets/README.md for how to add real assets)
+scripts/     optional tools, e.g. OpenStreetMap road import (docs/osm-import.md)
+docs/        architecture, dialogue guide, OSM import
+```
+
+## Adding content
+
+- **Dialogue lines**: edit `apps/web/src/dialogue/dialogues.json`, see [docs/dialogue.md](docs/dialogue.md).
+- **Real 3D models / sounds**: see [assets/README.md](assets/README.md).
+- **Real Kolkata roads**: `node scripts/osm-import.mjs --fetch`, see [docs/osm-import.md](docs/osm-import.md).
+- **A new vehicle**: add a `VehicleSpec` in `apps/web/src/vehicles/vehicleSpecs.ts` and a body in
+  `vehicleModels.ts`; the headless handling tests in `vehiclePhysics.test.ts` cover every spec.
+- **A new mission**: add a definition to `apps/web/src/missions/defs.ts` (steps: goto, collect,
+  dwell, chase, timer).
+
+## Troubleshooting
+
+- **Port already in use** — set `WEB_PORT` / `API_PORT` / `DB_PORT` in `.env`.
+- **Hot reload doesn't fire (Windows/WSL2, some Macs)** — set `CHOKIDAR_USEPOLLING=true` in `.env`.
+  On WSL2 keep the repo inside the Linux filesystem (`~/…`), not `/mnt/c/…`; it is far faster.
+- **Changed `package.json` but the new dependency is missing** — `node_modules` lives in named
+  volumes; run `docker compose down -v && docker compose up --build`.
+- **Linux file ownership** — containers run as the non-root `node` user (uid 1000); if your uid
+  differs and you hit permission errors on bind mounts, `chown -R 1000:1000 apps`.
+- **Blank page / "WebGL2 unavailable"** — enable hardware acceleration in your browser. Containers
+  need no GPU; rendering happens in your browser.
+- **Slow or choppy** — press `G` for a lower quality preset (the game also lowers it once by itself
+  if it stays slow). Low skips post-processing and shrinks shadows and view distance.
+- **No sound** — browsers start audio only after a click or key press; check `M` isn't muted.
+- **API shows "unreachable"** — `docker compose logs api db`. The API starts even if the DB is
+  down (health reports `degraded`) and the game falls back to localStorage saves.
+- **Mouse look doesn't capture** — some embedded browsers block pointer lock; drag with the mouse.
+
+## Licences and credits
+
+Game code is yours to license as you wish. The Draco and Basis decoders in `assets/` are copied from
+three.js (MIT / Apache-2.0). OpenStreetMap data, if imported, is © OpenStreetMap contributors (ODbL).

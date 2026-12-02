@@ -1,0 +1,95 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0d12;
+  font-family: system-ui, sans-serif;
+  color: #f4f1e8;
+}
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+#hud {
+  font-size: 12px;
+  line-height: 1.5;
+}
+#status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#status li[hidden] {
+  display: none;
+}
+#status li::before {
+  content: '● ';
+}
+#status li.ok::before {
+  color: #4cd964;
+}
+#status li.fail::before {
+  color: #ff5a5a;
+}
+#status li.pending::before {
+  color: #999;
+}
+#fatal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  background: #0b0d12;
+  font-size: 18px;
+}
+#fatal[hidden] {
+  display: none;
+}
+#prompt {
+  position: fixed;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: rgba(10, 12, 18, 0.7);
+  border-radius: 8px;
+  font-size: 15px;
+}
+#speedo {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  font-size: 34px;
+  font-weight: 700;
+  color: #f7c600;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+#controls {
+  position: fixed;
+  bottom: 6px;
+  left: 10px;
+  font-size: 11px;
+  opacity: 0.55;
+}
+#prompt[hidden],
+#speedo[hidden] {
+  display: none;
+}
+#loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0b0d12;
+  color: #f7c600;
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  z-index: 40;
+}

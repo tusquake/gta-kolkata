@@ -1,0 +1,66 @@
+#menu {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 10, 16, 0.72);
+  backdrop-filter: blur(3px);
+  z-index: 50;
+}
+#menu .panel {
+  width: min(460px, 92vw);
+  padding: 26px 28px;
+  border-radius: 14px;
+  background: #151a26;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+#menu h2 {
+  margin: 0;
+  font-size: 34px;
+  color: #f7c600;
+  letter-spacing: 0.04em;
+}
+#menu .tag {
+  margin: 4px 0 14px;
+  opacity: 0.75;
+  font-size: 14px;
+}
+#menu .controls {
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+#menu button {
+  flex: 1;
+  margin: 4px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #2a3350;
+  color: #f4f1e8;
+  font-size: 15px;
+  cursor: pointer;
+}
+#menu button:hover {
+  background: #3b4770;
+}
+#menu button[data-a='play'] {
+  width: calc(100% - 8px);
+  background: #f7c600;
+  color: #1b1b1b;
+  font-weight: 700;
+}
+#menu .row {
+  display: flex;
+}
+#menu .note {
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #7dff9a;
+}
+#menu[hidden] {
+  display: none;
+}

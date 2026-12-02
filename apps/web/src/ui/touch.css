@@ -1,0 +1,53 @@
+#touch {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  touch-action: none;
+  user-select: none;
+}
+#touch .stick {
+  position: absolute;
+  left: 22px;
+  bottom: 70px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  pointer-events: auto;
+}
+#touch .knob {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+#touch .look {
+  position: absolute;
+  right: 0;
+  top: 90px;
+  width: 45%;
+  bottom: 220px;
+  pointer-events: auto;
+}
+#touch .btns {
+  position: absolute;
+  right: 12px;
+  bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 8px;
+  pointer-events: auto;
+}
+#touch button {
+  padding: 14px 10px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  background: rgba(20, 24, 36, 0.7);
+  color: #fff;
+  font-size: 13px;
+}

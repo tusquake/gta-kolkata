@@ -1,0 +1,97 @@
+/* Kothar Khata phrasebook panel. */
+.pb-panel {
+  position: fixed;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 520px);
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(30, 22, 14, 0.94);
+  color: #fdf3dc;
+  border: 1px solid #c9a15a;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 70;
+}
+.pb-panel[hidden] {
+  display: none;
+}
+.pb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pb-title-bn {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.pb-title-en {
+  opacity: 0.75;
+}
+.pb-close {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.pb-search {
+  margin: 10px 0 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #7a5f33;
+  background: #fff8e8;
+  color: #2b1e0e;
+  font: inherit;
+}
+.pb-count {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+.pb-list {
+  overflow-y: auto;
+}
+.pb-row {
+  padding: 8px 4px;
+  border-bottom: 1px solid rgba(201, 161, 90, 0.25);
+}
+.pb-learned .pb-bn {
+  color: #9be28b;
+}
+.pb-bn {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pb-rom {
+  font-style: italic;
+  color: #f0c97a;
+}
+.pb-en {
+  opacity: 0.9;
+}
+.pb-meta {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  display: inline-block;
+  margin-right: 10px;
+}
+.pb-learn {
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #c9a15a;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.pb-empty {
+  padding: 18px 4px;
+  opacity: 0.7;
+}

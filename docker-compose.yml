@@ -1,0 +1,98 @@
+# Development stack: `docker compose up`
+# web (Vite, :5173) -> api (Fastify, :3000) -> db (Postgres 16)
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gtak}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gtak_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-gtak}
+    ports:
+      - '${DB_PORT:-5432}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  api:
+    image: gta-kolkata-api:dev
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      HOST: 0.0.0.0
+      DATABASE_URL: postgres://${POSTGRES_USER:-gtak}:${POSTGRES_PASSWORD:-gtak_dev_password}@db:5432/${POSTGRES_DB:-gtak}
+    ports:
+      - '${API_PORT:-3000}:3000'
+    volumes:
+      - ./apps/api:/app
+      - api_node_modules:/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:3000/health || exit 1']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  web:
+    image: gta-kolkata-web:dev
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      # Where the Vite dev proxy forwards /api/* (container-to-container address).
+      API_PROXY_TARGET: http://api:3000
+      ASSETS_DIR: /assets
+      # Host port the browser connects to; Vite's HMR websocket must use it too.
+      WEB_PORT: ${WEB_PORT:-5173}
+      # Polling is needed for file watching on Windows/WSL2 bind mounts.
+      CHOKIDAR_USEPOLLING: ${CHOKIDAR_USEPOLLING:-false}
+    ports:
+      - '${WEB_PORT:-5173}:5173'
+    volumes:
+      - ./apps/web:/app
+      - web_node_modules:/app/node_modules
+      # Game assets are served by Vite from /assets (see apps/web/vite.config.ts).
+      - ./assets:/assets:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:5173/ >/dev/null || exit 1']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+
+  # Opt-in screenshot runner: `make shots` (headless Chromium with software WebGL).
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.49.1-noble
+    profiles: ['e2e']
+    working_dir: /e2e
+    environment:
+      BASE_URL: http://web:5173
+      SHOT_DIR: /shots
+      ONLY: ${ONLY:-}
+    volumes:
+      - ./e2e:/e2e
+      - ./docs/screenshots:/shots
+    # Run with --no-deps against an already running `web` (make shots does this).
+    command: sh -c "npm install --no-audit --no-fund --loglevel=error && node screenshot.mjs"
+
+volumes:
+  pgdata:
+  api_node_modules:
+  web_node_modules:

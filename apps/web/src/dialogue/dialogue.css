@@ -1,0 +1,64 @@
+/* Dialogue UI: subtitle bar and speech bubbles. */
+.dlg-subtitles {
+  position: fixed;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: min(90vw, 720px);
+  pointer-events: none;
+  text-align: center;
+  z-index: 50;
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif;
+}
+.dlg-sub {
+  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.dlg-sub.dlg-show {
+  opacity: 1;
+}
+.dlg-bn {
+  font-size: 1.6rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.dlg-rom {
+  font-size: 1rem;
+  font-style: italic;
+  color: #ffe9a8;
+}
+.dlg-en {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+.dlg-bubble {
+  position: fixed;
+  left: 0;
+  top: 0;
+  max-width: 220px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  text-align: center;
+  pointer-events: none;
+  z-index: 49;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif;
+}
+.dlg-bubble.dlg-show {
+  opacity: 1;
+}
+.dlg-bubble .dlg-bn {
+  font-size: 1rem;
+}
+.dlg-bubble .dlg-rom {
+  font-size: 0.75rem;
+  color: #555;
+}

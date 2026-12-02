@@ -1,0 +1,13 @@
+/* Codex-specific tweaks on top of panel.css. */
+.codex-panel .cp-card {
+  width: min(760px, 94vw);
+}
+.codex-panel .cp-lang {
+  display: flex;
+  gap: 4px;
+}
+.codex-panel .cp-item .tags {
+  margin-top: 6px;
+  font-size: 11px;
+  opacity: 0.6;
+}

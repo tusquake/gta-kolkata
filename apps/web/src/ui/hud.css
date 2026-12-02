@@ -1,0 +1,185 @@
+/* Compact top-left bar: money, chaos, time of day, one-line objective. */
+#bar {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 16px);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.55);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  user-select: none;
+}
+#bar .money {
+  color: #7dff9a;
+}
+#bar .chaos {
+  width: 46px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+#bar .chaos .fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #4cd964, #f7c600, #ff5a5a);
+  transition: width 0.25s;
+}
+#bar .chaos.hot .fill {
+  animation: gk-pulse 0.5s infinite alternate;
+}
+@keyframes gk-pulse {
+  to {
+    filter: brightness(1.6);
+  }
+}
+#bar .time {
+  opacity: 0.9;
+}
+#bar .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4cd964;
+}
+#bar .dot.bad {
+  background: #ff5a5a;
+}
+#bar .wanted {
+  color: #ff6a6a;
+}
+#bar .obj {
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #f7c600;
+}
+#bar .obj .t {
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+#bar .obj .t.low {
+  color: #ff5a5a;
+}
+
+/* Expanded details: hold Tab or tap the bar. */
+#expanded {
+  position: fixed;
+  top: 40px;
+  left: 8px;
+  min-width: 260px;
+  max-width: min(420px, calc(100vw - 16px));
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(10, 12, 18, 0.8);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+#expanded h4 {
+  margin: 8px 0 2px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f7c600;
+}
+#expanded h4:first-child {
+  margin-top: 0;
+}
+#expanded .objfull .title {
+  font-weight: 700;
+  color: #f7c600;
+}
+#expanded .objfull .timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+#toast {
+  position: fixed;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 26px;
+  border-radius: 10px;
+  background: rgba(10, 12, 18, 0.8);
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+  max-width: 90vw;
+}
+#toast.good {
+  border: 2px solid #7dff9a;
+}
+#toast.bad {
+  border: 2px solid #ff5a5a;
+}
+#toast small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+#minimap {
+  position: fixed;
+  left: 14px;
+  bottom: 30px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  background: #1c2230;
+}
+#worldmap {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 40;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+
+#bar .stamina {
+  width: 34px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+#bar .stamina .fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #6ec8ff;
+}
+#bar .stamina.low .fill {
+  background: #ff9a3c;
+}
+
+/* Photo mode hides every game overlay except the frame. */
+body.photo-mode #bar,
+body.photo-mode #expanded,
+body.photo-mode #minimap,
+body.photo-mode #prompt,
+body.photo-mode #speedo,
+body.photo-mode #controls,
+body.photo-mode .dlg-subtitles {
+  display: none !important;
+}

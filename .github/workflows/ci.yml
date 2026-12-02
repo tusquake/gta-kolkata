@@ -1,0 +1,18 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build dev images
+        run: docker compose build web api
+      - name: Lint
+        run: make lint
+      - name: Test
+        run: make test
+      - name: Production build
+        run: make build

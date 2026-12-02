@@ -1,0 +1,11 @@
+FROM node:20-alpine
+WORKDIR /app
+
+# Dependency layer is cached until package files change.
+COPY package.json package-lock.json ./
+RUN npm ci && chown -R node:node /app
+
+# Source is bind-mounted at runtime; node_modules lives in a named volume.
+USER node
+EXPOSE 5173
+CMD ["npm", "run", "dev"]

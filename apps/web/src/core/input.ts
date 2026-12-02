@@ -1,0 +1,75 @@
+/** Keyboard + mouse state. Mouse-look uses pointer lock (click the canvas to capture). */
+export class Input {
+  private readonly down = new Set<string>();
+  private readonly pressedThisFrame = new Set<string>();
+  private lookX = 0;
+  private lookY = 0;
+
+  constructor(private readonly canvas: HTMLCanvasElement) {
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Tab') e.preventDefault(); // Tab shows HUD details; don't move focus
+      if (!e.repeat) this.pressedThisFrame.add(e.code);
+      this.down.add(e.code);
+    });
+    window.addEventListener('keyup', (e) => this.down.delete(e.code));
+    window.addEventListener('blur', () => this.down.clear());
+    canvas.addEventListener('click', () => {
+      // Some embedded browsers refuse pointer lock; the drag-to-look fallback below covers that.
+      Promise.resolve(canvas.requestPointerLock?.()).catch(() => undefined);
+    });
+    // Fallback when the browser refuses pointer lock: drag with the mouse to look around.
+    let dragging = false;
+    canvas.addEventListener('mousedown', () => (dragging = true));
+    window.addEventListener('mouseup', () => (dragging = false));
+    document.addEventListener('mousemove', (e) => {
+      if (document.pointerLockElement !== this.canvas && !dragging) return;
+      this.lookX += e.movementX;
+      this.lookY += e.movementY;
+    });
+  }
+
+  /** True when mouse capture is active, or a touch device is driving the controls. */
+  touchMode = false;
+
+  get locked(): boolean {
+    return this.touchMode || document.pointerLockElement === this.canvas;
+  }
+
+  /** On-screen controls feed key presses and look deltas through these. */
+  setVirtual(code: string, down: boolean): void {
+    if (down && !this.down.has(code)) this.pressedThisFrame.add(code);
+    if (down) this.down.add(code);
+    else this.down.delete(code);
+  }
+
+  addLook(dx: number, dy: number): void {
+    this.lookX += dx;
+    this.lookY += dy;
+  }
+
+  isDown(code: string): boolean {
+    return this.down.has(code);
+  }
+
+  /** True only on the frame the key went down. */
+  pressed(code: string): boolean {
+    return this.pressedThisFrame.has(code);
+  }
+
+  /** Marks a key press as handled so nothing else reacts to it this frame. */
+  consume(code: string): void {
+    this.pressedThisFrame.delete(code);
+  }
+
+  /** Mouse movement since the last call. */
+  consumeLook(): [number, number] {
+    const out: [number, number] = [this.lookX, this.lookY];
+    this.lookX = this.lookY = 0;
+    return out;
+  }
+
+  /** Call once at the end of every frame. */
+  endFrame(): void {
+    this.pressedThisFrame.clear();
+  }
+}

@@ -1,0 +1,123 @@
+/* Shared base styles for the culture panels (codex, achievements, shop). */
+.culture-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 10, 16, 0.72);
+  backdrop-filter: blur(3px);
+  color: #f3ecdc;
+}
+.culture-panel[hidden] {
+  display: none;
+}
+.culture-panel .cp-card {
+  width: min(720px, 94vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #1b1710;
+  border: 1px solid rgba(247, 198, 0, 0.35);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.culture-panel .cp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.culture-panel .cp-title {
+  margin: 0;
+  font-size: 22px;
+  color: #f7c600;
+}
+.culture-panel .cp-sub {
+  font-size: 12.5px;
+  opacity: 0.75;
+}
+.culture-panel .cp-close,
+.culture-panel .cp-btn,
+.culture-panel .cp-tab {
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 12px;
+  background: #3a2f17;
+  color: #f3ecdc;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.culture-panel .cp-btn:hover:not(:disabled),
+.culture-panel .cp-tab:hover,
+.culture-panel .cp-close:hover {
+  background: #54421f;
+}
+.culture-panel .cp-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.culture-panel .cp-btn.primary,
+.culture-panel .cp-tab.active {
+  background: #f7c600;
+  color: #2a2000;
+  font-weight: 700;
+}
+.culture-panel .cp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.culture-panel .cp-list {
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+  padding-right: 4px;
+}
+.culture-panel .cp-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #251f13;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.culture-panel .cp-item.locked {
+  opacity: 0.55;
+}
+.culture-panel .cp-item.done {
+  border-color: rgba(247, 198, 0, 0.55);
+}
+.culture-panel .cp-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+.culture-panel .cp-name-2 {
+  font-size: 12.5px;
+  opacity: 0.8;
+}
+.culture-panel .cp-text {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.culture-panel .cp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.culture-panel .cp-bar {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.culture-panel .cp-bar > i {
+  display: block;
+  height: 100%;
+  background: #f7c600;
+}

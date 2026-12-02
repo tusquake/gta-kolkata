@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "file": "my-tea-stall-loop.mp3",
+      "track": "adda-lofi",
+      "gain": 0.9,
+      "calm": true
+    },
+    {
+      "file": "evening-on-park-street.ogg",
+      "zone": "park-street",
+      "label": { "bengali": "পার্ক স্ট্রিটের সন্ধ্যা", "english": "Evening on Park Street" },
+      "mode": "decode"
+    },
+    {
+      "file": "temple-morning.ogg",
+      "zone": "kalighat-temple",
+      "calm": true,
+      "sacred": true
+    }
+  ]
+}
