@@ -14,8 +14,12 @@ export class StatusPanel {
   private readonly rows = new Map<string, HTMLLIElement>();
   private readonly states = new Map<string, State>();
 
-  /** True when the API and database both report OK. */
+  /** True when there is no API at all (a static deploy): the game runs on browser storage. */
+  private offline = false;
+
+  /** True when the API and database both report OK, or there is simply no API (offline mode). */
   get healthy(): boolean {
+    if (this.offline) return true;
     return this.states.get('api') === 'ok' && this.states.get('db') === 'ok';
   }
 
@@ -29,19 +33,27 @@ export class StatusPanel {
     this.states.set(key, state);
     li.className = state;
     li.title = text;
-    li.hidden = state === 'ok' && HIDE_WHEN_OK.has(key);
+    li.hidden =
+      (state === 'ok' && HIDE_WHEN_OK.has(key)) ||
+      (this.offline && (key === 'api' || key === 'db'));
     li.textContent = state === 'fail' ? text : shortLabel(key, text);
   }
 
-  /** Polls the API health endpoint and updates the API + DB rows. */
+  /**
+   * Polls the API health endpoint and updates the API + DB rows. With no API (for example the
+   * free static deploy) the rows are hidden and polling slows to once every 30 s: that is a normal
+   * state, not an error.
+   */
   async pollHealth(intervalMs = 5000): Promise<void> {
     const check = async () => {
       const r = await fetchHealth();
       if (!r.ok) {
-        this.set('api', 'fail', `API: unreachable (${r.error})`);
-        this.set('db', 'pending', 'Database: unknown');
+        this.offline = true;
+        this.set('api', 'pending', 'Offline mode: saves stay in this browser');
+        this.set('db', 'pending', 'Offline mode');
         return;
       }
+      this.offline = false;
       this.set('api', 'ok', `API: up ${Math.round(r.data.uptime)}s`);
       this.set(
         'db',
@@ -49,10 +61,13 @@ export class StatusPanel {
         r.data.db.connected ? 'Database: connected' : `Database: ${r.data.db.error ?? 'down'}`,
       );
     };
+    const loop = async () => {
+      await check();
+      setTimeout(() => void loop(), this.offline ? 30_000 : intervalMs);
+    };
     this.set('api', 'pending', 'API: checking…');
     this.set('db', 'pending', 'Database: checking…');
-    await check();
-    setInterval(check, intervalMs);
+    await loop();
   }
 }
 

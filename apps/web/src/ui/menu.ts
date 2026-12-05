@@ -7,6 +7,10 @@ export interface MenuActions {
   cycleWeather(): string;
   toggleSound(): string;
   scores(): Promise<string> | string;
+  /** Optional: opens the phone (activities). */
+  openPhone?(): void;
+  /** When set, Save / Load open the slot picker instead of using the single slot. */
+  openSlots?(): void;
 }
 
 /**
@@ -32,18 +36,20 @@ export class Menu {
         <div class="controls">
           <b>WASD</b> move · <b>Shift</b> run · <b>Space</b> jump / handbrake · <b>F</b> enter or leave a vehicle ·
           <b>E</b> start a mission · <b>H</b> horn · <b>mouse</b> look ·
-          <b>.</b> / click punch · <b>,</b> kick · <b>Shift+.</b> heavy swing
+          <b>.</b> / click punch · <b>,</b> kick · <b>Shift+.</b> heavy swing ·
+          <b>4</b> radio stations · <b>F3</b> diagnostics · <b>U</b> settings and key rebinding · controller supported
         </div>
         <button data-a="play">Play / Resume</button>
         <div class="row">
-          <button data-a="save">Save</button>
-          <button data-a="load">Load</button>
+          <button data-a="save">Save · সেভ</button>
+          <button data-a="load">Load · লোড</button>
         </div>
         <div class="row">
           <button data-a="quality">Quality</button>
           <button data-a="weather">Weather</button>
           <button data-a="sound">Sound</button>
           <button data-a="scores">Scores</button>
+          <button data-a="phone">📱 Phone</button>
         </div>
         <div class="note"></div>
       </div>`;
@@ -90,6 +96,12 @@ export class Menu {
   private async handle(a: string): Promise<void> {
     const A = this.actions;
     if (a === 'play') return this.resume();
+    if (a === 'phone' && A.openPhone) {
+      this.hide();
+      A.openPhone();
+      return;
+    }
+    if ((a === 'save' || a === 'load') && A.openSlots) return A.openSlots();
     this.note.textContent =
       a === 'save'
         ? await A.save()

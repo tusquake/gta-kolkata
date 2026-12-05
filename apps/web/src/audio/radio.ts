@@ -26,6 +26,8 @@ export const RADIO_STATIONS: readonly RadioStation[] = [
   { id: 'silence', bengali: 'নীরবতা', english: 'Silence', tracks: [] },
 ];
 
+export const USER_STATION_ID = 'my-songs';
+
 export interface Label {
   bengali: string;
   english: string;
@@ -37,7 +39,42 @@ export class Radio {
   /** Bumped by the music manager to rotate between a station's tracks. */
   rotation = 0;
 
-  constructor(readonly stations: readonly RadioStation[] = RADIO_STATIONS) {}
+  /** Own copy, so a "My Songs" station can be added without touching the shared list. */
+  stations: readonly RadioStation[];
+
+  constructor(stations: readonly RadioStation[] = RADIO_STATIONS) {
+    this.stations = [...stations];
+  }
+
+  /**
+   * Adds (or updates / removes when empty) the "My Songs" station from the drop-in music library;
+   * it sits just before Silence. Keeps the current station selected.
+   */
+  setUserTracks(ids: readonly string[]): void {
+    const current = this.station.id;
+    const rest = this.stations.filter((s) => s.id !== USER_STATION_ID);
+    if (ids.length) {
+      const at = Math.max(
+        0,
+        rest.findIndex((s) => s.id === 'silence'),
+      );
+      const my: RadioStation = {
+        id: USER_STATION_ID,
+        bengali: 'আমার গান',
+        english: 'My Songs',
+        tracks: [...ids],
+      };
+      rest.splice(at, 0, my);
+    }
+    this.stations = rest;
+    const i = this.stations.findIndex((s) => s.id === current);
+    this.index = i < 0 ? 0 : i;
+  }
+
+  /** Index of the current station (for list UIs). */
+  get currentIndex(): number {
+    return this.index;
+  }
 
   get station(): RadioStation {
     return this.stations[this.index]!;

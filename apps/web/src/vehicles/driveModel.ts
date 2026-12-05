@@ -5,6 +5,8 @@ export interface DriveInput {
   throttle: number;
   steer: number;
   handbrake: boolean;
+  /** Driving-skill steering assist, 0..0.2 (quicker wheel, more lock kept at speed). */
+  assist?: number;
 }
 
 export interface DriveOutput {
@@ -49,8 +51,9 @@ export function computeDrive(
   }
 
   const speedFrac = clamp(Math.abs(forwardSpeed) / spec.maxSpeed, 0, 1);
-  const target = clamp(input.steer, -1, 1) * spec.maxSteer * (1 - 0.65 * speedFrac);
-  const maxDelta = spec.steerSpeed * dt;
+  const assist = clamp(input.assist ?? 0, 0, 0.2);
+  const target = clamp(input.steer, -1, 1) * spec.maxSteer * (1 - (0.65 - assist) * speedFrac);
+  const maxDelta = spec.steerSpeed * dt * (1 + assist);
   const steer = currentSteer + clamp(target - currentSteer, -maxDelta, maxDelta);
 
   return { engine, brake, handbrake: input.handbrake ? spec.handbrakeForce : 0, steer };

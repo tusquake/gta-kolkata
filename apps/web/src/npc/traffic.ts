@@ -16,6 +16,13 @@ import {
   groundOffset,
   type VehicleSpec,
 } from '../vehicles/vehicleSpecs';
+import {
+  activeCars,
+  honkCooldown,
+  honkDelay,
+  jamLevel,
+  jamSpeedMultiplier,
+} from '../world/realism/trafficCurve';
 import type { Route } from './route';
 import type { TrafficLights } from './trafficLights';
 
@@ -87,6 +94,8 @@ interface Car {
   /** 0..1 progress of pulling over for an ambulance. */
   pull: number;
   removed: boolean;
+  /** Off the road for now (quiet hours): hidden, parked far below, ignored by everything. */
+  dormant: boolean;
 }
 
 /** A traffic vehicle near the player (see Traffic.nearestCar). */
@@ -137,6 +146,11 @@ export class Traffic {
   private clock = 0;
   private emergency: { x: number; z: number } | null = null;
   private readonly respawns: { route: Route; spec: VehicleSpec; due: number }[] = [];
+  /** 0..1 how jammed the avenues are (rush hour). */
+  private jam = 0;
+  private targetActive = Infinity;
+  private fleetTimer = 0;
+  private lastJamHonk = -10;
 
   constructor(
     private readonly world: RAPIER.World,
@@ -161,6 +175,67 @@ export class Traffic {
       this.spawn(route, spec, rng);
     }
     this.spreadOut();
+  }
+
+  /** Current jam level 0..1. */
+  get jamAmount(): number {
+    return this.jam;
+  }
+
+  /** Cars currently on the road (not parked for quiet hours or borrowed by the player). */
+  get activeCount(): number {
+    let n = 0;
+    for (const c of this.cars) if (!c.removed && !c.dormant) n++;
+    return n;
+  }
+
+  /** W05: tell traffic the hour; it follows the rush-hour density curve and jam level. */
+  setHour(hour: number): void {
+    this.jam = jamLevel(hour);
+    let fleet = 0;
+    for (const c of this.cars) if (!c.removed) fleet++;
+    this.targetActive = activeCars(fleet, hour);
+  }
+
+  /** Adds or removes one car at a time (out of the player's sight) to follow the density curve. */
+  private adjustFleet(dt: number, player: PlayerObstacle | null): void {
+    this.fleetTimer -= dt;
+    if (this.fleetTimer > 0 || this.targetActive === Infinity) return;
+    this.fleetTimer = 0.6;
+    const active = this.activeCount;
+    const dist = (c: Car): number => {
+      if (!player) return Infinity;
+      const p = c.route.at(c.s);
+      return Math.hypot(p.x - player.x, p.z - player.z);
+    };
+    if (active > this.targetActive) {
+      let pick: Car | null = null;
+      let far = 90;
+      for (const c of this.cars) {
+        if (c.removed || c.dormant) continue;
+        const d = dist(c);
+        if (d > far) {
+          far = d;
+          pick = c;
+        }
+      }
+      if (!pick) return;
+      pick.dormant = true;
+      pick.visual.root.visible = false;
+      pick.body.setNextKinematicTranslation({ x: 0, y: -300, z: 0 });
+    } else if (active < this.targetActive) {
+      const car = this.cars.find((c) => c.dormant && !c.removed);
+      if (!car) return;
+      for (let k = 0; k < 12; k++) {
+        car.s = Math.random() * car.route.length;
+        if (dist(car) > 120) break;
+      }
+      if (dist(car) <= 120) return; // no safe spot this time
+      car.dormant = false;
+      car.v = car.desired * 0.7;
+      car.blockedFor = 0;
+      car.visual.root.visible = true;
+    }
   }
 
   get count(): number {
@@ -212,6 +287,7 @@ export class Traffic {
       visual,
       body,
       removed: false,
+      dormant: false,
       blockedFor: 0,
       honkCooldown: rng() * 5,
       yawBoost: 0,
@@ -263,6 +339,7 @@ export class Traffic {
 
   update(dt: number, time: number, player: PlayerObstacle | null): void {
     this.clock = time;
+    this.adjustFleet(dt, player);
     for (let i = this.respawns.length - 1; i >= 0; i--) {
       const r = this.respawns[i]!;
       if (r.due > time) continue;
@@ -280,7 +357,7 @@ export class Traffic {
     // Cars grouped by route and ordered by position so each knows its leader.
     const byRoute = new Map<Route, Car[]>();
     for (const c of this.cars) {
-      if (c.removed) continue;
+      if (c.removed || c.dormant) continue;
       let l = byRoute.get(c.route);
       if (!l) byRoute.set(c.route, (l = []));
       l.push(c);
@@ -329,17 +406,24 @@ export class Traffic {
 
         const boost = c.yawBoost > 0 ? 1.25 : 1;
         c.yawBoost = Math.max(0, c.yawBoost - dt);
-        c.v = stepSpeed(c.v, Math.min(c.desired * boost, safeSpeed(gap), cap), dt);
+        const jamMul = jamSpeedMultiplier(this.jam, c.s, time);
+        c.v = stepSpeed(c.v, Math.min(c.desired * boost * jamMul, safeSpeed(gap), cap), dt);
         c.s += c.v * dt;
         if (!route.closed && c.s > route.length - 5) c.s = 5; // open routes recycle at the end
 
-        // Honk when stuck behind the player for a while.
-        c.blockedFor = blockedByPlayer && c.v < 0.4 ? c.blockedFor + dt : 0;
+        // Honk when stuck behind the player, or (in a jam) nose to tail near the player.
+        const jamStuck = this.jam > 0.3 && gap < 3.5 && c.v < 0.8;
+        const stuck = blockedByPlayer ? c.v < 0.4 : jamStuck;
+        c.blockedFor = stuck ? c.blockedFor + dt : 0;
         c.honkCooldown -= dt;
-        if (c.blockedFor > 2 && c.honkCooldown <= 0) {
-          c.honkCooldown = 6 + Math.random() * 3;
+        if (c.blockedFor > honkDelay(this.jam) && c.honkCooldown <= 0) {
           const p = route.at(c.s);
-          this.events.onHonk?.(new THREE.Vector3(p.x, p.y, p.z), c.spec);
+          const near = player ? Math.hypot(p.x - player.x, p.z - player.z) < 50 : false;
+          if (blockedByPlayer || (near && time - this.lastJamHonk > 1.2)) {
+            c.honkCooldown = honkCooldown(this.jam, Math.random());
+            if (!blockedByPlayer) this.lastJamHonk = time;
+            this.events.onHonk?.(new THREE.Vector3(p.x, p.y, p.z), c.spec);
+          }
         }
       });
     }
@@ -349,7 +433,7 @@ export class Traffic {
   /** Writes car poses to meshes and kinematic bodies. */
   private place(dt: number): void {
     for (const c of this.cars) {
-      if (c.removed) continue;
+      if (c.removed || c.dormant) continue;
       const p = c.route.at(c.s);
       const lane = LANE_OFFSET + c.pull * PULL_OVER;
       const x = p.x + p.nx * lane;
@@ -370,7 +454,7 @@ export class Traffic {
     let best: Car | null = null;
     let bd = Infinity;
     for (const c of this.cars) {
-      if (c.removed) continue;
+      if (c.removed || c.dormant) continue;
       const p = c.route.at(c.s);
       const d = (p.x - x) ** 2 + (p.z - z) ** 2;
       if (d < bd) {
@@ -387,7 +471,7 @@ export class Traffic {
   nearestCar(x: number, z: number, reach: number): TrafficCarInfo | null {
     let best: TrafficCarInfo | null = null;
     for (const c of this.cars) {
-      if (c.removed) continue;
+      if (c.removed || c.dormant) continue;
       const p = c.route.at(c.s);
       const lane = LANE_OFFSET + c.pull * PULL_OVER;
       const cx = p.x + p.nx * lane;

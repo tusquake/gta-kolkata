@@ -20,7 +20,12 @@ export class SettingsPanel {
   constructor(
     private readonly store: SettingsStore,
     private readonly festivals: () => { id: string; label: string }[],
-    private readonly extra: { quality: () => string; cycleQuality: () => string },
+    private readonly extra: {
+      quality: () => string;
+      cycleQuality: () => string;
+      /** Optional extra section (key rebinding) added above the cheat list. */
+      controls?: () => HTMLElement;
+    },
   ) {
     this.root.id = 'settings-panel';
     this.root.hidden = true;
@@ -150,6 +155,7 @@ export class SettingsPanel {
     );
     card.append(row('গ্রাফিক্স মান · Quality', q));
 
+    if (this.extra.controls) card.append(this.extra.controls());
     card.append(cheatsHelp());
 
     const close = document.createElement('button');

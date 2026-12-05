@@ -15,3 +15,9 @@
   calendar hooks that were only checked lightly.
 - Browser checks ran at about 1 fps in the software-rendered preview, so effects (fireworks, new
   crowds) are verified for logic, not smoothness.
+- Round 1 of ROADMAP_100 (24 features) was unit-tested and spot-checked in a slow software-rendered
+  browser. Not seen live: lightning and thunder, puddles, mist, fireworks, the race ghost, postcard
+  meshes, gamepad input, key rebinding. Fuel level, damage and wanted stars are not saved.
+- Shop hours tint the shared shop material rather than closing individual shops (no shutter model).
+- Reputation never decays; "help" deeds are not triggered anywhere yet.
+- Phone, gigs and properties text is Bengali and English only (no Hindi yet).

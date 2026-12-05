@@ -6,7 +6,10 @@ import { AudioMixer, type BusName, type StorageLike } from './mixer';
 import { CompositeBackend, FileBackend, SynthBackend } from './musicBackend';
 import { MusicManager } from './musicManager';
 import { Radio, type Label } from './radio';
+import { labelFor, userTrackIds } from './radioPicker';
+import { TRACK_INFO } from './tracks';
 import { isSacredZone } from './zones';
+import { playLightReturn, playThunder } from './weatherSounds';
 
 export interface AudioState {
   listener: { x: number; z: number };
@@ -80,6 +83,7 @@ export class AudioEngine {
         if (m.entries.length) {
           this.library = new MusicLibrary(m.entries);
           this.music?.setLibrary(this.library);
+          this.radio.setUserTracks(userTrackIds(m.entries, (id) => id in TRACK_INFO));
         }
       });
     }
@@ -140,6 +144,11 @@ export class AudioEngine {
   nextStation(): Label {
     const s = this.radio.next();
     return { bengali: s.bengali, english: s.english };
+  }
+
+  /** Names of a track id (synthesised or the user's own file), for the radio picker. */
+  trackLabel(id: string): Label | null {
+    return labelFor(id, TRACK_INFO[id], this.library);
   }
 
   /** What is playing, for the HUD; null when silent. */
@@ -207,6 +216,23 @@ export class AudioEngine {
       o.start(t);
       o.stop(t + 0.45);
     }
+  }
+
+  /** Rolling thunder (already delayed by distance); softer in calm mode, capped at sacred places. */
+  thunder(gain: number, distance: number): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.noise) return;
+    const k = (this.calm ? 0.6 : 1) * (this.sacred ? 0.5 : 1);
+    const env: SynthEnv = { ctx, out: this.mixer.bus('effects'), noise: this.noise };
+    playThunder(env, ctx.currentTime + 0.02, Math.min(gain * k, this.sacred ? 0.5 : 1), distance);
+  }
+
+  /** Soft mains hum when street lights come back after a power cut. */
+  lightReturn(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.noise) return;
+    const env: SynthEnv = { ctx, out: this.mixer.bus('effects'), noise: this.noise };
+    playLightReturn(env, ctx.currentTime + 0.02, (this.calm ? 0.5 : 1) * (this.sacred ? 0.5 : 1));
   }
 
   /** Two-ping tram bell. */

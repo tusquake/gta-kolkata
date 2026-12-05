@@ -3,7 +3,7 @@ import type { BoxDef } from '../../physics/colliders';
 import { SITES } from '../constants';
 import type { RoadDef } from '../roadData';
 import { Ferries } from './ferries';
-import { GlowSet } from './glow';
+import { GLOW_GROUP, GlowSet } from './glow';
 import { buildPrincepGhat, buildScienceCity, buildStadium, buildVictoria } from './monuments';
 import { buildPandals } from './pandal';
 import { buildStreetPandals } from './streetPandals';
@@ -22,6 +22,7 @@ export class Landmarks {
   readonly glow = new GlowSet();
   private readonly ferries: Ferries;
   private readonly warmLights: THREE.PointLight[] = [];
+  private warmLightPower = 1;
 
   constructor(roads: RoadDef[]) {
     this.group.name = 'landmarks';
@@ -78,7 +79,7 @@ export class Landmarks {
       toneMapped: false,
       side: THREE.DoubleSide,
     });
-    this.glow.track(signMat, 0.55, 1.9);
+    this.glow.track(signMat, 0.55, 1.9, GLOW_GROUP.sign);
     this.group.add(new THREE.Mesh(buildSignGeometry([...life.signs, ...named]), signMat));
 
     this.ferries = new Ferries(this.glow);
@@ -97,11 +98,21 @@ export class Landmarks {
     }
   }
 
+  /** Power-cut / shop-hours brightness of the street lamps and shop signs (1 = normal). */
+  setLampPower(k: number): void {
+    this.glow.setGroupScale(GLOW_GROUP.lamp, k);
+    this.warmLightPower = k;
+  }
+
+  setSignPower(k: number): void {
+    this.glow.setGroupScale(GLOW_GROUP.sign, k);
+  }
+
   /** night in 0..1. */
   update(time: number, night: number): void {
     const twinkle = 0.85 + Math.sin(time * 5.1) * 0.08 + Math.sin(time * 13.3) * 0.05;
     this.glow.update(night, twinkle);
     this.ferries.update(time);
-    this.warmLights.forEach((l) => (l.intensity = night * 220));
+    this.warmLights.forEach((l) => (l.intensity = night * 220 * this.warmLightPower));
   }
 }

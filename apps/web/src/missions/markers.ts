@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 /** One glowing beacon: translucent beam, ground ring and optional spinning gem. */
-function makeBeacon(color: number, radius: number, withGem: boolean) {
+export function makeBeacon(color: number, radius: number, withGem: boolean) {
   const group = new THREE.Group();
   const beamMat = new THREE.MeshBasicMaterial({
     color,

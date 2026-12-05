@@ -5,7 +5,7 @@ import { CodexPanel } from '../culture/codex/CodexPanel';
 import { GameCalendar } from '../culture/calendar/GameCalendar';
 import { FOOD_BY_ID } from '../culture/food/foods';
 import { FoodSystem, type Wallet } from '../culture/food/FoodSystem';
-import type { Activity } from '../culture/food/StaminaState';
+import { STAMINA_RATES, type Activity } from '../culture/food/StaminaState';
 import { Shop } from '../culture/shop/Shop';
 import { ShopPanel } from '../culture/shop/ShopPanel';
 import type { ShopItem } from '../culture/shop/items';
@@ -34,6 +34,9 @@ export class CultureHub {
   readonly shopPanel: ShopPanel;
   private lastHour = 0;
   private rainSeconds = 0;
+  /** Set by the progression system: stall price multiplier (reputation) and sprint stamina saving. */
+  priceFactor = 1;
+  staminaSaving = 0;
 
   constructor(
     wallet: Wallet,
@@ -47,7 +50,11 @@ export class CultureHub {
     });
     this.codex = new Codex({});
     this.food = new FoodSystem({
-      wallet,
+      // Stall prices follow the player's reputation in the neighbourhood (progress/reputation.ts).
+      wallet: {
+        getMoney: () => wallet.getMoney(),
+        spend: (n) => wallet.spend(Math.round(n * this.priceFactor)),
+      },
       onFirstEat: (food) =>
         this.notify(food.bengali, `${food.english}: new on your food trail`, 'good'),
     });
@@ -81,6 +88,8 @@ export class CultureHub {
 
   update(dt: number, activity: Activity, rain: number): void {
     this.food.update(dt, activity);
+    if (this.staminaSaving > 0 && (activity === 'sprinting' || activity === 'running'))
+      this.food.stamina.restore(STAMINA_RATES[activity] * dt * this.staminaSaving);
     if (rain > 0.5) {
       this.rainSeconds += dt;
       if (this.rainSeconds >= 60) {
@@ -120,7 +129,7 @@ export class CultureHub {
     const f = FOOD_BY_ID[pick]!;
     this.notify(
       f.bengali,
-      `${f.english} · −₹${r.price} · stamina +${Math.round(r.staminaRestored)}`,
+      `${f.english} · −₹${Math.round(r.price * this.priceFactor)} · stamina +${Math.round(r.staminaRestored)}`,
       'info',
     );
     this.achievements.setCounter('foods', r.trailCount);

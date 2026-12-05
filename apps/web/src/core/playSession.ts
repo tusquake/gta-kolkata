@@ -46,6 +46,10 @@ export class PlaySession {
   alwaysRun = false;
   /** Optional: whether the player may sprint right now (stamina). */
   canRun: (() => boolean) | null = null;
+  /** Driving-skill steering assist (0..0.2), set by the progression system. */
+  drivingAssist = 0;
+  /** Optional: true while a vehicle's engine must not respond to the throttle (no fuel, refuelling). */
+  engineCut: ((v: Vehicle) => boolean) | null = null;
   /** Optional: show a short message to the player (e.g. 'bring the boat closer to the bank'). */
   notice: ((text: string) => void) | null = null;
   /** Optional: prompt text when an NPC vehicle is in reach. */
@@ -133,7 +137,12 @@ export class PlaySession {
     } else if (this.current) {
       const throttle = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0);
       const steer = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0);
-      this.current.physics.input = { throttle, steer, handbrake: k && i.isDown('Space') };
+      this.current.physics.input = {
+        throttle: this.engineCut?.(this.current) ? 0 : throttle,
+        steer,
+        handbrake: k && i.isDown('Space'),
+        assist: this.drivingAssist,
+      };
       if (k && i.pressed('KeyF')) this.tryExit();
     }
 

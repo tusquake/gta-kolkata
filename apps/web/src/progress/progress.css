@@ -1,0 +1,82 @@
+#xp-chip {
+  position: fixed;
+  top: 40px;
+  left: 8px;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 8px;
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.55);
+  color: #ffe9a8;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+#xp-chip[hidden] {
+  display: none;
+}
+#xp-chip .xp-track {
+  width: 54px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+#xp-chip .xp-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #f7c600, #ff9d4a);
+  transition: width 0.4s;
+}
+#xp-chip .xp-gain {
+  color: #7dff9a;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+#xp-chip .xp-gain.on {
+  opacity: 1;
+  transition: none;
+}
+.stats-panel .st-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.stats-panel .st-cell {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #251f13;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.stats-panel .st-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f7c600;
+}
+.stats-panel .st-lbl {
+  font-size: 12px;
+  opacity: 0.85;
+}
+.stats-panel h3 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  color: #f7c600;
+}
+.stats-panel .cp-list {
+  display: block;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.stats-panel .st-line {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.stats-panel .st-line.off {
+  opacity: 0.5;
+}

@@ -95,6 +95,10 @@ export class CombatHub {
   readonly healthState = new Health();
   readonly wanted: WantedLevel;
   readonly melee = new MeleeState();
+  /** Punch damage multiplier (the progression system raises it with the strength skill). */
+  damageScale = 1;
+  /** Progression hooks: a punch connected with a fighter / a fighter was knocked out. */
+  hooks: { onPunch?: () => void; onFightWon?: () => void } = {};
   readonly fighters: Fighters;
   readonly policeSites: Site[];
   readonly hospitalSites: Site[];
@@ -346,13 +350,15 @@ export class CombatHub {
 
   private hitFighter(f: Fighter, spec: AttackSpec): void {
     const p = this.deps.session.player.position;
-    const out = f.brain.hit(spec.damage);
+    const out = f.brain.hit(spec.damage * this.damageScale);
+    this.hooks.onPunch?.();
     f.push(p.x, p.z, spec.knock);
     if (f.kind === 'cop') {
       this.wanted.crime('hit-police', { sacred: this.deps.sacred() });
       this.deps.addChaos(6, 'assault');
     }
     if (out) {
+      this.hooks.onFightWon?.();
       const loot = 30 + Math.floor(this.rng() * 50);
       this.deps.addMoney(loot);
       this.deps.notify('ধরাশায়ী!', `Knocked out. He drops ₹${loot} and runs off`, 'good');

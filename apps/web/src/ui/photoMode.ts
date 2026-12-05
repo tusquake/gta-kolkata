@@ -1,4 +1,16 @@
 import { BENGALI_FONT } from './fonts';
+import {
+  FILTER_DEFS,
+  FRAME_DEFS,
+  applyFilterToPixels,
+  cssFilter,
+  drawFrame,
+  frameOverlayCss,
+  nextIndex,
+  tintOverlay,
+  type FilterParams,
+  type FrameId,
+} from '../game/photoStyles';
 
 export interface PhotoFilter {
   id: string;
@@ -6,31 +18,32 @@ export interface PhotoFilter {
   english: string;
   /** CSS filter applied to the canvas while composing and to the saved picture. */
   css: string;
+  params: FilterParams;
 }
 
-export const PHOTO_FILTERS: PhotoFilter[] = [
-  { id: 'none', bengali: 'স্বাভাবিক', english: 'Natural', css: 'none' },
-  {
-    id: 'sepia',
-    bengali: 'পুরনো দিনের',
-    english: 'Old Kolkata',
-    css: 'sepia(0.75) contrast(1.05)',
-  },
-  { id: 'bw', bengali: 'সাদা-কালো', english: 'Black & white', css: 'grayscale(1) contrast(1.15)' },
-  {
-    id: 'golden',
-    bengali: 'সোনালি',
-    english: 'Golden hour',
-    css: 'saturate(1.25) sepia(0.25) hue-rotate(-10deg) brightness(1.05)',
-  },
-  {
-    id: 'cool',
-    bengali: 'ঠান্ডা',
-    english: 'Cool morning',
-    css: 'saturate(0.9) hue-rotate(15deg) brightness(1.02)',
-  },
-  { id: 'vivid', bengali: 'রঙিন', english: 'Vivid', css: 'saturate(1.6) contrast(1.1)' },
-];
+export const PHOTO_FILTERS: PhotoFilter[] = FILTER_DEFS.map((f) => ({
+  id: f.id,
+  bengali: f.bengali,
+  english: f.english,
+  css: cssFilter(f.params),
+  params: f.params,
+}));
+
+const FRAME_KEY = 'gta-kolkata:photoFrame';
+const FILTER_KEY = 'gta-kolkata:photoFilter';
+
+function store(): Storage | null {
+  try {
+    return typeof localStorage === 'undefined' ? null : localStorage;
+  } catch {
+    return null;
+  }
+}
+
+/** True when the 2D canvas context supports `ctx.filter` (Safari does not). */
+function canvasFilterSupported(g: CanvasRenderingContext2D): boolean {
+  return typeof g.filter === 'string';
+}
 
 /**
  * Photo mode: hides the HUD, adds a Bengali-styled frame, cycles filters with ←/→ and saves a PNG
@@ -39,7 +52,10 @@ export const PHOTO_FILTERS: PhotoFilter[] = [
 export class PhotoMode {
   private readonly frame = document.createElement('div');
   private readonly label = document.createElement('div');
+  private readonly tint = document.createElement('div');
+  private readonly title = document.createElement('div');
   private index = 0;
+  private frameIndex = 0;
   private active = false;
   /** The last captured frame with the filter but without the border (for postcards). */
   lastFrame: HTMLCanvasElement | null = null;
@@ -49,14 +65,28 @@ export class PhotoMode {
     this.frame.hidden = true;
     this.frame.style.cssText = `position:fixed;inset:0;pointer-events:none;z-index:30;font-family:${BENGALI_FONT};
       box-shadow:inset 0 0 0 14px #f4efe0, inset 0 0 0 18px #8e1b1b, inset 0 0 0 22px #f4efe0;`;
-    const title = document.createElement('div');
+    this.tint.style.cssText =
+      'position:fixed;inset:0;pointer-events:none;z-index:29;mix-blend-mode:multiply;display:none';
+    document.body.append(this.tint);
+    try {
+      const f = store()?.getItem(FILTER_KEY);
+      const i = PHOTO_FILTERS.findIndex((x) => x.id === f);
+      if (i >= 0) this.index = i;
+      const fr = store()?.getItem(FRAME_KEY);
+      const j = FRAME_DEFS.findIndex((x) => x.id === fr);
+      if (j >= 0) this.frameIndex = j;
+    } catch {
+      /* storage blocked */
+    }
+    const title = this.title;
     title.textContent = 'কলকাতার স্মৃতি · Memories of Kolkata';
     title.style.cssText =
       'position:absolute;left:0;right:0;bottom:30px;text-align:center;color:#8e1b1b;font-weight:700;font-size:20px;text-shadow:0 1px 0 #f4efe0';
     this.label.style.cssText =
       'position:absolute;left:0;right:0;top:34px;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000';
     const hint = document.createElement('div');
-    hint.textContent = '← → filter · Enter/Space take photo · + − zoom · C exit';
+    hint.textContent =
+      '← → filter · ↑ ↓ frame · Enter/Space take photo · + − zoom · C exit  /  ফিল্টার · ফ্রেম · ছবি তোলা';
     hint.style.cssText =
       'position:absolute;left:0;right:0;bottom:62px;text-align:center;color:#fff;font-size:12px;opacity:.85;text-shadow:0 1px 4px #000';
     this.frame.append(title, this.label, hint);
@@ -75,8 +105,10 @@ export class PhotoMode {
     this.active = on;
     this.frame.hidden = !on;
     document.body.classList.toggle('photo-mode', on);
-    if (!on) this.canvas.style.filter = 'none';
-    else this.apply();
+    if (!on) {
+      this.canvas.style.filter = 'none';
+      this.tint.style.display = 'none';
+    } else this.apply();
   }
 
   /** Moves to the next/previous filter (dir = +1 / -1). */
@@ -85,10 +117,59 @@ export class PhotoMode {
     this.apply();
   }
 
+  get frameId(): FrameId {
+    return FRAME_DEFS[this.frameIndex]!.id;
+  }
+
+  /** Moves to the next/previous frame style (dir = +1 / -1). */
+  cycleFrame(dir: number): void {
+    this.frameIndex = nextIndex(this.frameIndex, dir, FRAME_DEFS.length);
+    this.apply();
+  }
+
   private apply(): void {
     const f = this.filter;
     this.canvas.style.filter = f.css;
-    this.label.textContent = `${f.bengali} · ${f.english}`;
+    const tint = tintOverlay(f.params);
+    this.tint.style.display = tint ? 'block' : 'none';
+    if (tint) this.tint.style.background = tint;
+    const fr = FRAME_DEFS[this.frameIndex]!;
+    this.frame.style.cssText = this.frame.style.cssText.replace(/box-shadow:[^;]*;?/g, '');
+    this.frame.style.cssText += frameOverlayCss(fr.id);
+    this.title.style.display = fr.id === 'postcard' ? '' : 'none';
+    this.label.textContent = `${f.bengali} · ${f.english}   |   ${fr.bengali} · ${fr.english}`;
+    try {
+      store()?.setItem(FILTER_KEY, f.id);
+      store()?.setItem(FRAME_KEY, fr.id);
+    } catch {
+      /* storage blocked */
+    }
+  }
+
+  /** Applies the colour filter to a copy of the canvas (CSS filter when supported, else pixels). */
+  private filtered(): HTMLCanvasElement {
+    const out = document.createElement('canvas');
+    out.width = this.canvas.width;
+    out.height = this.canvas.height;
+    const g = out.getContext('2d')!;
+    const params: FilterParams = this.filter.params;
+    if (canvasFilterSupported(g)) {
+      g.filter = this.filter.css;
+      g.drawImage(this.canvas, 0, 0);
+      g.filter = 'none';
+      const tint = params.tint;
+      if (tint.some((t) => t !== 1)) {
+        const img = g.getImageData(0, 0, out.width, out.height);
+        applyFilterToPixels(img.data, params, false); // tint only; CSS filter did the rest
+        g.putImageData(img, 0, 0);
+      }
+    } else {
+      g.drawImage(this.canvas, 0, 0);
+      const img = g.getImageData(0, 0, out.width, out.height);
+      applyFilterToPixels(img.data, params, true);
+      g.putImageData(img, 0, 0);
+    }
+    return out;
   }
 
   /**
@@ -97,32 +178,13 @@ export class PhotoMode {
    */
   capture(download = true): string | null {
     try {
-      const out = document.createElement('canvas');
-      out.width = this.canvas.width;
-      out.height = this.canvas.height;
+      const out = this.filtered();
       const g = out.getContext('2d')!;
-      g.filter = this.filter.css;
-      g.drawImage(this.canvas, 0, 0);
-      g.filter = 'none';
       this.lastFrame = document.createElement('canvas');
       this.lastFrame.width = out.width;
       this.lastFrame.height = out.height;
       this.lastFrame.getContext('2d')?.drawImage(out, 0, 0);
-      const w = out.width;
-      const h = out.height;
-      const b = Math.round(Math.min(w, h) * 0.02);
-      g.strokeStyle = '#f4efe0';
-      g.lineWidth = b * 2;
-      g.strokeRect(b, b, w - 2 * b, h - 2 * b);
-      g.strokeStyle = '#8e1b1b';
-      g.lineWidth = b * 0.5;
-      g.strokeRect(b * 2.2, b * 2.2, w - 4.4 * b, h - 4.4 * b);
-      g.fillStyle = '#f4efe0';
-      g.fillRect(0, h - b * 7, w, b * 7);
-      g.fillStyle = '#8e1b1b';
-      g.textAlign = 'center';
-      g.font = `700 ${b * 3.2}px ${BENGALI_FONT}`;
-      g.fillText('কলকাতার স্মৃতি · Memories of Kolkata', w / 2, h - b * 2.4);
+      drawFrame(g, this.frameId, out.width, out.height, BENGALI_FONT);
       const url = out.toDataURL('image/png');
       if (download) {
         const a = document.createElement('a');

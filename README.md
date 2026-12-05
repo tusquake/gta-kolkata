@@ -54,6 +54,10 @@ at once, so give it a few seconds (a "Loading Kolkata" screen shows).
 | V, `[` `]`, hold T         | free camera / step the clock an hour / fast-forward time          |
 | `.` or left click          | punch (3-hit combo); Shift + `.` heavy swing; `,` kick            |
 | Digit 1                    | mission log: every mission by story, with a Track waypoint        |
+| Digit 2                    | phone: contacts, quick travel, gigs, your properties              |
+| Digit 3                    | stats: level, streak, skills, reputation, postcards found         |
+| Digit 4                    | radio station picker                                              |
+| F3                         | performance overlay (FPS, draw calls, copy report)                |
 | I                          | full-screen city map                                              |
 | X / Q / Z                  | talk to someone / eat at a stall / always-run                     |
 | `/`                        | show or hide the guide card                                       |
@@ -62,6 +66,14 @@ at once, so give it a few seconds (a "Loading Kolkata" screen shows).
 Touch devices get an on-screen joystick, look pad and buttons automatically.
 
 ## What to do
+
+- **Earn and grow:** XP and levels, neighbourhood reputation, a daily streak, 50 hidden postcards,
+  skills that improve with use, taxi and food-delivery gigs, fuel, flats and tea stalls, and a
+  five-race street championship with ghost times.
+- **Weather and city life:** wet shiny roads, lightning and thunder, morning mist, shops that
+  close at night, rush-hour jams, and storm power cuts.
+- **Play your way:** gamepad support, key rebinding (Settings), three save slots, photo filters and
+  frames. The full wishlist is in `docs/ROADMAP_100.md`.
 
 - **Follow the guide card** at the top of the screen: it walks you through the basics and points an
   arrow at the next goal.

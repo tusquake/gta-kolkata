@@ -48,6 +48,8 @@ export interface WorldMaterials {
   setNight(n: number): void;
   /** 0 = dry, 1 = soaked: lowers roughness, darkens and reveals puddle reflections. */
   setWetness(w: number): void;
+  /** Shop hours and power: 0..1 share of shops that are open, 0..1 grid power. */
+  setShopState(open: number, power: number): void;
 }
 
 /** Roughness map: mostly white with dark blobs that become mirror-like puddles when wet. */
@@ -219,6 +221,15 @@ export function createMaterials(): WorldMaterials {
   const shop = wall(shopTex);
   const puddles = puddleTexture();
   let wasWet = false;
+  let nightNow = 0;
+  let shopOpen = 1;
+  let shopPower = 1;
+  const refreshShops = () => {
+    const lit = (0.2 + 0.8 * shopOpen) * shopPower;
+    shop.emissiveIntensity = (0.15 + nightNow * 1.6) * lit;
+    // Closed shops show their shutters: the facade goes a flat steel grey.
+    shop.color.setScalar(0.55 + 0.45 * shopOpen);
+  };
 
   return {
     roadMarked,
@@ -237,14 +248,23 @@ export function createMaterials(): WorldMaterials {
     },
     setNight(n: number) {
       facade.emissiveIntensity = n * 1.5;
-      shop.emissiveIntensity = 0.15 + n * 1.6;
+      nightNow = n;
+      refreshShops();
       poster.emissiveIntensity = 0.04 + n * 0.75;
+    },
+    setShopState(open: number, power: number) {
+      shopOpen = open;
+      shopPower = power;
+      refreshShops();
     },
     setWetness(w: number) {
       const wet = w > 0.03;
+      pavement.roughness = 0.92 - 0.5 * w; // wet slabs shine too
+      pavement.metalness = 0.12 * w;
+      pavement.envMapIntensity = 1 + 0.8 * w;
       for (const m of [roadMarked, roadPlain, roadCobble, roadTram]) {
-        m.roughness = 0.9 - 0.55 * w;
-        m.metalness = 0.2 * w;
+        m.roughness = 0.9 - 0.62 * w;
+        m.metalness = 0.28 * w;
         m.color.setScalar(1 - 0.35 * w);
         m.envMapIntensity = 1 + w;
         if (wet !== wasWet) {

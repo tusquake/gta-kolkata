@@ -7,6 +7,8 @@ import { GuideHud } from '../ui/guideHud';
 import { StoryNpcs, type StoryNpc } from '../story/storyNpcs';
 import { GaragePanel } from '../ui/garagePanel';
 import { PhotoMode } from '../ui/photoMode';
+import { PlatformHub } from './platformHub';
+import { buildControlsSection } from '../ui/controlsSection';
 import { Extras } from '../game/extras';
 import { TRAM_LINE_Z, TRAM_STOPS } from '../npc/tram';
 import { FOOT_OFFSET } from '../characters/player';
@@ -30,6 +32,9 @@ import { Letters } from '../story/letters';
 import { LetterPanel } from '../story/lettersPanel';
 import { Discovery } from '../game/discovery';
 import { CultureHub } from '../game/cultureHub';
+import { ActivitiesHub } from '../activities/activitiesHub';
+import { ProgressHub } from '../progress/progressHub';
+import { ALL_SITES as PROGRESS_SITES } from '../world/landmarkSites';
 import { SettingsStore, type Settings } from '../game/settings';
 import type { Lang } from '../culture/types';
 import { SettingsPanel } from '../ui/settingsPanel';
@@ -54,6 +59,7 @@ import { Route } from '../npc/route';
 import { ROUTE_DEFS } from '../npc/routes';
 import { Tram } from '../npc/tram';
 import { Traffic } from '../npc/traffic';
+import { weekdayOf } from '../world/realism/shopHours';
 import { TrafficLights } from '../npc/trafficLights';
 import { PhysicsWorld, initPhysics } from '../physics/physicsWorld';
 import { Hud } from '../ui/hud';
@@ -121,6 +127,8 @@ export class Game {
   police!: PoliceChase;
   /** Health, melee, wanted stars, busted/wasted (combat/combatHub.ts documents its API). */
   combat!: CombatHub;
+  /** XP, reputation, daily streak, postcards, stats and skills (progress/progressHub.ts). */
+  progress!: ProgressHub;
   chaseTarget = new ChaseTarget();
   missions!: MissionRunner;
   markers!: MissionMarkers;
@@ -164,6 +172,8 @@ export class Game {
   storyNpcs!: StoryNpcs;
   ambient!: AmbientLife;
   photo!: PhotoMode;
+  /** Gamepad, F3 diagnostics, radio picker (4), save slots. */
+  platform!: PlatformHub;
   garagePanel!: GaragePanel;
   garage = Garage.fromJSON(readJson('gta-kolkata:garage'));
   /** Look chosen per vehicle type (applied to every vehicle of that type). */
@@ -172,6 +182,8 @@ export class Game {
   private pendingShot = false;
   /** Fun extras: cheat codes, postcards, Puja night, daily challenge (game/extras.ts). */
   extras!: Extras;
+  /** Phone, gigs, fuel, properties, races (activities/activitiesHub.ts). */
+  act!: ActivitiesHub;
   /** Mirrors the LEGENDARY cheat (the combat system holds the real flag: combat.godMode). */
   godMode = false;
   /** Set by the SLOWMO cheat (1 = normal). */
@@ -265,6 +277,7 @@ export class Game {
       (foodId) => {
         this.missions.fire(`ate:${foodId}`);
         this.combat?.onAte();
+        this.progress?.onEat();
       },
     );
     const festivalList = new FestivalSchedule().festivals.map((f) => ({
@@ -277,6 +290,8 @@ export class Game {
         this.applyQuality(nextQuality(this.quality));
         return this.quality;
       },
+      controls: () =>
+        buildControlsSection(this.input.bindings, (cb) => (this.input.captureNext = cb)),
     });
     this.settings.onChange((s) => this.applySettings(s));
     // Every Bengali line you hear is kept in the Kothar Khata notebook (K); letters from Thakuma (L).
@@ -286,6 +301,8 @@ export class Game {
     this.letterPanel = new LetterPanel(this.letters);
     this.setupGuide();
     this.dialogue.onSpeak = (line, dist, lang) => this.audio.speak(line, dist, lang);
+    this.world.onThunder = (t) => this.audio.thunder(t.gain, t.distance);
+    this.world.onPowerReturn = () => this.audio.lightReturn();
     this.dialogue.onLine = (line) => {
       if (this.phrasebook.hear(line.id) && this.phrasePanel.isOpen) this.phrasePanel.refresh();
     };
@@ -340,14 +357,32 @@ export class Game {
       onRespawn: () => this.chaos.reset(),
     });
     this.game.scene.add(this.combat.group);
+    this.progress = new ProgressHub({
+      toast: (bn, en, kind, ms) => this.hud.toast(bn, en, kind, ms),
+      chime: (good) => this.audio.chime(good),
+      addMoney: (n) => (this.money += n),
+      sites: PROGRESS_SITES,
+      lang: cultureLang(this.settings.get().language),
+      cheatsUsed: () => this.extras?.cheatsUsed ?? 0,
+      dailyDone: () => this.extras?.daily?.done ?? false,
+    });
+    this.game.scene.add(this.progress.group);
+    this.combat.hooks = {
+      onPunch: () => this.progress.onPunchLanded(),
+      onFightWon: () => this.progress.onFightWon(),
+    };
     this.minimap = new Minimap();
     this.metroWorld = new MetroWorld(this.world.landmarks.glow);
     this.game.scene.add(this.metroWorld.group);
     this.physics.setChunkBoxes('metro', this.metroWorld.boxes);
     this.metroPanel = new MetroPanel();
     this.onChaos = (amount, reason) => {
-      if (!this.sacredHere) this.chaos.add(amount); // no mayhem near places of worship
+      if (!this.sacredHere) {
+        this.chaos.add(amount); // no mayhem near places of worship
+        this.progress.onCrime(amount);
+      }
       this.combat.onChaos(amount, reason); // crimes -> wanted stars (also ignores sacred sites)
+      this.act?.noteChaos(reason);
     };
 
     this.menu = new Menu(this.canvas, {
@@ -360,6 +395,31 @@ export class Game {
       cycleWeather: () => `Weather: ${this.world.weather.cycle()}`,
       toggleSound: () => `Sound: ${this.audio.toggleMute() ? 'muted' : 'on'}`,
       scores: () => this.scoresText(),
+      openPhone: () => this.act.open(),
+      openSlots: () => this.platform.slotPicker.show(),
+    });
+    this.platform = new PlatformHub({
+      input: this.input,
+      canvas: this.canvas,
+      renderer: this.game.renderer,
+      toast: (t, sub, kind, ms) => this.hud.toast(t, sub, kind, ms),
+      menu: this.menu,
+      panelOpen: () => this.menu.suppressAutoShow,
+      context: () =>
+        this.photo.isActive ? 'photo' : this.session.mode === 'driving' ? 'driving' : 'foot',
+      radio: this.audio.radio,
+      trackLabel: (id) => this.audio.trackLabel(id),
+      currentTrack: () => this.audio.currentTrackLabel(),
+      counts: () => ({
+        chunks: this.world.chunks.loadedCount,
+        pedestrians: Math.min(this.pedestrians.list.length, QUALITY[this.quality].pedestrians),
+        vehicles: this.vehicles.length + this.traffic.group.children.length,
+      }),
+      quality: () => this.quality,
+      saveTo: (slot, name) => this.saveNow(slot, name),
+      applySave: (d) => this.applySave(d),
+      fetchFallback: () => this.saves.load(),
+      language: () => this.settings.get().language,
     });
     setupTouchControls(this.input);
 
@@ -370,6 +430,7 @@ export class Game {
       this.postfx.resize();
     });
     this.setupExtras();
+    this.setupActivities();
     if (import.meta.env.DEV) Object.assign(window, { __gtak: this });
 
     if (this.letters.unlock('arrival')) {
@@ -382,7 +443,7 @@ export class Game {
     }
 
     // Resume a previous game if there is one (API first, then localStorage).
-    const saved = await this.saves.load();
+    const saved = await this.platform.loadLatest();
     if (saved.data) {
       this.applySave(saved.data);
       this.hud.toast('Welcome back!', `Saved game loaded (${saved.source})`, 'good');
@@ -572,6 +633,7 @@ export class Game {
       onComplete: (def, reward) => {
         this.chaseTarget.stop();
         this.money += reward;
+        this.progress.onMissionComplete(reward, def.id === 'taxi-delivery');
         this.culture.achievements.increment('missions', 1);
         if (def.chapter && chapterLetter(def.chapter) && this.letters.unlock(def.chapter)) {
           this.hud.toast('ঠাকুমার নতুন চিঠি', 'A new letter from Thakuma (press L)', 'good', 4200);
@@ -709,7 +771,10 @@ export class Game {
         result.won ? 'good' : 'info',
         3500,
       );
-      if (result.won) this.missions.fire(`minigame:${id}:win`);
+      if (result.won) {
+        this.missions.fire(`minigame:${id}:win`);
+        this.progress.onMiniGameWin();
+      }
     } catch (err) {
       console.error(err);
       this.hud.toast('Mini-game unavailable', String(err), 'bad', 3000);
@@ -788,6 +853,36 @@ export class Game {
       this.audio.chime(true);
       this.hud.toast(`✓ ${step.english}`, `+₹${step.reward}`, 'good', 2600);
     };
+  }
+
+  /** Phone, taxi/delivery gigs, fuel and repairs, properties, street races (key 2 opens the phone). */
+  private setupActivities(): void {
+    this.act = new ActivitiesHub({
+      scene: this.game.scene,
+      session: this.session,
+      getMoney: () => this.money,
+      addMoney: (d) => (this.money = Math.max(0, this.money + d)),
+      notify: (t, sub, kind) => this.hud.toast(t, sub, kind, 3200),
+      missionActive: () => !!this.missions.active,
+      wantedStars: () => this.combat.wantedStars,
+      sacred: () => !!this.sacredHere,
+      busy: () => !!this.metroRide || this.miniGameActive || this.photo.isActive,
+      clock: this.world.clock,
+      preload: (x, z) => this.world.preload(new THREE.Vector3(x, 0, z)),
+      discovered: () => this.discovery.ids(),
+      openMap: () => {
+        this.guideState.openedMap = true;
+        if (!this.minimap.isFullOpen) this.minimap.toggleFull();
+      },
+      say: (ctx) => this.dialogue.say(ctx) !== null,
+      onRest: () => {
+        this.culture.food.stamina.set(this.culture.food.stamina.max);
+        this.combat.heal(this.combat.maxHealth);
+        void this.saveNow();
+      },
+      chime: (good) => this.audio.chime(good),
+    });
+    this.session.engineCut = (v) => this.act.engineDead(v);
   }
 
   /** Builds the cheat/postcard/Puja-night/daily glue and hooks the mission event stream. */
@@ -1047,6 +1142,7 @@ export class Game {
   /** Saves the picture and fires `photo:<landmark>` for any landmark in front of the lens. */
   private takePhoto(): void {
     const url = this.photo.capture(true);
+    if (url) this.progress.onPhoto();
     this.audio.chime(true);
     const cam = this.game.camera;
     const look = new THREE.Vector3();
@@ -1086,7 +1182,7 @@ export class Game {
     const car = this.session.current;
     if (!car) return 'Get into a vehicle first';
     const from = this.vehicleStyles[car.spec.id] ?? factoryStyle(car.spec.id);
-    const cost = from ? paintCost(from, style) : 0;
+    const cost = from ? Math.round(paintCost(from, style) * (1 - this.progress.garageDiscount)) : 0;
     if (cost > this.money) return 'Not enough money';
     this.money -= cost;
     this.vehicleStyles[car.spec.id] = style;
@@ -1211,6 +1307,7 @@ export class Game {
     this.dialogue.say(`visit-${site.id}`);
     this.missions.fire(`visit:${site.id}`);
     this.culture.onDiscover(site.id, this.discovery.count);
+    this.progress.onDiscover();
   }
 
   /** Pushes settings into i18n, the DOM (accessibility switches), audio and the world. */
@@ -1218,6 +1315,7 @@ export class Game {
     setLanguage(s.language);
     setBengaliNumerals(s.bengaliNumerals);
     this.culture.setLanguage(cultureLang(s.language));
+    this.progress?.setLanguage(cultureLang(s.language));
     this.dialogue.language = s.conversationLanguage;
     const root = document.documentElement;
     root.style.setProperty('--gk-subtitle-scale', String(s.subtitleScale));
@@ -1421,8 +1519,10 @@ export class Game {
     });
   }
 
-  async saveNow(): Promise<string> {
-    const r = await this.saves.save(this.snapshot());
+  /** Writes a slot ('auto' = autosave, 'slot1'..'slot3' = manual) and its name / thumbnail. */
+  async saveNow(slot = 'auto', name?: string): Promise<string> {
+    const r = await this.saves.save(this.snapshot(), slot);
+    if (r.local) this.platform.recordMeta(slot, name);
     this.autosave = AUTOSAVE_SECONDS;
     return r.remote
       ? 'Saved (server + this browser)'
@@ -1450,6 +1550,7 @@ export class Game {
 
   private applySave(d: ReturnType<typeof toSaveData>): void {
     this.money = d.money;
+    this.progress?.stats.resetMoneyBaseline(this.money);
     this.chaos.value = d.chaos;
     this.combat.reset();
     this.world.clock.set(d.hour);
@@ -1489,11 +1590,13 @@ export class Game {
       this.letterPanel.isOpen ||
       this.settingsPanel.isOpen ||
       this.missionLog.isOpen ||
+      this.progress.ui.visible ||
       this.culture.codexPanel.visible ||
       this.culture.achievementsPanel.visible ||
       this.culture.shopPanel.visible ||
       this.miniGameActive ||
-      this.garagePanel.isOpen;
+      this.garagePanel.isOpen ||
+      this.act.phone.isOpen;
 
     // Keep the renderer matched to the window even if no resize event fired (e.g. a tab that was
     // opened in the background with zero size).
@@ -1506,6 +1609,7 @@ export class Game {
       }
     }
 
+    this.platform.update(rawDt);
     if (this.menu.isOpen || this.miniGameActive) {
       // Paused: keep drawing so the menu overlays a live picture, but don't advance anything.
       this.postfx.render();
@@ -1533,6 +1637,8 @@ export class Game {
     if (input.pressed('KeyB')) this.togglePanel(() => this.culture.shopPanel.toggle());
     if (input.pressed('KeyU')) this.togglePanel(() => this.settingsPanel.toggle());
     if (input.pressed('Digit1')) this.togglePanel(() => this.missionLog.toggle());
+    if (input.pressed('Digit2')) this.togglePanel(() => this.act.phone.toggle());
+    if (input.pressed('Digit3')) this.togglePanel(() => this.progress.ui.toggle());
     if (input.pressed('KeyY')) this.openGarage();
     if (input.pressed('KeyZ')) {
       const on = !this.settings.get().alwaysRun;
@@ -1551,6 +1657,8 @@ export class Game {
     if (this.photo.isActive) {
       if (input.pressed('ArrowRight')) this.photo.cycle(1);
       if (input.pressed('ArrowLeft')) this.photo.cycle(-1);
+      if (input.pressed('ArrowUp')) this.photo.cycleFrame(1);
+      if (input.pressed('ArrowDown')) this.photo.cycleFrame(-1);
       if (input.isDown('Equal'))
         this.game.camera.fov = Math.max(25, this.game.camera.fov - 30 * dt);
       if (input.isDown('Minus'))
@@ -1615,6 +1723,18 @@ export class Game {
                 ? 'walking'
                 : 'idle'
           : 'idle';
+      this.culture.staminaSaving = this.progress.staminaSaving;
+      this.culture.priceFactor = this.progress.stallPriceFactor;
+      session.drivingAssist = this.progress.skills.drivingBonus;
+      this.combat.damageScale = 1 + this.progress.skills.strengthBonus;
+      this.progress.update(dt, {
+        x: focus.x,
+        z: focus.z,
+        mode: session.mode === 'driving' ? 'driving' : 'onFoot',
+        activity,
+        money: this.money,
+        timeSeconds: this.time,
+      });
       this.culture.update(dt, activity, world.weather.rain);
       this.culture.syncClock(world.clock.hour);
     }
@@ -1622,6 +1742,7 @@ export class Game {
     this.combat.update(dt);
     this.updateDrivers(dt);
     this.updateMissions(dt, focus);
+    this.act.update(dt, focus);
     this.updateMissionEvents();
     this.storyNpcs.update(
       dt,
@@ -1641,6 +1762,14 @@ export class Game {
       }
     }
     this.updateChaos(dt, focus);
+    {
+      // Realism inputs (storms, shop hours): calm mode, worship places, weekday and festivals.
+      const d = this.culture.calendar.now();
+      world.calm = this.calm;
+      world.sacred = !!this.sacredHere;
+      world.weekday = weekdayOf(d.year, d.dayOfYear);
+      world.festival = this.culture.calendar.activeFestival() !== null;
+    }
     world.update(
       dt,
       this.freeFly ? this.game.camera.position : focus,
@@ -1654,6 +1783,7 @@ export class Game {
     this.updateTracking(focus);
     this.dialogue.update();
     this.postfx.render();
+    this.platform.afterRender(rawDt);
     if (this.pendingShot) {
       this.pendingShot = false;
       this.takePhoto();
@@ -1695,7 +1825,11 @@ export class Game {
         ? ''
         : near
           ? `E  start mission: ${near.title}`
-          : this.manualAction()?.text || this.talkPrompt() || stationPrompt || session.prompt,
+          : this.manualAction()?.text ||
+            this.act.prompt() ||
+            this.talkPrompt() ||
+            stationPrompt ||
+            session.prompt,
     );
     hud.setSpeed(session.mode === 'driving' && session.current ? session.current.speedKmh : null);
     hud.setMoney(this.money);
@@ -1784,6 +1918,7 @@ export class Game {
       obstacle.x = session.current.position.x;
       obstacle.z = session.current.position.z;
     }
+    this.traffic.setHour(this.world.clock.hour);
     this.traffic.update(dt, this.time, obstacle);
     this.pedestrians.update(
       dt,
@@ -1916,6 +2051,7 @@ export class Game {
       blips.push({ x: p.x, z: p.z, color: '#ff3b3b', shape: 'square', edge: true });
     }
     this.combat.blips(blips);
+    this.act.blips(blips);
     for (const s of ALL_SITES) {
       // Undiscovered landmarks glow purple on the map; found ones turn a quiet cream.
       blips.push({

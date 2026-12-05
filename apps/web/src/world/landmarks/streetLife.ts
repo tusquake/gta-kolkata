@@ -4,7 +4,7 @@ import { OPEN_ZONES, inZone } from '../constants';
 import { mulberry32 } from '../random';
 import type { RoadDef } from '../roadData';
 import { densify } from '../roadGeometry';
-import type { GlowSet } from './glow';
+import { GLOW_GROUP, type GlowSet } from './glow';
 import type { SignPlacement } from './signs';
 
 /** Sign atlas indices (see SIGN_LABELS). */
@@ -200,18 +200,24 @@ export function buildStreetLife(glow: GlowSet, roads: RoadDef[]): StreetLife {
   );
   const bulb = new THREE.InstancedMesh(
     new THREE.SphereGeometry(0.38, 8, 6),
-    glow.make(0xffd9a0, 0.5, 3),
+    glow.make(0xffd9a0, 0.5, 3, {}, GLOW_GROUP.lamp),
     lamps.length,
   );
-  const poolMat = glow.make(0xffffff, 0, 1, {
-    map: radialTexture(),
-    transparent: true,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -4,
-    polygonOffsetUnits: -4,
-  });
+  const poolMat = glow.make(
+    0xffffff,
+    0,
+    1,
+    {
+      map: radialTexture(),
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -4,
+      polygonOffsetUnits: -4,
+    },
+    GLOW_GROUP.lamp,
+  );
   const pools = new THREE.InstancedMesh(
     new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2),
     poolMat,

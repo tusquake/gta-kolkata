@@ -25,6 +25,11 @@ import {
   type SeasonSettings,
 } from './seasons';
 import { SeasonalDecor } from './seasonalDecor';
+import { LightningScheduler, applyLightning, type Thunder } from './realism/lightning';
+import { applyMist, mistIntensity } from './realism/mist';
+import { PowerGrid } from './realism/powerGrid';
+import { openFraction } from './realism/shopHours';
+import { wetness } from './realism/wetness';
 
 /** Seconds a season change takes to blend (sky, fog, grade, foliage, flora). */
 const SEASON_BLEND_SECONDS = 3;
@@ -53,6 +58,22 @@ export class World {
   private seasonT = 1;
   private windTime = 0;
   private time = 0;
+  /** How soaked the streets are (rises fast in rain, dries slowly). */
+  wet = 0;
+  readonly lightning = new LightningScheduler();
+  readonly grid = new PowerGrid();
+  /** Set by the game each frame: calm mode, standing at a place of worship, weekday, festival. */
+  calm = false;
+  sacred = false;
+  weekday = 4;
+  festival = false;
+  /** 0..1 how misty it is at the focus point (read-only, for the HUD/tests). */
+  mist = 0;
+  /** Thunder arrives here after its distance delay (wire to audio). */
+  onThunder: ((t: Thunder) => void) | null = null;
+  /** Fired once when the power comes back after a blackout. */
+  onPowerReturn: (() => void) | null = null;
+  private shopOpen = 1;
   state: SkyState = computeSkyState(this.clock.hour);
 
   constructor(scene: THREE.Scene, renderer: THREE.WebGLRenderer, physics: PhysicsWorld) {
@@ -164,6 +185,29 @@ export class World {
     this.clouds.update(this.windTime, focus, cover, lit, shade, 3 + 5 * rain, 0.92);
   }
 
+  /** W01-W04, W06: wetness, lightning, mist, shop hours and the power grid. */
+  private updateRealism(dt: number, focus: THREE.Vector3): void {
+    const rain = this.weather.rain;
+    this.wet = wetness(this.wet, rain, dt);
+    this.mist = mistIntensity(this.clock.hour, focus.x, focus.z, rain);
+
+    this.lightning.update(dt, { rain, calm: this.calm, sacred: this.sacred });
+    const thunder = this.lightning.takeThunder();
+    if (thunder) this.onThunder?.(thunder);
+
+    this.grid.update(dt, { rain, calm: this.calm });
+    if (this.grid.takeReturn()) this.onPowerReturn?.();
+
+    // Shutters ease up and down over a couple of seconds rather than snapping.
+    const target = openFraction(this.clock.hour, this.weekday, this.festival);
+    this.shopOpen += Math.max(-dt * 0.5, Math.min(dt * 0.5, target - this.shopOpen));
+    const power = this.grid.level;
+    this.mats.setShopState(this.shopOpen, power);
+    this.landmarks.setLampPower(power);
+    // Closed shops dim their signs; a blackout kills them. Floor keeps landmark boards readable.
+    this.landmarks.setSignPower((0.3 + 0.7 * this.shopOpen) * power);
+  }
+
   /** Builds every chunk around a point at once (use before the first frame). */
   preload(focus: THREE.Vector3): void {
     this.chunks.preload(focus.x, focus.z, 1);
@@ -179,10 +223,17 @@ export class World {
     const dry = computeSkyState(this.clock.hour);
     this.night = nightFactor(dry.elevation);
     const seasoned = applySeason(dry, this.seasonNow);
-    this.state = applyWeather(seasoned, this.weather.rain);
-    this.atmosphere.apply(this.state, focus);
+    const rain = this.weather.rain;
+    this.state = applyWeather(seasoned, rain);
+    this.updateRealism(dt, focus);
+    this.atmosphere.apply(
+      this.mist > 0.01 || this.lightning.flash > 0.01
+        ? applyLightning(applyMist(this.state, this.mist), this.lightning.flash)
+        : this.state,
+      focus,
+    );
     this.updateClouds(focus);
-    this.mats.setWetness(this.weather.rain);
+    this.mats.setWetness(this.wet);
     this.mats.setNight(this.night);
     this.landmarks.update(this.time, this.night);
     this.rain.update(this.time, camera, this.weather.rain, this.atmosphere.fogColor);
