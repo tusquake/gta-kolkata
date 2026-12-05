@@ -19,5 +19,12 @@ jobs:
         run: make lint
       - name: Test
         run: make test
+      # docker-compose.prod.yml requires these three variables to be set (real values live in a
+      # private local env file, never in git). Building the images does not use them, so CI passes
+      # throw-away placeholders just to satisfy the interpolation.
       - name: Production build
         run: make build
+        env:
+          POSTGRES_USER: ci_placeholder
+          POSTGRES_PASSWORD: ci_placeholder
+          POSTGRES_DB: ci_placeholder
