@@ -7,6 +7,13 @@ browser, Fastify + PostgreSQL for saves and leaderboards, everything runs with D
 
 All characters, art and story are original. No Rockstar assets, brand logos or real people.
 
+## Play it now
+
+**https://gta-kolkata.pages.dev/** runs in any modern desktop browser (Chrome, Edge, Firefox,
+Safari), no install and no sign-up. Click **Play**, then follow the guide card at the top of the
+screen. Your progress is saved in your own browser. A gamepad works too, and phones get on-screen
+touch controls. The site is hosted for free on Cloudflare Pages (see [docs/DEPLOY.md](docs/DEPLOY.md)).
+
 ## Screenshots
 
 Taken from the running game in headless Chromium (`make shots`).
@@ -20,9 +27,9 @@ Taken from the running game in headless Chromium (`make shots`).
 
 The card at the top is the guide: it tells you what to do next and points an arrow at the goal.
 
-## Quick start
+## Quick start (run it yourself)
 
-Requires Docker with Compose v2. No Node install needed.
+Requires Docker with Compose v2. No Node install needed. (Playing online? Use the link above.)
 
 ```bash
 docker compose up --build
@@ -113,6 +120,17 @@ Touch devices get an on-screen joystick, look pad and buttons automatically.
 
 Production uses `docker-compose.prod.yml` and needs `POSTGRES_USER`, `POSTGRES_PASSWORD` and
 `POSTGRES_DB` in the environment or `.env`.
+
+## Deploying
+
+The live site is a static Vite build on Cloudflare Pages (free). To publish an update:
+
+```bash
+docker compose exec -T web npx vite build
+cd apps/web && npx wrangler@3 pages deploy dist --project-name gta-kolkata --branch main
+```
+
+First-time setup and the Git-connected option are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Project layout
 

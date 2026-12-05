@@ -40,3 +40,14 @@ cloud saves) fail quietly and fall back to local storage.
 Host `apps/api` (Fastify) on Fly.io or Render with a free Neon Postgres, then make
 `/api/*` reach it (a Cloudflare Pages Function or `_redirects` proxy rule, or set the API origin in
 the client). Until then the game works fully offline.
+
+## Live site
+
+https://gta-kolkata.pages.dev/ (Cloudflare Pages project `gta-kolkata`, direct upload).
+
+Publish an update from this machine (after `npx wrangler@3 login` once):
+
+```bash
+docker compose exec -T web npx vite build
+cd apps/web && npx wrangler@3 pages deploy dist --project-name gta-kolkata --branch main
+```
