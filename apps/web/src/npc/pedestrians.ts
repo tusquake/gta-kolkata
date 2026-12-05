@@ -125,14 +125,14 @@ export class Pedestrians {
   }
 
   /** A horn nearby: pedestrians stop and look round. */
-  onPlayerHorn(x: number, z: number): void {
+  onPlayerHorn(x: number, z: number, radius = 18, startle = true): void {
     this.list.forEach((p, i) => {
       if (i >= this.activeCount || p.state === 'knocked') return;
       const m = p.model.root.position;
-      if (Math.hypot(m.x - x, m.z - z) < 18 && p.state !== 'cross') {
+      if (Math.hypot(m.x - x, m.z - z) < radius && p.state !== 'cross') {
         p.state = 'idle';
         p.timer = 1.6;
-        this.events.onStartled?.(p);
+        if (startle) this.events.onStartled?.(p);
       }
     });
   }

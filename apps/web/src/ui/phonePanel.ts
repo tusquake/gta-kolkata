@@ -11,6 +11,8 @@ export interface PhoneModel {
     blocked: Bi | null;
     items: { id: string; name: Bi; kind: 'landmark' | 'metro'; distance: number; fare: number }[];
   };
+  /** Breakdown tow service (shown at the top of the Travel tab). */
+  tow?: { enabled: boolean; fare: number; reason: string; status: string };
   gigs: {
     id: 'taxi' | 'delivery';
     title: Bi;
@@ -129,6 +131,9 @@ export class PhonePanel {
     } else if (this.tab === 'travel') {
       body =
         (m.travel.blocked ? `<div class="ph-warn">⚠ ${bi(m.travel.blocked)}</div>` : '') +
+        (m.tow
+          ? `<div class="ph-row"><div class="grow">🛻 টো ট্রাক · Tow truck<small>${m.tow.status || m.tow.reason || 'Breakdown? A truck tows you to the nearest garage or pump'} · ${inr(m.tow.fare)}</small></div><button data-a="tow" ${m.tow.enabled ? '' : 'disabled'}>ডাকো · Tow</button></div>`
+          : '') +
         `<div class="ph-row"><div class="grow"><small>ট্যাক্সি ভাড়া দিয়ে আবিষ্কৃত জায়গা বা মেট্রো স্টেশনে যাও · Pay a fare to jump to a place you have found or a Metro station</small></div></div>` +
         m.travel.items
           .map(

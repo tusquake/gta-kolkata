@@ -112,7 +112,12 @@ export class CombatHub {
   /** Punch damage multiplier (the progression system raises it with the strength skill). */
   damageScale = 1;
   /** Progression hooks: a punch connected with a fighter / a fighter was knocked out. */
-  hooks: { onPunch?: () => void; onFightWon?: () => void } = {};
+  hooks: {
+    onPunch?: () => void;
+    onFightWon?: () => void;
+    /** Any of the player's blows connected with something (damage 8..22): camera shake, hit-stop. */
+    onStrike?: (damage: number) => void;
+  } = {};
   readonly fighters: Fighters;
   readonly policeSites: Site[];
   readonly hospitalSites: Site[];
@@ -387,6 +392,7 @@ export class CombatHub {
     }
     targets.sort((a, b) => a.d - b.d);
     targets.slice(0, spec.kind === 'heavy' ? 3 : 2).forEach((t) => t.hit());
+    if (targets.length) this.hooks.onStrike?.(spec.damage * this.damageScale);
     if (targets.length)
       this.ui.pop(spec.kind === 'kick' ? 'ধাম!' : spec.kind === 'heavy' ? 'ধপাস!' : 'ঠাস!');
     return targets.length > 0;

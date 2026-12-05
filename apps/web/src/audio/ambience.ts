@@ -1,4 +1,5 @@
 /** Calm, spatial ambience: levels are pure functions of the situation, nodes are a thin layer. */
+import { InteriorFilter, type InteriorContext } from './interior';
 import { ambienceFor } from './zones';
 
 export interface EngineProfile {
@@ -101,6 +102,8 @@ export class AmbienceLayer {
   private engineWave: OscillatorType = 'sawtooth';
   private readonly heads = new Map<LoopName, BiquadFilterNode>();
   private readonly sources = new Map<LoopName, AudioBufferSourceNode>();
+  /** FL05: muffles the city (not the engine) inside cabins and tunnels. */
+  private readonly interior: InteriorFilter;
 
   constructor(
     private readonly ctx: BaseAudioContext,
@@ -114,17 +117,18 @@ export class AmbienceLayer {
       n.Q.value = q;
       return n;
     };
-    const g = () => {
+    this.interior = new InteriorFilter(ctx, bus);
+    const g = (muffled = true) => {
       const n = ctx.createGain();
       n.gain.value = 0;
-      n.connect(bus);
+      n.connect(muffled ? this.interior.input : bus);
       return n;
     };
     this.rain = g();
     this.murmur = g();
     this.crickets = g();
     this.river = g();
-    this.engineGain = g();
+    this.engineGain = g(false);
 
     const rainHead = f('highpass', 1200);
     rainHead.connect(f('lowpass', 7000)).connect(this.rain);
@@ -187,6 +191,11 @@ export class AmbienceLayer {
     src.connect(head);
     src.start();
     this.sources.set(name, src);
+  }
+
+  /** Eases the city sounds towards the muffling of an interior (cabin, metro tunnel). */
+  setInterior(c: InteriorContext, speed = 0): void {
+    this.interior.apply(c, speed);
   }
 
   apply(l: AmbienceLevels): void {

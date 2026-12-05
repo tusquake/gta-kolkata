@@ -8,6 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The dev containers run as the unprivileged `node` user (uid 1000), but the runner's checkout
+      # belongs to another uid. Vitest writes a temporary file next to vite.config.ts while loading
+      # it, which fails with EACCES unless the mounted folders are writable.
+      - name: Make the workspace writable for the container user
+        run: chmod -R a+rwX apps assets
       - name: Build dev images
         run: docker compose build web api
       - name: Lint

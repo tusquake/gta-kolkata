@@ -1,0 +1,133 @@
+.wt-root {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 10, 16, 0.78);
+  backdrop-filter: blur(4px);
+  font-family: system-ui, 'Noto Sans Bengali', 'Noto Sans Devanagari', sans-serif;
+}
+.wt-root[hidden] {
+  display: none;
+}
+.wt-card {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 22px 24px 18px;
+  border-radius: 16px;
+  background: #151a26;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  color: #f3efe4;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+.wt-icon {
+  font-size: 44px;
+  line-height: 1;
+}
+.wt-bn {
+  margin: 8px 0 0;
+  font-size: 24px;
+}
+.wt-en {
+  margin: 2px 0 12px;
+  opacity: 0.8;
+  font-size: 15px;
+}
+.wt-lines {
+  margin: 0 auto 12px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.wt-lines li {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.wt-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.wt-keys kbd {
+  background: #2a3040;
+  border: 1px solid #55607a;
+  border-radius: 5px;
+  padding: 2px 8px;
+  font:
+    600 12px system-ui,
+    sans-serif;
+}
+.wt-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.wt-dots {
+  display: flex;
+  gap: 6px;
+}
+.wt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3a4358;
+}
+.wt-dot.on {
+  background: #f59e0b;
+}
+.wt-btn {
+  min-width: 84px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #55607a;
+  background: #232a3b;
+  color: #f3efe4;
+  font:
+    600 14px system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.wt-btn[hidden] {
+  visibility: hidden;
+  display: inline-block;
+}
+.wt-primary {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #1a1206;
+}
+.wt-skip {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  color: #9fb0c8;
+  text-decoration: underline;
+  cursor: pointer;
+  font:
+    500 12.5px system-ui,
+    sans-serif;
+}
+.wt-skip[hidden] {
+  display: none;
+}
+@media (max-width: 480px) {
+  .wt-bn {
+    font-size: 20px;
+  }
+  .wt-lines {
+    font-size: 13.5px;
+  }
+}

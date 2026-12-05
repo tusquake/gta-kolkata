@@ -133,6 +133,8 @@ export class Tram {
   dir: 1 | -1 = 1;
   speed = 0;
   private dwell = 3;
+  /** Seconds the tram waits at each stop (the timetable lengthens it when service is sparse). */
+  dwellSeconds = 7;
   private bellCooldown = 0;
   /** True while the player is riding. */
   occupied = false;
@@ -205,7 +207,7 @@ export class Tram {
       }
       this.speed = stepSpeed(this.speed, Math.min(CRUISE, safeSpeed(gap, 3, 0.6)), dt, 1.2, 3);
       this.x += this.dir * this.speed * dt;
-      if (dist < 0.8 && this.speed < 0.6) this.dwell = 7;
+      if (dist < 0.8 && this.speed < 0.6) this.dwell = this.dwellSeconds;
     }
     this.place();
   }

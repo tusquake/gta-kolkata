@@ -1906,5 +1906,227 @@
     "romanised": "Ticket nahi chahiye, teri muskaan hi kiraya hai.",
     "englishMeaning": "No ticket needed; your smile is the fare.",
     "reviewed": false
+  },
+  "react-formal-1": {
+    "hindiScript": "वाह, क्या शानदार पोशाक है! नमस्कार सर।",
+    "romanised": "Wah, kya shaandaar poshak hai! Namaskar sir.",
+    "englishMeaning": "Wow, what a handsome outfit! Greetings, sir.",
+    "reviewed": false
+  },
+  "react-formal-2": {
+    "hindiScript": "अरे मैडम! आइए, क्या मदद कर सकता हूँ?",
+    "romanised": "Are madam! Aaiye, kya madad kar sakta hoon?",
+    "englishMeaning": "Oh, madam! Come, how can I help?",
+    "reviewed": false
+  },
+  "react-formal-3": {
+    "hindiScript": "देखकर लग रहा है किसी खास मौके पर जा रहे हैं, सर।",
+    "romanised": "Dekhkar lag raha hai kisi khaas mauke par ja rahe hain, sir.",
+    "englishMeaning": "You look like you're off to a special occasion, sir.",
+    "reviewed": false
+  },
+  "react-nervous-1": {
+    "hindiScript": "मुझे कोई झंझट नहीं चाहिए दादा, प्लीज़।",
+    "romanised": "Mujhe koi jhanjhat nahin chahiye dada, please.",
+    "englishMeaning": "I don't want any trouble, brother, please.",
+    "reviewed": false
+  },
+  "react-nervous-2": {
+    "hindiScript": "अरे बाप रे, हट जाता हूँ, हट जाता हूँ...",
+    "romanised": "Are baap re, hat jaata hoon, hat jaata hoon...",
+    "englishMeaning": "Oh my, let me step aside, step aside...",
+    "reviewed": false
+  },
+  "react-nervous-3": {
+    "hindiScript": "आपके बारे में सुना है... मैं बस रास्ते से जा रहा हूँ, भाई।",
+    "romanised": "Aapke baare mein suna hai... main bas raaste se ja raha hoon, bhai.",
+    "englishMeaning": "I've heard about you... I'm only passing by, brother.",
+    "reviewed": false
+  },
+  "react-admiring-1": {
+    "hindiScript": "अरे, आप तो वही मशहूर हैं! सब आपकी बातें करते हैं।",
+    "romanised": "Are, aap to wahi mashhoor hain! Sab aapki baatein karte hain.",
+    "englishMeaning": "Hey, you're that famous one! Everyone talks about you.",
+    "reviewed": false
+  },
+  "react-admiring-2": {
+    "hindiScript": "आपने कमाल का काम किया है! हमारे मोहल्ले का गर्व।",
+    "romanised": "Aapne kamaal ka kaam kiya hai! Hamare mohalle ka garv.",
+    "englishMeaning": "You've done wonderful work! The pride of our neighbourhood.",
+    "reviewed": false
+  },
+  "react-admiring-3": {
+    "hindiScript": "एक फोटो ले लूँ? घर पर सबको दिखाऊँगा!",
+    "romanised": "Ek photo le loon? Ghar par sabko dikhaunga!",
+    "englishMeaning": "May I take a photo? I'll show everyone at home!",
+    "reviewed": false
+  },
+  "react-friendly-1": {
+    "hindiScript": "अरे, जाना-पहचाना चेहरा! आज कैसे हैं?",
+    "romanised": "Are, jaana-pehchaana chehra! Aaj kaise hain?",
+    "englishMeaning": "Hey, a familiar face! How are you today?",
+    "reviewed": false
+  },
+  "react-friendly-2": {
+    "hindiScript": "इस मोहल्ले में आपका नाम अच्छा ही सुनते हैं।",
+    "romanised": "Is mohalle mein aapka naam achha hi sunte hain.",
+    "englishMeaning": "I hear good things about you in this neighbourhood.",
+    "reviewed": false
+  },
+  "react-friendly-3": {
+    "hindiScript": "चाय पी? नहीं पी तो चलिए, मैं पिलाता हूँ।",
+    "romanised": "Chai pi? Nahin pi to chaliye, main pilata hoon.",
+    "englishMeaning": "Had your tea? If not, come along, my treat.",
+    "reviewed": false
+  },
+  "react-sporty-1": {
+    "hindiScript": "वाह, ट्रैकसूट में बिल्कुल खिलाड़ी लग रहे हैं!",
+    "romanised": "Wah, tracksuit mein bilkul khiladi lag rahe hain!",
+    "englishMeaning": "Wow, in that tracksuit you look like a real sportsperson!",
+    "reviewed": false
+  },
+  "react-sporty-2": {
+    "hindiScript": "मैदान में दौड़ने जा रहे हैं क्या? सेहत बनाए रखना अच्छा है।",
+    "romanised": "Maidan mein daudne ja rahe hain kya? Sehat banaye rakhna achha hai.",
+    "englishMeaning": "Off for a run on the Maidan? Good to keep fit.",
+    "reviewed": false
+  },
+  "react-sporty-3": {
+    "hindiScript": "क्रिकेट या फुटबॉल? आप किस टीम के समर्थक हैं?",
+    "romanised": "Cricket ya football? Aap kis team ke samarthak hain?",
+    "englishMeaning": "Cricket or football? Which side do you support?",
+    "reviewed": false
+  },
+  "hawk-flowers-1": {
+    "hindiScript": "फूल लेंगे फूल? ताज़ा गेंदा, गुड़हल, रजनीगंधा!",
+    "romanised": "Phool lenge phool? Taaza genda, gudhal, rajnigandha!",
+    "englishMeaning": "Flowers, want flowers? Fresh marigold, hibiscus, tuberose!",
+    "reviewed": false
+  },
+  "hawk-flowers-2": {
+    "hindiScript": "माला लीजिए माला, भगवान के लिए, भैया!",
+    "romanised": "Mala lijiye mala, bhagwan ke liye, bhaiya!",
+    "englishMeaning": "Take a garland, for the deity, brother!",
+    "reviewed": false
+  },
+  "hawk-flowers-3": {
+    "hindiScript": "दीदी, थोड़े फूल ले जाइए, घर खुशबू से भर जाएगा।",
+    "romanised": "Didi, thode phool le jaiye, ghar khushboo se bhar jayega.",
+    "englishMeaning": "Sister, take some flowers, your home will fill with fragrance.",
+    "reviewed": false
+  },
+  "hawk-toys-1": {
+    "hindiScript": "गुब्बारा लोगे गुब्बारा? लाल नीला पीला!",
+    "romanised": "Gubbara loge gubbara? Laal neela peela!",
+    "englishMeaning": "Want a balloon? Red, blue, yellow!",
+    "reviewed": false
+  },
+  "hawk-toys-2": {
+    "hindiScript": "बिटिया के लिए गुड़िया, बेटे के लिए लट्टू!",
+    "romanised": "Bitiya ke liye gudiya, bete ke liye lattu!",
+    "englishMeaning": "A doll for the little girl, a spinning top for the little boy!",
+    "reviewed": false
+  },
+  "hawk-toys-3": {
+    "hindiScript": "बाँसुरी बजाओ बाँसुरी, सिर्फ़ दस रुपये!",
+    "romanised": "Bansuri bajao bansuri, sirf das rupaye!",
+    "englishMeaning": "Play a whistle, only ten rupees!",
+    "reviewed": false
+  },
+  "hawk-cha-1": {
+    "hindiScript": "चाय गरम, चाय गरम! कुल्हड़ में चाय!",
+    "romanised": "Chai garam, chai garam! Kulhad mein chai!",
+    "englishMeaning": "Hot tea, hot tea! Tea in a clay cup!",
+    "reviewed": false
+  },
+  "hawk-cha-2": {
+    "hindiScript": "अदरक वाली चाय है भैया, एक कप होगा?",
+    "romanised": "Adrak wali chai hai bhaiya, ek cup hoga?",
+    "englishMeaning": "There's ginger tea, brother, one cup?",
+    "reviewed": false
+  },
+  "hawk-cha-3": {
+    "hindiScript": "सुबह की चाय, शाम की चाय, हर वक़्त की चाय!",
+    "romanised": "Subah ki chai, shaam ki chai, har waqt ki chai!",
+    "englishMeaning": "Morning tea, evening tea, tea for all hours!",
+    "reviewed": false
+  },
+  "hawk-dab-1": {
+    "hindiScript": "नारियल पानी, नारियल पानी! ठंडा नारियल!",
+    "romanised": "Nariyal paani, nariyal paani! Thanda nariyal!",
+    "englishMeaning": "Coconut water, coconut water! Cool coconut!",
+    "reviewed": false
+  },
+  "hawk-dab-2": {
+    "hindiScript": "गर्मी में जी जुड़ाने के लिए नारियल लीजिए, भैया!",
+    "romanised": "Garmi mein jee judane ke liye nariyal lijiye, bhaiya!",
+    "englishMeaning": "Cool off in the heat, have a coconut, brother!",
+    "reviewed": false
+  },
+  "hawk-dab-3": {
+    "hindiScript": "कच्चा नारियल, मलाई के साथ, सिर्फ़ तीस रुपये!",
+    "romanised": "Kachcha nariyal, malai ke saath, sirf tees rupaye!",
+    "englishMeaning": "Tender coconut, with the soft flesh, only thirty rupees!",
+    "reviewed": false
+  },
+  "hawk-badam-1": {
+    "hindiScript": "भुनी मूँगफली, गरम भुनी मूँगफली!",
+    "romanised": "Bhuni moongphali, garam bhuni moongphali!",
+    "englishMeaning": "Roasted peanuts, hot roasted peanuts!",
+    "reviewed": false
+  },
+  "hawk-badam-2": {
+    "hindiScript": "चनाचूर और मूँगफली, झालमुड़ी के साथ मज़ा आ जाता है!",
+    "romanised": "Chanachoor aur moongphali, jhalmuri ke saath maza aa jaata hai!",
+    "englishMeaning": "Peanuts and chanachur, great with jhalmuri!",
+    "reviewed": false
+  },
+  "hawk-badam-3": {
+    "hindiScript": "एक ठोंगा दस रुपये, चलते-चलते खाइए!",
+    "romanised": "Ek thonga das rupaye, chalte-chalte khaiye!",
+    "englishMeaning": "Ten rupees a paper cone, munch as you walk!",
+    "reviewed": false
+  },
+  "hawk-gamchha-1": {
+    "hindiScript": "गमछा लेंगे गमछा? खालिस सूती!",
+    "romanised": "Gamchha lenge gamchha? Khaalis sooti!",
+    "englishMeaning": "A gamchha? Pure cotton!",
+    "reviewed": false
+  },
+  "hawk-gamchha-2": {
+    "hindiScript": "रुमाल, तौलिया, गमछा, सब है!",
+    "romanised": "Rumaal, tauliya, gamchha, sab hai!",
+    "englishMeaning": "Handkerchiefs, towels, gamchhas, we have it all!",
+    "reviewed": false
+  },
+  "hawk-gamchha-3": {
+    "hindiScript": "मोलभाव करके लीजिए भैया, ठगूँगा नहीं!",
+    "romanised": "Molbhav karke lijiye bhaiya, thagunga nahin!",
+    "englishMeaning": "Bargain as you like, brother, I won't cheat you!",
+    "reviewed": false
+  },
+  "conductor-bus-fare-1": {
+    "hindiScript": "भाड़ा दीजिए, भाड़ा दीजिए, खुले पैसे रखिए!",
+    "romanised": "Bhaara dijiye, bhaara dijiye, khule paise rakhiye!",
+    "englishMeaning": "Fares please, fares please, keep small change ready!",
+    "reviewed": false
+  },
+  "conductor-bus-fare-2": {
+    "hindiScript": "टिकट कटाइए, दादा, टिकट!",
+    "romanised": "Ticket kataiye, dada, ticket!",
+    "englishMeaning": "Take your ticket, brother, ticket!",
+    "reviewed": false
+  },
+  "conductor-bus-depart-1": {
+    "hindiScript": "चढ़ जाइए, चढ़ जाइए, गाड़ी छूट रही है!",
+    "romanised": "Chadh jaiye, chadh jaiye, gaadi chhoot rahi hai!",
+    "englishMeaning": "Get on, get on, the bus is leaving!",
+    "reviewed": false
+  },
+  "conductor-bus-depart-2": {
+    "hindiScript": "टन टन! ठीक है दादा, चलने दो!",
+    "romanised": "Tan tan! Theek hai dada, chalne do!",
+    "englishMeaning": "Ding-ding! All right brother, let it go!",
+    "reviewed": false
   }
 }

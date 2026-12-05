@@ -110,6 +110,10 @@ export class SettingsPanel {
         'শান্ত মোড · Calm mode',
         check(s.calm, (v) => this.store.update({ calm: v })),
       ),
+      row(
+        'শব্দের ক্যাপশন · Sound captions',
+        check(s.soundCaptions, (v) => this.store.update({ soundCaptions: v })),
+      ),
     );
     for (const [bus, label] of [
       ['music', 'গান · Music'],

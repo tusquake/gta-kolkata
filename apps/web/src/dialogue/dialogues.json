@@ -2950,5 +2950,342 @@
     "context": "bond-tram-conductor",
     "speaker": "tram-conductor",
     "reviewed": false
+  },
+  {
+    "id": "react-formal-1",
+    "category": "greeting",
+    "bengaliScript": "বাহ, কী সুন্দর পোশাক! নমস্কার স্যার।",
+    "romanised": "Bah, ki shundor poshak! Nomoshkar sir.",
+    "englishMeaning": "Wow, what a handsome outfit! Greetings, sir.",
+    "context": "react-formal",
+    "reviewed": false
+  },
+  {
+    "id": "react-formal-2",
+    "category": "greeting",
+    "bengaliScript": "ওহ, ম্যাডাম! আসুন, কী সাহায্য করতে পারি?",
+    "romanised": "Oh, madam! Asun, ki shahajyo korte pari?",
+    "englishMeaning": "Oh, madam! Come, how can I help?",
+    "context": "react-formal",
+    "reviewed": false
+  },
+  {
+    "id": "react-formal-3",
+    "category": "greeting",
+    "bengaliScript": "দেখে মনে হচ্ছে কোনো বিশেষ অনুষ্ঠানে চলেছেন, স্যার।",
+    "romanised": "Dekhe mone hochhe kono bishesh onushthane cholechhen, sir.",
+    "englishMeaning": "You look like you're off to a special occasion, sir.",
+    "context": "react-formal",
+    "reviewed": false
+  },
+  {
+    "id": "react-nervous-1",
+    "category": "greeting",
+    "bengaliScript": "আমি কোনো ঝামেলা চাই না দাদা, প্লিজ।",
+    "romanised": "Ami kono jhamela chai na dada, please.",
+    "englishMeaning": "I don't want any trouble, brother, please.",
+    "context": "react-nervous",
+    "reviewed": false
+  },
+  {
+    "id": "react-nervous-2",
+    "category": "greeting",
+    "bengaliScript": "ওরে বাবা, সরে যাই, সরে যাই...",
+    "romanised": "Ore baba, shore jai, shore jai...",
+    "englishMeaning": "Oh my, let me step aside, step aside...",
+    "context": "react-nervous",
+    "reviewed": false
+  },
+  {
+    "id": "react-nervous-3",
+    "category": "greeting",
+    "bengaliScript": "আপনার কথা শুনেছি... আমি শুধু রাস্তা দিয়ে যাচ্ছি, ভাই।",
+    "romanised": "Apnar kotha shunechhi... ami shudhu rasta diye jachchhi, bhai.",
+    "englishMeaning": "I've heard about you... I'm only passing by, brother.",
+    "context": "react-nervous",
+    "reviewed": false
+  },
+  {
+    "id": "react-admiring-1",
+    "category": "greeting",
+    "bengaliScript": "আরে, আপনি তো সেই বিখ্যাত! আপনার কথা সবাই বলে।",
+    "romanised": "Are, apni to shei bikkhyato! Apnar kotha shobai bole.",
+    "englishMeaning": "Hey, you're that famous one! Everyone talks about you.",
+    "context": "react-admiring",
+    "reviewed": false
+  },
+  {
+    "id": "react-admiring-2",
+    "category": "greeting",
+    "bengaliScript": "দারুণ কাজ করেছেন আপনি! আমাদের পাড়ার গর্ব।",
+    "romanised": "Darun kaj korechhen apni! Amader parar gorbo.",
+    "englishMeaning": "You've done wonderful work! The pride of our neighbourhood.",
+    "context": "react-admiring",
+    "reviewed": false
+  },
+  {
+    "id": "react-admiring-3",
+    "category": "greeting",
+    "bengaliScript": "একটা ছবি তুলব? বাড়িতে সবাইকে দেখাব!",
+    "romanised": "Ekta chhobi tulbo? Barite shobaike dekhabo!",
+    "englishMeaning": "May I take a photo? I'll show everyone at home!",
+    "context": "react-admiring",
+    "reviewed": false
+  },
+  {
+    "id": "react-friendly-1",
+    "category": "greeting",
+    "bengaliScript": "আরে, চেনা মুখ! কেমন আছেন আজ?",
+    "romanised": "Are, chena mukh! Kemon achhen aaj?",
+    "englishMeaning": "Hey, a familiar face! How are you today?",
+    "context": "react-friendly",
+    "reviewed": false
+  },
+  {
+    "id": "react-friendly-2",
+    "category": "greeting",
+    "bengaliScript": "এই পাড়ায় আপনার নাম ভালোই শুনি।",
+    "romanised": "Ei paray apnar nam bhalo-i shuni.",
+    "englishMeaning": "I hear good things about you in this neighbourhood.",
+    "context": "react-friendly",
+    "reviewed": false
+  },
+  {
+    "id": "react-friendly-3",
+    "category": "greeting",
+    "bengaliScript": "চা খেয়েছেন? না খেলে চলুন, আমি খাওয়াচ্ছি।",
+    "romanised": "Cha kheyechhen? Na khele cholun, ami khawachchhi.",
+    "englishMeaning": "Had your tea? If not, come along, my treat.",
+    "context": "react-friendly",
+    "reviewed": false
+  },
+  {
+    "id": "react-sporty-1",
+    "category": "greeting",
+    "bengaliScript": "বাহ, ট্র্যাকসুট পরে একদম খেলোয়াড় লাগছে!",
+    "romanised": "Bah, trackshut pore ekdom kheloyar lagchhe!",
+    "englishMeaning": "Wow, in that tracksuit you look like a real sportsperson!",
+    "context": "react-sporty",
+    "reviewed": false
+  },
+  {
+    "id": "react-sporty-2",
+    "category": "greeting",
+    "bengaliScript": "ময়দানে দৌড়াতে যাচ্ছেন বুঝি? শরীর ঠিক রাখা ভালো।",
+    "romanised": "Moydane dourate jachchhen bujhi? Shorir thik rakha bhalo.",
+    "englishMeaning": "Off for a run on the Maidan? Good to keep fit.",
+    "context": "react-sporty",
+    "reviewed": false
+  },
+  {
+    "id": "react-sporty-3",
+    "category": "greeting",
+    "bengaliScript": "ক্রিকেট না ফুটবল? কোন দলের সমর্থক আপনি?",
+    "romanised": "Cricket na football? Kon doler shomorthok apni?",
+    "englishMeaning": "Cricket or football? Which side do you support?",
+    "context": "react-sporty",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-flowers-1",
+    "category": "market",
+    "bengaliScript": "ফুল নেবেন ফুল? টাটকা গাঁদা, জবা, রজনীগন্ধা!",
+    "romanised": "Phul neben phul? Tatka gada, joba, rojonigondha!",
+    "englishMeaning": "Flowers, want flowers? Fresh marigold, hibiscus, tuberose!",
+    "context": "hawk-flowers",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-flowers-2",
+    "category": "market",
+    "bengaliScript": "মালা নিন মালা, ঠাকুরের জন্য, দাদা!",
+    "romanised": "Mala nin mala, thakurer jonno, dada!",
+    "englishMeaning": "Take a garland, for the deity, brother!",
+    "context": "hawk-flowers",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-flowers-3",
+    "category": "market",
+    "bengaliScript": "দিদি, একটু ফুল নিয়ে যান, ঘর ভরে যাবে সুবাসে।",
+    "romanised": "Didi, ektu phul niye jan, ghor bhore jabe shubashe.",
+    "englishMeaning": "Sister, take some flowers, your home will fill with fragrance.",
+    "context": "hawk-flowers",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-toys-1",
+    "category": "market",
+    "bengaliScript": "বেলুন নেবে বেলুন? লাল নীল হলুদ!",
+    "romanised": "Belun nebe belun? Lal nil holud!",
+    "englishMeaning": "Want a balloon? Red, blue, yellow!",
+    "context": "hawk-toys",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-toys-2",
+    "category": "market",
+    "bengaliScript": "খুকুর জন্য পুতুল, খোকার জন্য লাট্টু!",
+    "romanised": "Khukur jonno putul, khokar jonno lattu!",
+    "englishMeaning": "A doll for the little girl, a spinning top for the little boy!",
+    "context": "hawk-toys",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-toys-3",
+    "category": "market",
+    "bengaliScript": "বাঁশি বাজাও বাঁশি, মাত্র দশ টাকা!",
+    "romanised": "Banshi bajao banshi, matro dosh taka!",
+    "englishMeaning": "Play a whistle, only ten rupees!",
+    "context": "hawk-toys",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-cha-1",
+    "category": "market",
+    "bengaliScript": "চা গরম, চা গরম! ভাঁড়ে চা!",
+    "romanised": "Cha gorom, cha gorom! Bhare cha!",
+    "englishMeaning": "Hot tea, hot tea! Tea in a clay cup!",
+    "context": "hawk-cha",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-cha-2",
+    "category": "market",
+    "bengaliScript": "আদা-চা আছে দাদা, এক কাপ হবে?",
+    "romanised": "Ada-cha achhe dada, ek cup hobe?",
+    "englishMeaning": "There's ginger tea, brother, one cup?",
+    "context": "hawk-cha",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-cha-3",
+    "category": "market",
+    "bengaliScript": "সকালের চা, বিকেলের চা, সব সময়ের চা!",
+    "romanised": "Shokaler cha, bikeler cha, shob shomoyer cha!",
+    "englishMeaning": "Morning tea, evening tea, tea for all hours!",
+    "context": "hawk-cha",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-dab-1",
+    "category": "market",
+    "bengaliScript": "ডাবের জল, ডাবের জল! ঠান্ডা ডাব!",
+    "romanised": "Daber jol, daber jol! Thanda dab!",
+    "englishMeaning": "Coconut water, coconut water! Cool coconut!",
+    "context": "hawk-dab",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-dab-2",
+    "category": "market",
+    "bengaliScript": "গরমে প্রাণ জুড়োতে ডাব নিন, দাদা!",
+    "romanised": "Gorome pran juroto dab nin, dada!",
+    "englishMeaning": "Cool off in the heat, have a coconut, brother!",
+    "context": "hawk-dab",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-dab-3",
+    "category": "market",
+    "bengaliScript": "কচি ডাব, শাঁস সুদ্ধ, মাত্র তিরিশ টাকা!",
+    "romanised": "Kochi dab, shash shuddho, matro tirish taka!",
+    "englishMeaning": "Tender coconut, with the soft flesh, only thirty rupees!",
+    "context": "hawk-dab",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-badam-1",
+    "category": "market",
+    "bengaliScript": "বাদাম ভাজা, গরম বাদাম ভাজা!",
+    "romanised": "Badam bhaja, gorom badam bhaja!",
+    "englishMeaning": "Roasted peanuts, hot roasted peanuts!",
+    "context": "hawk-badam",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-badam-2",
+    "category": "market",
+    "bengaliScript": "চানাচুর বাদাম, ঝালমুড়ির সাথে জমে যায়!",
+    "romanised": "Chanachur badam, jhalmurir shathe jome jay!",
+    "englishMeaning": "Peanuts and chanachur, great with jhalmuri!",
+    "context": "hawk-badam",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-badam-3",
+    "category": "market",
+    "bengaliScript": "এক ঠোঙা দশ টাকা, হাঁটতে হাঁটতে খান!",
+    "romanised": "Ek thonga dosh taka, hatte hatte khan!",
+    "englishMeaning": "Ten rupees a paper cone, munch as you walk!",
+    "context": "hawk-badam",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-gamchha-1",
+    "category": "market",
+    "bengaliScript": "গামছা নেবেন গামছা? খাঁটি সুতির!",
+    "romanised": "Gamchha neben gamchha? Khanti shutir!",
+    "englishMeaning": "A gamchha? Pure cotton!",
+    "context": "hawk-gamchha",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-gamchha-2",
+    "category": "market",
+    "bengaliScript": "রুমাল, তোয়ালে, গামছা, সব আছে!",
+    "romanised": "Rumal, towel, gamchha, shob achhe!",
+    "englishMeaning": "Handkerchiefs, towels, gamchhas, we have it all!",
+    "context": "hawk-gamchha",
+    "reviewed": false
+  },
+  {
+    "id": "hawk-gamchha-3",
+    "category": "market",
+    "bengaliScript": "দরদাম করে নিন দাদা, ঠকাব না!",
+    "romanised": "Dordam kore nin dada, thokabo na!",
+    "englishMeaning": "Bargain as you like, brother, I won't cheat you!",
+    "context": "hawk-gamchha",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-bus-fare-1",
+    "category": "conductor",
+    "bengaliScript": "ভাড়া দিন, ভাড়া দিন, খুচরো রাখবেন!",
+    "romanised": "Bhara din, bhara din, khuchro rakhben!",
+    "englishMeaning": "Fares please, fares please, keep small change ready!",
+    "context": "bus-ride-fare",
+    "speaker": "bus-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-bus-fare-2",
+    "category": "conductor",
+    "bengaliScript": "টিকিট কাটুন, দাদা, টিকিট!",
+    "romanised": "Ticket katun, dada, ticket!",
+    "englishMeaning": "Take your ticket, brother, ticket!",
+    "context": "bus-ride-fare",
+    "speaker": "bus-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-bus-depart-1",
+    "category": "conductor",
+    "bengaliScript": "উঠে পড়ুন, উঠে পড়ুন, গাড়ি ছাড়ছে!",
+    "romanised": "Uthe porun, uthe porun, gari chharchhe!",
+    "englishMeaning": "Get on, get on, the bus is leaving!",
+    "context": "bus-ride-depart",
+    "speaker": "bus-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "conductor-bus-depart-2",
+    "category": "conductor",
+    "bengaliScript": "ঠুনঠুন! রাইট দাদা, চলুক!",
+    "romanised": "Thunthun! Right dada, cholok!",
+    "englishMeaning": "Ding-ding! All right brother, let it go!",
+    "context": "bus-ride-depart",
+    "speaker": "bus-conductor",
+    "reviewed": false
   }
 ]

@@ -14,6 +14,8 @@ export interface Settings {
   /** No pulsing/animated UI, calmer weather particles. */
   reducedMotion: boolean;
   calm: boolean;
+  /** Short bilingual captions like [Horn] for important sounds near you. */
+  soundCaptions: boolean;
   /** Run by default; Shift walks. */
   alwaysRun: boolean;
   volumes: { music: number; ambience: number; voice: number; effects: number };
@@ -30,6 +32,7 @@ export const DEFAULT_SETTINGS: Settings = {
   colorBlind: false,
   reducedMotion: false,
   calm: false,
+  soundCaptions: false,
   alwaysRun: false,
   volumes: { music: 0.7, ambience: 0.7, voice: 0.9, effects: 0.9 },
   seasonMode: 'auto',
@@ -63,6 +66,7 @@ export function validateSettings(raw: unknown, defaults: Settings = DEFAULT_SETT
     colorBlind: typeof o.colorBlind === 'boolean' ? o.colorBlind : defaults.colorBlind,
     reducedMotion: typeof o.reducedMotion === 'boolean' ? o.reducedMotion : defaults.reducedMotion,
     calm: typeof o.calm === 'boolean' ? o.calm : defaults.calm,
+    soundCaptions: typeof o.soundCaptions === 'boolean' ? o.soundCaptions : defaults.soundCaptions,
     alwaysRun: typeof o.alwaysRun === 'boolean' ? o.alwaysRun : defaults.alwaysRun,
     volumes: {
       music: clamp(v.music, 0, 1, defaults.volumes.music),

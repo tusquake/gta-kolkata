@@ -60,6 +60,13 @@ export class DialogueDirector {
     return line;
   }
 
+  /** Shows and voices a ready-made line (stop announcements) without picking from the data. */
+  showLine(line: DialogueLine, distance = 2): void {
+    this.onLine?.(line);
+    this.ui.subtitle(line);
+    this.onSpeak?.(line, distance, this.language);
+  }
+
   update(): void {
     this.ui.update();
   }

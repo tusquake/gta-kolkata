@@ -11,6 +11,8 @@ export interface MenuActions {
   openPhone?(): void;
   /** When set, Save / Load open the slot picker instead of using the single slot. */
   openSlots?(): void;
+  /** Opens the "How to play" tour. */
+  openTour?(): void;
 }
 
 /**
@@ -40,6 +42,7 @@ export class Menu {
           <b>4</b> radio stations · <b>F3</b> diagnostics · <b>U</b> settings and key rebinding · controller supported
         </div>
         <button data-a="play">Play / Resume</button>
+        <button data-a="tour">How to play · কীভাবে খেলবে</button>
         <div class="row">
           <button data-a="save">Save · সেভ</button>
           <button data-a="load">Load · লোড</button>
@@ -96,6 +99,7 @@ export class Menu {
   private async handle(a: string): Promise<void> {
     const A = this.actions;
     if (a === 'play') return this.resume();
+    if (a === 'tour' && A.openTour) return A.openTour();
     if (a === 'phone' && A.openPhone) {
       this.hide();
       A.openPhone();

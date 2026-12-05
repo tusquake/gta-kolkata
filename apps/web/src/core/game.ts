@@ -4,10 +4,14 @@ import { CHAPTERS, chapterLetter } from '../story/chapters';
 import { PANDAL_SITES } from '../world/pandalSites';
 import { GUIDE_STEPS, Guide, PandalTracker, bearingOnScreen, type GuideState } from '../game/guide';
 import { GuideHud } from '../ui/guideHud';
+import { WelcomeTour } from '../ui/welcomeTour';
 import { StoryNpcs, type StoryNpc } from '../story/storyNpcs';
 import { GaragePanel } from '../ui/garagePanel';
 import { PhotoMode } from '../ui/photoMode';
 import { RoadLifeHub } from './roadLifeHub';
+import { TransportHub } from '../transport/transportHub';
+import { hornEffect, type HornKind } from '../transport/horn';
+import { FeelHub } from '../feel/feelHub';
 import { ShareHub } from './shareHub';
 import { PlatformHub } from './platformHub';
 import { buildControlsSection } from '../ui/controlsSection';
@@ -38,7 +42,9 @@ import { Discovery } from '../game/discovery';
 import { CultureHub } from '../game/cultureHub';
 import { ActivitiesHub } from '../activities/activitiesHub';
 import { ProgressHub } from '../progress/progressHub';
+import { CityLifeHub } from '../cityLife/cityLifeHub';
 import { PeopleHub } from '../people/peopleHub';
+import { StyleHub } from '../people/styleHub';
 import { ALL_SITES as PROGRESS_SITES } from '../world/landmarkSites';
 import { SettingsStore, type Settings } from '../game/settings';
 import type { Lang } from '../culture/types';
@@ -139,6 +145,10 @@ export class Game {
   progress!: ProgressHub;
   /** Routines, queues, road users, kids, errands, gossip (people/peopleHub.ts). */
   people!: PeopleHub;
+  /** Emotes, sitting, tailor, hawkers and performers, crowd dress, NPC reactions (people/styleHub.ts). */
+  style!: StyleHub;
+  /** River life, dawn markets, animals, washing lines, Maidan yoga, waterlogging (cityLife/). */
+  cityLife!: CityLifeHub;
   chaseTarget = new ChaseTarget();
   missions!: MissionRunner;
   markers!: MissionMarkers;
@@ -146,6 +156,7 @@ export class Game {
   menu!: Menu;
   saves = new SaveClient();
   money = START_MONEY;
+  private tour!: WelcomeTour;
   private guide!: Guide;
   private pandalTracker!: PandalTracker;
   private guideHud!: GuideHud;
@@ -185,6 +196,9 @@ export class Game {
   /** Gamepad, F3 diagnostics, radio picker (4), save slots. */
   platform!: PlatformHub;
   roadLife!: RoadLifeHub;
+  transport!: TransportHub;
+  /** Footsteps, tyre skids, damage looks, camera shake, hit-stop, captions (feel/feelHub.ts). */
+  feel!: FeelHub;
   share!: ShareHub;
   garagePanel!: GaragePanel;
   garage = Garage.fromJSON(readJson('gta-kolkata:garage'));
@@ -404,6 +418,7 @@ export class Game {
       this.act?.noteChaos(reason);
     };
 
+    this.tour = new WelcomeTour();
     this.menu = new Menu(this.canvas, {
       save: () => this.saveNow(),
       load: () => this.loadNow(),
@@ -416,7 +431,10 @@ export class Game {
       scores: () => this.scoresText(),
       openPhone: () => this.act.open(),
       openSlots: () => this.platform.slotPicker.show(),
+      openTour: () => this.tour.show(),
     });
+    // First visit: show the short "what can I do here?" tour over the title screen.
+    if (!this.tour.seen) this.tour.show();
     this.platform = new PlatformHub({
       input: this.input,
       canvas: this.canvas,
@@ -484,6 +502,50 @@ export class Game {
       say: (ctx, anchor) => this.dialogue.say(ctx, anchor) !== null,
     });
     this.game.scene.add(this.people.group);
+    this.style = new StyleHub({
+      player: () => this.session.player,
+      pedestrians: this.pedestrians,
+      stalls: this.world.landmarks.stalls,
+      onFoot: () => this.session.mode === 'onFoot',
+      hour: () => this.world.clock.hour,
+      dayOfYear: () => this.culture.calendar.now().dayOfYear,
+      zoneAt: (x, z) => zoneAt(PROGRESS_SITES, x, z),
+      reputation: (x, z) => this.progress.rep.get(zoneAt(PROGRESS_SITES, x, z)),
+      wanted: () => this.combat.wantedStars,
+      missions: () => this.progress.stats.get('missions'),
+      money: () => this.money,
+      spend: (n) => (this.money >= n ? ((this.money -= n), true) : false),
+      onTip: () => this.progress.onHelp('stall'),
+      heal: (n) => this.combat.heal(n),
+      restoreStamina: (n) => this.culture.food.stamina.restore(n),
+      say: (ctx, anchor) => this.dialogue.say(ctx, anchor) !== null,
+      notify: (t, sub, kind) => this.hud.toast(t, sub, kind, 2600),
+      chime: (good) => this.audio.chime(good),
+      busk: (kind, d) => this.audio.busk(kind, d),
+      calm: () => !!this.sacredHere || this.calm,
+      groundY: (x, z) => groundHeightAt(x, z),
+      releasePointer: () => document.exitPointerLock?.(),
+    });
+    this.game.scene.add(this.style.group);
+    this.cityLife = new CityLifeHub({
+      routes: this.routes,
+      traffic: this.traffic,
+      focus: () => this.session.focus,
+      onFoot: () => this.session.mode === 'onFoot',
+      bumper: () => this.session.bumper,
+      walkSpeed: () => this.session.player.horizontalSpeed,
+      hour: () => this.world.clock.hour,
+      rain: () => this.world.weather.rain,
+      wet: () => this.world.wet,
+      dragVehicle: (k, dt) => {
+        const b = this.session.current?.physics.body;
+        if (!b) return;
+        const f = Math.exp(-k * dt);
+        const v = b.linvel();
+        b.setLinvel({ x: v.x * f, y: v.y, z: v.z * f }, true);
+      },
+    });
+    this.game.scene.add(this.cityLife.group);
     if (import.meta.env.DEV) Object.assign(window, { __gtak: this });
 
     if (this.letters.unlock('arrival')) {
@@ -778,6 +840,7 @@ export class Game {
     const model = this.session.player.model;
     this.baseLook ??= { ...model.look };
     model.applyLook(p.look);
+    this.style?.onDressed(p.look);
     this.storyHud.setProtagonist(p);
   }
 
@@ -964,6 +1027,22 @@ export class Game {
     });
     this.session.engineCut = (v) => this.act.engineDead(v);
     this.setupRoadLife();
+    this.feel = new FeelHub({
+      scene: this.game.scene,
+      camera: this.game.camera,
+      audio: this.audio,
+      session: this.session,
+      settings: () => this.settings.get(),
+      vehicles: () => this.vehicles,
+      damageOf: (v) => this.act.damageFor(v),
+      wet: () => this.world.wet,
+      sacred: () => !!this.sacredHere,
+      calm: () => this.calm,
+      suspended: () => !!this.metroRide || this.freeFly || this.photo.isActive,
+      hostiles: () => this.combat.fighters.list.filter((f) => !f.brain.defeated),
+    });
+    const prevHooks = this.combat.hooks;
+    this.combat.hooks = { ...prevHooks, onStrike: (dmg) => this.feel.strike(dmg) };
   }
 
   /** Speed/red-light cameras and fines, parking bays, vehicle lights, camera modes, share links. */
@@ -984,6 +1063,27 @@ export class Game {
       toast: (bn, en, kind, ms) => this.hud.toast(bn, en, kind, ms),
       blocked,
     });
+    this.transport = new TransportHub({
+      scene: this.game.scene,
+      camera: this.game.camera,
+      session: this.session,
+      input: this.input,
+      traffic: this.traffic,
+      lights: this.lights,
+      tram: this.tram,
+      act: this.act,
+      fines: this.roadLife.fines,
+      hour: () => this.world.clock.hour,
+      getMoney: () => this.money,
+      addMoney: (d) => (this.money = Math.max(0, this.money + d)),
+      toast: (bn, en, kind, ms) => this.hud.toast(bn, en, kind, ms),
+      show: (line) => this.dialogue.showLine(line),
+      say: (ctx) => void this.dialogue.say(ctx),
+      chime: (up) => this.audio.chime(up),
+      freeFly: () => this.freeFly,
+      blocked,
+    });
+    this.transport.onHorn = (k) => this.honk(k);
     this.share = new ShareHub({
       session: this.session,
       input: this.input,
@@ -1500,6 +1600,7 @@ export class Game {
     this.calm = s.calm;
     this.session.alwaysRun = s.alwaysRun;
     this.audio.setCalm(s.calm);
+    this.feel?.applySettings(s);
     for (const bus of ['music', 'ambience', 'voice', 'effects'] as const) {
       this.audio.setBusVolume(bus, s.volumes[bus]);
     }
@@ -1774,6 +1875,7 @@ export class Game {
       this.culture.shopPanel.visible ||
       this.miniGameActive ||
       this.garagePanel.isOpen ||
+      this.style.panelOpen ||
       this.act.phone.isOpen;
 
     // Keep the renderer matched to the window even if no resize event fired (e.g. a tab that was
@@ -1794,10 +1896,11 @@ export class Game {
       input.endFrame();
       return;
     }
-    const dt = rawDt * this.timeScale;
+    const dt = rawDt * this.timeScale * this.feel.tick(rawDt);
     this.time += dt;
     this.watchPerformance(rawDt);
 
+    this.style.handleInput(input);
     if (input.pressed('KeyV')) {
       this.freeFly = !this.freeFly;
       session.controlsEnabled = !this.freeFly;
@@ -1863,7 +1966,6 @@ export class Game {
       this.status.set('weather', 'ok', `Weather: ${world.weather.cycle()}`);
     if (input.pressed('KeyM'))
       this.status.set('audio', 'ok', `Sound: ${this.audio.toggleMute() ? 'muted' : 'on'}`);
-    if (input.pressed('KeyH') && session.mode === 'driving') this.honk();
 
     // Metro: F at a station entrance (when no vehicle is closer) opens the destination picker.
     if (session.mode === 'onFoot' && !this.metroRide && !this.metroPanel.isOpen) {
@@ -1876,6 +1978,7 @@ export class Game {
     }
 
     if (this.freeFly) this.free.update(dt, input);
+    this.transport.pre();
     session.update(dt);
     this.updateRide(dt);
 
@@ -1926,10 +2029,13 @@ export class Game {
     this.updateNpcs(dt);
     this.combat.update(dt);
     this.people.update(dt);
+    this.style.update(dt);
+    this.cityLife.update(dt);
     this.updateDrivers(dt);
     this.updateMissions(dt, focus);
     this.act.update(dt, focus);
     this.roadLife.update(dt, this.time);
+    this.transport.update(dt, this.time);
     this.share.update();
     this.updateMissionEvents();
     this.storyExtras.update(
@@ -1977,6 +2083,7 @@ export class Game {
     this.kguidePanel.update(dt);
     this.updateTracking(focus);
     this.dialogue.update();
+    this.feel.update(dt, this.time);
     this.postfx.render();
     this.platform.afterRender(rawDt);
     if (this.pendingShot) {
@@ -2027,6 +2134,7 @@ export class Game {
               z: session.player.position.z,
             }) ||
             this.act.prompt() ||
+            this.style.prompt() ||
             this.talkPrompt() ||
             stationPrompt ||
             session.prompt,
@@ -2096,17 +2204,22 @@ export class Game {
     else this.hud.toast('এখানে খাবার নেই', 'Nothing to eat here', 'info', 1500);
   }
 
-  private honk(): void {
+  /** Horn language (TR04): a tap, a long blast or a double tap each sound and act differently. */
+  private honk(kind: HornKind = 'long'): void {
     if (this.sacredHere) {
-      this.hud.toast('Horn muted near a place of worship', '', 'info', 1500);
+      if (kind === 'tap') this.hud.toast('Horn muted near a place of worship', '', 'info', 1500);
       return;
     }
     const p = this.session.focus;
-    this.audio.horn(this.session.current?.spec.id === 'bus' ? 'bus' : 'car');
-    this.traffic.onPlayerHorn(p.x, p.z, this.time);
-    this.pedestrians.onPlayerHorn(p.x, p.z);
-    this.chaos.add(0.6);
-    this.dialogue.say('horn-honked');
+    const fx = hornEffect(kind);
+    this.audio.horn(this.session.current?.spec.id === 'bus' ? 'bus' : 'car', kind);
+    const h = this.session.current?.physics.heading() ?? 0;
+    this.traffic.onPlayerHornKind(kind, p.x, p.z, Math.sin(h), Math.cos(h), this.time);
+    this.pedestrians.onPlayerHorn(p.x, p.z, fx.pedestrianRadius, fx.startle);
+    if (kind === 'long' && this.transport.longHornReady(this.time)) {
+      this.chaos.add(fx.chaos);
+      this.dialogue.say('horn-honked');
+    }
   }
 
   private updateNpcs(dt: number): void {
@@ -2187,10 +2300,13 @@ export class Game {
 
     const ped = this.pedestrians.nearest(focus.x, focus.z, 6);
     if (ped && ped.state !== 'knocked' && this.session.mode === 'onFoot') {
-      const said = this.dialogue.say(this.people.chatContext() ?? 'player-near-npc', {
-        id: ped.id,
-        position: () => this.pedestrians.headPosition(ped),
-      });
+      const said = this.dialogue.say(
+        this.people.chatContext() ?? this.style.reactionFor() ?? 'player-near-npc',
+        {
+          id: ped.id,
+          position: () => this.pedestrians.headPosition(ped),
+        },
+      );
       if (said) this.pedestrians.chatWith(ped, focus.x, focus.z);
     }
     // Shopkeepers call out when you walk past a stall.

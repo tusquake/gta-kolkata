@@ -41,6 +41,11 @@ export class Vehicle implements VehicleLike {
     this.sync();
   }
 
+  /** The body mesh group (without wheels), for damage visuals. */
+  get bodyObject(): THREE.Object3D {
+    return this.body;
+  }
+
   get position(): THREE.Vector3 {
     const t = this.physics.body.translation();
     return new THREE.Vector3(t.x, t.y, t.z);

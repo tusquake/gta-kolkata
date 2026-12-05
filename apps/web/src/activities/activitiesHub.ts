@@ -116,6 +116,11 @@ export class ActivitiesHub {
   /** Master switch mirrored from fuel.ts so tests and cheats can see it. */
   readonly fuelEnabled = FUEL_ENABLED;
   run: RaceRun | null = null;
+  /** TR05: the tow service (transport hub) plugs into the phone's Travel tab here. */
+  towHook: {
+    model(): { enabled: boolean; fare: number; reason: string; status: string };
+    call(): string;
+  } | null = null;
 
   private readonly store = safeStore();
   private readonly tanks = new WeakMap<VehicleLike, FuelTank>();
@@ -292,10 +297,35 @@ export class ActivitiesHub {
     return t;
   }
 
+  /** Breakdown state of any vehicle (the tow service asks about the last one driven). */
+  vehicleStatus(v: VehicleLike): { tankEmpty: boolean; damage: number } {
+    return {
+      tankEmpty: FUEL_ENABLED && isPowered(v.spec) && this.tankOf(v).empty,
+      damage: v.spec.category === 'road' ? this.damageOf(v).value : 0,
+    };
+  }
+
+  /** A garage service after a tow: refills a share of the tank and repairs some damage. */
+  serviceVehicle(v: VehicleLike, refuelFraction: number, repairPoints: number): void {
+    if (isPowered(v.spec)) {
+      const t = this.tankOf(v);
+      t.fill(t.capacity * refuelFraction);
+    }
+    if (v.spec.category === 'road') {
+      const d = this.damageOf(v);
+      d.value = Math.max(0, d.value - repairPoints);
+    }
+  }
+
   /** The fuel tank of the vehicle being driven (for tests and HUD), or null on foot/unpowered. */
   currentTank(): FuelTank | null {
     const c = this.d.session.mode === 'driving' ? this.d.session.current : null;
     return c && isPowered(c.spec) ? this.tankOf(c) : null;
+  }
+
+  /** Body damage of any vehicle (null if it has never been tracked); read by feel/feelHub.ts. */
+  damageFor(v: VehicleLike): Damage | null {
+    return this.damage.get(v) ?? null;
   }
 
   currentDamage(): Damage | null {
@@ -753,6 +783,7 @@ export class ActivitiesHub {
         name: { bn: n.bengali, en: n.english },
         role: n.role,
       })),
+      tow: this.towHook?.model(),
       travel: {
         blocked: this.travelBlocked(),
         items: quote({ x: p.x, z: p.z }, this.destinations()).slice(0, 40),
@@ -833,6 +864,8 @@ export class ActivitiesHub {
         return '';
       case 'travel':
         return this.travel(id ?? '');
+      case 'tow':
+        return this.towHook?.call() ?? '';
       case 'taxi':
         return this.toggleTaxi();
       case 'delivery':

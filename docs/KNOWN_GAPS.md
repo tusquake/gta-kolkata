@@ -28,3 +28,9 @@
 - Bonds, medals, hidden-mission progress, fines and bays are not in the save slots, only in
   `gta-kolkata:*` local storage. Paying fines is only at the booth ring, not via the phone.
 - The service-worker install and update flow needs a manual check on a deployed build.
+- Round 3 (24 realism features) is unit-tested; not heard or seen live: all new audio, cows, balcony
+  people, hawker calls, busker tunes, skid marks, damage looks, police signals, the tow truck.
+- Tow truck drives straight lines (through buildings) and the pump charges for fuel after a tow;
+  one tailor booth sits partly in the road; washing lines are not anchored to facades; no splash
+  sound for flooded streets; walking on foot through floods is not slowed.
+- CI note: the workflow makes the checkout writable (chmod) so vitest can write its temp config.

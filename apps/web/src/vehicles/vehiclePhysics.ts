@@ -12,6 +12,8 @@ export class VehiclePhysics {
   readonly controller: RAPIER.DynamicRayCastVehicleController;
   input: DriveInput = { throttle: 0, steer: 0, handbrake: true };
   private steer = 0;
+  /** Engine power multiplier (1 = normal; a wrecked body drops it, see feel/damageTiers.ts). */
+  powerScale = 1;
 
   constructor(
     private readonly world: RAPIER.World,
@@ -105,7 +107,7 @@ export class VehiclePhysics {
     s.wheels.forEach((w, i) => {
       // Rapier's positive steering turns left; our convention (and DriveInput) is positive = right.
       c.setWheelSteering(i, w.steer ? -out.steer : 0);
-      c.setWheelEngineForce(i, w.drive ? out.engine * (2 / drivenCount) : 0);
+      c.setWheelEngineForce(i, w.drive ? out.engine * (2 / drivenCount) * this.powerScale : 0);
       c.setWheelBrake(i, out.brake + (w.drive ? out.handbrake : 0));
       // Handbrake loosens the driven tyres so the vehicle can slide.
       if (w.drive)

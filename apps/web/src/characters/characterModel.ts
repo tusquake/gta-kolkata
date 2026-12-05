@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { emotePose, type EmoteName } from '../people/emotes';
+import { pickLook } from './lookPicker';
 
 // --- shared geometry / material caches (keeps hundreds of people cheap) ---------------------------
 const geoCache = new Map<string, THREE.BufferGeometry>();
@@ -25,11 +27,30 @@ export const KURTA_COLORS = [
   0x2f8f9d, 0xd9a441, 0xb5483a, 0x5a7d3a, 0xe8e2d0, 0x6a4c93, 0x3a5f9e, 0xcf6a87,
 ];
 export const SKIN_TONES = [0xb87c52, 0x9c6540, 0xc99568, 0x7a4e30, 0xd4a574, 0x8a5a3a];
-const SAREE_COLORS = [0xc4162a, 0x1f6f8b, 0xe0a31a, 0x2e7d32, 0x8e24aa, 0xf4efe0, 0xe65100];
-const HAIR_COLORS = [0x15110e, 0x1d1713, 0x2a1d14, 0x3a2a1c, 0x8a8a8a];
 
 export type OutfitStyle = 'kurta' | 'shirt' | 'saree' | 'lungi' | 'dhuti' | 'uniform' | 'tshirt';
-export type HairStyle = 'short' | 'bun' | 'long' | 'bald' | 'cap' | 'topi';
+export type HairStyle =
+  | 'short'
+  | 'bun'
+  | 'long'
+  | 'bald'
+  | 'cap'
+  | 'topi'
+  | 'turban'
+  | 'skullcap'
+  | 'dhaka';
+/** Still poses for city life (see setPose). */
+export type Pose =
+  | 'pray'
+  | 'bend'
+  | 'crouch'
+  | 'sit'
+  | 'lotus'
+  | 'tree'
+  | 'arms-up'
+  | 'warrior'
+  | 'water'
+  | 'wave';
 export type Accessory = 'none' | 'tiffin' | 'bag' | 'newspaper';
 
 /** Everything that makes one person look different from the next. */
@@ -48,6 +69,10 @@ export interface Look {
   height: number;
   build: number;
   accessory: Accessory;
+  /** Elders: forward lean of the torso in radians (0 = upright). */
+  stoop?: number;
+  /** Carries a walking stick (the staff shows once the close-up figure exists). */
+  cane?: boolean;
 }
 
 const DEFAULT_LOOK: Look = {
@@ -586,6 +611,25 @@ export class CharacterModel {
       );
       return;
     }
+    if (L.hair === 'turban' || L.hair === 'skullcap' || L.hair === 'dhaka') {
+      const big = L.hair === 'turban';
+      head.add(
+        mk(
+          `hat-${L.hair}`,
+          () =>
+            big
+              ? new THREE.SphereGeometry(0.13, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.62)
+              : L.hair === 'dhaka'
+                ? new THREE.CylinderGeometry(0.09, 0.1, 0.1, 12)
+                : new THREE.SphereGeometry(0.108, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.4),
+          material(L.hairColor, 0.85),
+          0,
+          big ? 0.06 : L.hair === 'dhaka' ? 0.135 : 0.06,
+          big ? -0.005 : 0,
+        ),
+      );
+      return;
+    }
     if (L.hair === 'cap') {
       head.add(
         mk(
@@ -640,6 +684,7 @@ export class CharacterModel {
     }
     this.lite.visible = !near;
     if (this.full) this.full.visible = near;
+    if (near && this.look.cane) this.setStick(true);
   }
 
   get isDetailed(): boolean {
@@ -697,35 +742,12 @@ export class CharacterModel {
   }
 
   /** Random but plausible Kolkata look: sarees, kurtas, shirts, lungis, dhutis and more. */
-  static random(rng: () => number = Math.random): CharacterModel {
-    const pick = <T>(a: readonly T[]) => a[Math.floor(rng() * a.length)]!;
-    const female = rng() < 0.48;
-    let style: OutfitStyle;
-    const r = rng();
-    if (female) style = r < 0.55 ? 'saree' : r < 0.75 ? 'kurta' : r < 0.9 ? 'shirt' : 'tshirt';
-    else
-      style =
-        r < 0.3 ? 'kurta' : r < 0.6 ? 'shirt' : r < 0.72 ? 'lungi' : r < 0.82 ? 'dhuti' : 'tshirt';
-    const top =
-      style === 'saree' ? pick(SAREE_COLORS) : style === 'dhuti' ? 0xf1ecdc : pick(KURTA_COLORS);
-    const bottom =
-      style === 'tshirt' || style === 'shirt'
-        ? pick([0x2b2b33, 0x3a4660, 0x6b5a45, 0x1d2a44])
-        : pick([0xf0ebdd, 0x2b2b33, 0x5a4a3a]);
-    const hair: HairStyle = female
-      ? pick<HairStyle>(['bun', 'long', 'long', 'short'])
-      : pick<HairStyle>(['short', 'short', 'short', 'bald', 'cap', 'topi']);
-    return new CharacterModel(top, pick(SKIN_TONES), bottom, {
-      style,
-      accent: pick([0xf4efe0, 0xc4162a, 0x1f6f8b, 0x2e7d32, 0x3a3a8a]),
-      hair,
-      hairColor: pick(HAIR_COLORS),
-      female,
-      beard: !female && hair !== 'bald' && rng() < 0.22,
-      height: (female ? 0.94 : 1) * (0.94 + rng() * 0.12),
-      build: 0.9 + rng() * 0.22,
-      accessory: pick<Accessory>(['none', 'none', 'none', 'tiffin', 'bag', 'newspaper']),
-    });
+  static random(
+    rng: () => number = Math.random,
+    ctx: { hour?: number; zone?: string; weekday?: boolean } = {},
+  ): CharacterModel {
+    const p = pickLook(rng, ctx.hour ?? 12, ctx.zone ?? 'streets', ctx.weekday ?? true);
+    return new CharacterModel(p.look.top, p.look.skin, p.look.bottom, p.look);
   }
 
   /** A school child in uniform (smaller, white shirt and navy shorts/skirt). */
@@ -750,6 +772,7 @@ export class CharacterModel {
   /** speed in m/s drives stride rate and swing; 0 gives a relaxed standing pose with breathing. */
   animate(dt: number, speed: number, airborne: boolean): void {
     this.clock += dt;
+    if (this.emote && speed > 1.2) this.emote = null;
     this.phase += dt * (3 + speed * 1.6);
     const sf = airborne ? 0.3 : Math.min(speed / 4, 1);
     const p = this.phase;
@@ -761,6 +784,8 @@ export class CharacterModel {
       this.liteArms[1]!.rotation.x = swing * 0.8;
       this.applyAttack(dt);
       this.applyGuard();
+      this.applyPose();
+      this.applyEmote(dt);
       return;
     }
     const A = 0.62 * sf;
@@ -783,13 +808,59 @@ export class CharacterModel {
       this.look.accessory === 'tiffin' || this.look.accessory === 'newspaper' ? -1.1 : flex;
     // Torso twists with the stride, bobs, leans forward when hurrying and breathes when still.
     this.torso.rotation.y = Math.sin(p) * 0.1 * sf;
-    this.torso.rotation.x = 0.06 * sf;
+    this.torso.rotation.x = 0.06 * sf + (this.look.stoop ?? 0);
     this.torso.scale.y = 1 + Math.sin(this.clock * 1.7) * 0.012 * (1 - sf);
     this.head.rotation.y = Math.sin(this.clock * 0.6) * 0.18 * (1 - sf) - Math.sin(p) * 0.05 * sf;
     this.full!.position.y = Math.abs(Math.sin(p)) * 0.035 * sf;
     if (this.skirt) this.skirt.rotation.y = Math.sin(p) * 0.12 * sf;
     this.applyAttack(dt);
     this.applyGuard();
+    this.applyPose();
+    this.applyEmote(dt);
+  }
+
+  // ---- emotes (CR01); sitting uses setPose('sit') ------------------------------------------------
+
+  private emote: { name: EmoteName; t: number } | null = null;
+
+  /** Plays an emote on the arms and torso; walking away (or another emote) interrupts it. */
+  playEmote(name: EmoteName): void {
+    this.emote = { name, t: 0 };
+  }
+
+  stopEmote(): void {
+    this.emote = null;
+  }
+
+  get emoting(): EmoteName | null {
+    return this.emote?.name ?? null;
+  }
+
+  private applyEmote(dt: number): void {
+    const e = this.emote;
+    if (!e) return;
+    e.t += dt;
+    const pose = emotePose(e.name, e.t);
+    if (!pose) {
+      this.emote = null;
+      return;
+    }
+    if (!this.detailed) {
+      this.liteArms[0]!.rotation.x = pose.shoulderLx;
+      this.liteArms[1]!.rotation.x = pose.shoulderRx;
+      return;
+    }
+    this.shoulderL.rotation.x = pose.shoulderLx;
+    this.shoulderL.rotation.z = pose.shoulderLz;
+    this.shoulderR.rotation.x = pose.shoulderRx;
+    this.shoulderR.rotation.z = pose.shoulderRz;
+    this.elbowL.rotation.x = pose.elbowL;
+    this.elbowR.rotation.x = pose.elbowR;
+    this.torso.rotation.x = pose.torsoX + (this.look.stoop ?? 0);
+    this.torso.rotation.y = pose.torsoY;
+    this.head.rotation.x = pose.headX;
+    this.head.rotation.z = pose.headZ;
+    this.full!.position.y += pose.bob;
   }
 
   /** Swing in progress (see playAttack). */
@@ -839,6 +910,36 @@ export class CharacterModel {
     this.guardOn = on;
   }
 
+  /**
+   * Traffic-police hand signal, applied on top of animate(): 'stop' holds the right palm up to the
+   * traffic, 'go' sweeps the left arm round in a beckoning arc, 'slow' lowers the palm. `t` is
+   * seconds (drives the sweep).
+   */
+  setSignal(pose: 'stop' | 'go' | 'slow', t = 0): void {
+    const sweep = Math.sin(t * 5) * 0.35;
+    if (!this.detailed) {
+      const arms = this.liteArms;
+      if (pose === 'stop') arms[1]!.rotation.x = -1.55;
+      else if (pose === 'slow') arms[1]!.rotation.x = -0.9 + sweep * 0.3;
+      else arms[0]!.rotation.x = -1.2 + sweep;
+      return;
+    }
+    if (pose === 'stop') {
+      this.shoulderR.rotation.x = -1.55;
+      this.shoulderR.rotation.z = 0.05;
+      this.elbowR.rotation.x = -0.1;
+    } else if (pose === 'slow') {
+      this.shoulderR.rotation.x = -0.95 + sweep * 0.3;
+      this.shoulderR.rotation.z = 0.2;
+      this.elbowR.rotation.x = -0.5;
+    } else {
+      this.shoulderL.rotation.x = -0.5;
+      this.shoulderL.rotation.z = -1.15 + sweep * 0.5;
+      this.elbowL.rotation.x = -0.3 + sweep * 0.4;
+      this.torso.rotation.y = sweep * 0.2;
+    }
+  }
+
   /** Dodge-roll tuck: 0 = upright, 1 = one full forward somersault completed. */
   setRoll(u: number): void {
     if (u > 0) {
@@ -849,6 +950,88 @@ export class CharacterModel {
       this.rolling = false;
       this.inner.rotation.x = 0;
       this.inner.position.y = 0;
+    }
+  }
+
+  /** Holds a still city-life pose (yoga, bathing, sitting, waving...) on top of the idle; null clears it. */
+  setPose(pose: Pose | null): void {
+    if (pose === this.pose) return;
+    this.pose = pose;
+    if (!pose) this.lite.position.y = 0;
+  }
+
+  private pose: Pose | null = null;
+
+  private applyPose(): void {
+    const pose = this.pose;
+    if (!pose) return;
+    const lowered = { sit: -0.5, crouch: -0.42, warrior: -0.15, lotus: -0.55 }[pose as string] ?? 0;
+    if (!this.detailed) {
+      const up = ['pray', 'arms-up', 'tree', 'wave'].includes(pose);
+      this.liteArms[0]!.rotation.x = up ? -2.8 : pose === 'bend' ? -0.6 : -0.3;
+      this.liteArms[1]!.rotation.x = up ? -2.8 : pose === 'bend' ? -0.6 : -0.3;
+      this.liteLegs[0]!.rotation.x = this.liteLegs[1]!.rotation.x = lowered ? -1.3 : 0;
+      this.lite.position.y = lowered;
+      return;
+    }
+    const sh = (l: number, r: number, lz = -0.04, rz = 0.04) => {
+      this.shoulderL.rotation.set(l, 0, lz);
+      this.shoulderR.rotation.set(r, 0, rz);
+    };
+    const legs = (hl: number, hr: number, kl: number, kr: number) => {
+      this.hipL.rotation.x = hl;
+      this.hipR.rotation.x = hr;
+      this.kneeL.rotation.x = kl;
+      this.kneeR.rotation.x = kr;
+    };
+    this.full!.position.y = lowered;
+    switch (pose) {
+      case 'pray':
+        sh(-1.2, -1.2, 0.25, -0.25);
+        this.elbowL.rotation.x = this.elbowR.rotation.x = -1.7;
+        this.head.rotation.x = 0.25;
+        break;
+      case 'bend':
+        this.torso.rotation.x = 0.95;
+        sh(-0.6, -0.6);
+        this.elbowL.rotation.x = this.elbowR.rotation.x = -0.5;
+        break;
+      case 'crouch':
+        legs(-1.2, -1.2, 1.9, 1.9);
+        this.torso.rotation.x = 0.35;
+        sh(-0.9, -0.9);
+        this.elbowL.rotation.x = this.elbowR.rotation.x = -0.8;
+        break;
+      case 'sit':
+      case 'lotus':
+        legs(-1.5, -1.5, 1.5, 1.5);
+        sh(-0.4, -0.4);
+        this.elbowL.rotation.x = this.elbowR.rotation.x = -0.9;
+        break;
+      case 'tree':
+        legs(0, -0.5, 0, 1.9);
+        sh(-3.0, -3.0, 0.2, -0.2);
+        this.elbowL.rotation.x = this.elbowR.rotation.x = 0;
+        break;
+      case 'arms-up':
+        sh(-3.1, -3.1, 0.1, -0.1);
+        this.elbowL.rotation.x = this.elbowR.rotation.x = 0;
+        this.torso.rotation.x = -0.1;
+        break;
+      case 'warrior':
+        legs(-0.55, 0.45, 0.9, 0.05);
+        sh(0, 0, -1.5, 1.5);
+        this.elbowL.rotation.x = this.elbowR.rotation.x = 0;
+        break;
+      case 'water':
+        sh(-0.2, -1.1);
+        this.elbowR.rotation.x = -0.7;
+        this.torso.rotation.x = 0.15;
+        break;
+      case 'wave':
+        sh(-0.1, -2.7);
+        this.elbowR.rotation.x = -0.4 + Math.sin(this.clock * 8) * 0.5;
+        break;
     }
   }
 

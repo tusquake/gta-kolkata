@@ -77,3 +77,17 @@ describe('conversation language setting', () => {
     expect(s.language).toBe('hi');
   });
 });
+
+describe('sound captions setting', () => {
+  it('defaults to off and validates the type', () => {
+    expect(DEFAULT_SETTINGS.soundCaptions).toBe(false);
+    expect(validateSettings({}).soundCaptions).toBe(false);
+    expect(validateSettings({ soundCaptions: true }).soundCaptions).toBe(true);
+    expect(validateSettings({ soundCaptions: 'yes' }).soundCaptions).toBe(false);
+  });
+  it('persists across stores', () => {
+    const m = memory();
+    new SettingsStore(m).update({ soundCaptions: true });
+    expect(new SettingsStore(m).get().soundCaptions).toBe(true);
+  });
+});

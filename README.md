@@ -12,7 +12,9 @@ All characters, art and story are original. No Rockstar assets, brand logos or r
 **https://gta-kolkata.pages.dev/** runs in any modern desktop browser (Chrome, Edge, Firefox,
 Safari), no install and no sign-up. Click **Play**, then follow the guide card at the top of the
 screen. Your progress is saved in your own browser. A gamepad works too, and phones get on-screen
-touch controls. The site is hosted for free on Cloudflare Pages (see [docs/DEPLOY.md](docs/DEPLOY.md)).
+touch controls. A short in-game tour opens on your first visit (reopen it with **How to play** on the title screen); the
+two-minute written version is [docs/HOW_TO_PLAY.md](docs/HOW_TO_PLAY.md). The site is hosted for free on
+Cloudflare Pages (see [docs/DEPLOY.md](docs/DEPLOY.md)).
 
 ## Screenshots
 
@@ -67,6 +69,7 @@ at once, so give it a few seconds (a "Loading Kolkata" screen shows).
 | Digit 5                    | Kolkata Guide: Puja programme, food quests, quizzes, history trail |
 | Digit 6                    | give a gift to a friend you are talking to (raises the bond)      |
 | Digit 7                    | copy a share link to this spot, time and weather                  |
+| Digit 8 / Digit 9          | emote wheel / sit down on a bench or stool                        |
 | `;` hold / `'`             | block / dodge-roll in a fight                                     |
 | `\`                        | camera while driving: chase, cockpit, cinematic                   |
 | F3                         | performance overlay (FPS, draw calls, copy report)                |
@@ -78,6 +81,15 @@ at once, so give it a few seconds (a "Loading Kolkata" screen shows).
 Touch devices get an on-screen joystick, look pad and buttons automatically.
 
 ## What to do
+
+- **A living city:** fishing boats and bathers at the ghats, dawn flower and fish markets, stray dogs
+  and cows, washing lines and balcony life, yoga on the Maidan, and waterlogged streets in monsoon.
+- **Style and street life:** a tailor with outfits, hawkers and street performers, emotes, sitting at
+  tea stalls, and crowds that dress for the hour. NPCs react to how you look and what you have done.
+- **Feel:** surface-aware footsteps, tyre skids, vehicle damage, camera shake, muffled cabins, and
+  optional sound captions (Settings).
+- **Transport:** ride the bus with a conductor, timetables and "next in N min" chips, police hand
+  signals, horn language, tow service from the phone, and cars that overtake cyclists safely.
 
 - **Culture:** the full Durga Puja week with the Bisarjan procession, the Poila Boishakh fair,
   eight street-food quests, phrasebook quizzes and a landmark history trail (key 5).

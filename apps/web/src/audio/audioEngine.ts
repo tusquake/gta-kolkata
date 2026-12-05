@@ -1,4 +1,5 @@
 import { planSyllables, playMurmur, speakNative, voiceFor, voiceGain } from './voice';
+import { interiorContext } from './interior';
 import { AmbienceLayer, ambienceLevels, makeAmbienceNoise, type EngineProfile } from './ambience';
 import { ghanta, makeNoiseBuffer, piano, shankha, type SynthEnv } from './instruments';
 import { MusicLibrary, fetchManifest } from './manifest';
@@ -10,6 +11,7 @@ import { labelFor, userTrackIds } from './radioPicker';
 import { TRACK_INFO } from './tracks';
 import { isSacredZone } from './zones';
 import { playLightReturn, playThunder } from './weatherSounds';
+import { playBusk, type BuskKind } from './busk';
 
 export interface AudioState {
   listener: { x: number; z: number };
@@ -36,6 +38,8 @@ export interface AudioState {
   calm?: boolean;
   /** Per-vehicle engine voice. */
   engine?: EngineProfile;
+  /** Inside the metro train/tunnel (FL05 muffling and reverb). */
+  metro?: boolean;
 }
 
 /** Sample names that may be dropped into assets/audio/<name>.ogg to replace the procedural sound. */
@@ -69,6 +73,8 @@ export class AudioEngine {
   private sirenGain: GainNode | null = null;
   private calm = false;
   private sacred = false;
+  /** FL06: called when an important sound plays (captions); distance in metres (0 = at the player). */
+  onSound: ((name: string, distance: number) => void) | null = null;
 
   constructor(
     private readonly baseUrl = '/audio',
@@ -156,6 +162,25 @@ export class AudioEngine {
     return this.music?.label() ?? null;
   }
 
+  /** Context, effects bus and noise for small synthesised one-shots (feel/feelHub.ts); null before unlock. */
+  feelEnv(): {
+    ctx: AudioContext;
+    out: AudioNode;
+    noise: AudioBuffer;
+    calm: boolean;
+    sacred: boolean;
+  } | null {
+    const ctx = this.ctx;
+    if (!ctx || ctx.state !== 'running' || !this.noise || this.mixer.muted) return null;
+    return {
+      ctx,
+      out: this.mixer.bus('effects'),
+      noise: this.noise,
+      calm: this.calm,
+      sacred: this.sacred,
+    };
+  }
+
   /** Per-frame: ambience levels and music selection. */
   update(s: AudioState): void {
     const ctx = this.ctx;
@@ -166,6 +191,10 @@ export class AudioEngine {
     this.sacred = s.sacred ?? isSacredZone(zone);
     const calm = this.calm || s.calm === true;
     const inVehicle = s.vehicle !== undefined ? s.vehicle !== null : s.driving;
+    this.ambience.setInterior(
+      interiorContext({ vehicle: s.vehicle ?? (s.driving ? 'car' : null), zone, metro: s.metro }),
+      s.speed,
+    );
     this.ambience.apply(
       ambienceLevels({
         zone,
@@ -195,26 +224,37 @@ export class AudioEngine {
     );
   }
 
-  /** Car or bus horn. Silent in places of worship, softer in calm mode. */
-  horn(kind: 'car' | 'bus' = 'car'): void {
+  /**
+   * Car or bus horn. Silent in places of worship, softer in calm mode. `style` is the horn
+   * language: a short polite tap, two quick taps, or a long angry blast (default).
+   */
+  horn(kind: 'car' | 'bus' = 'car', style: 'tap' | 'long' | 'double' = 'long'): void {
     if (this.sacred) return;
-    if (this.playSample('horn')) return;
+    this.onSound?.('horn', 0);
+    if (style === 'long' && this.playSample('horn')) return;
     const ctx = this.ctx;
     if (!ctx) return;
-    const base = kind === 'bus' ? 210 : 390 + Math.random() * 30;
-    const t = ctx.currentTime;
-    const g = this.envelope(t, 0.02, 0.38, 0.32 * (this.calm ? 0.6 : 1));
-    const lp = ctx.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.value = 1800;
-    lp.connect(g);
-    for (const f of [base, base * 1.26]) {
-      const o = ctx.createOscillator();
-      o.type = 'sawtooth';
-      o.frequency.value = f;
-      o.connect(lp);
-      o.start(t);
-      o.stop(t + 0.45);
+    const pitch = style === 'tap' ? 1.12 : style === 'double' ? 1.02 : 0.94;
+    const base = (kind === 'bus' ? 210 : 390 + Math.random() * 30) * pitch;
+    const len = style === 'long' ? 0.8 : style === 'double' ? 0.12 : 0.15;
+    const peak = (style === 'tap' ? 0.2 : 0.32) * (this.calm ? 0.6 : 1);
+    const interval = style === 'double' ? [0, 0.17] : [0];
+    const fifth = style === 'long' ? 1.19 : 1.26;
+    for (const off of interval) {
+      const t = ctx.currentTime + off;
+      const g = this.envelope(t, 0.012, len * 0.8, peak);
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = style === 'long' ? 2200 : 1800;
+      lp.connect(g);
+      for (const f of [base, base * fifth]) {
+        const o = ctx.createOscillator();
+        o.type = 'sawtooth';
+        o.frequency.value = f;
+        o.connect(lp);
+        o.start(t);
+        o.stop(t + len + 0.05);
+      }
     }
   }
 
@@ -223,6 +263,7 @@ export class AudioEngine {
     const ctx = this.ctx;
     if (!ctx || !this.noise) return;
     const k = (this.calm ? 0.6 : 1) * (this.sacred ? 0.5 : 1);
+    this.onSound?.('thunder', distance);
     const env: SynthEnv = { ctx, out: this.mixer.bus('effects'), noise: this.noise };
     playThunder(env, ctx.currentTime + 0.02, Math.min(gain * k, this.sacred ? 0.5 : 1), distance);
   }
@@ -235,8 +276,18 @@ export class AudioEngine {
     playLightReturn(env, ctx.currentTime + 0.02, (this.calm ? 0.5 : 1) * (this.sacred ? 0.5 : 1));
   }
 
+  /** A street performer's phrase heard from `distance` metres (silent past 20 m). */
+  busk(kind: BuskKind, distance: number): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.noise || !(distance < 20)) return;
+    const gain = (1 - distance / 20) ** 1.5 * (this.calm ? 0.6 : 1) * (this.sacred ? 0.4 : 1);
+    const env: SynthEnv = { ctx, out: this.mixer.bus('effects'), noise: this.noise };
+    playBusk(env, ctx.currentTime + 0.03, kind, gain);
+  }
+
   /** Two-ping tram bell. */
   bell(): void {
+    this.onSound?.('tram-bell', 0);
     if (this.playSample('tram-bell')) return;
     const ctx = this.ctx;
     if (!ctx) return;
@@ -273,6 +324,7 @@ export class AudioEngine {
       this.sirenOsc.start();
     }
     const t = ctx.currentTime;
+    if (volume > 0.25) this.onSound?.('siren', 0);
     // Two-tone wail, switching every 0.6 s.
     this.sirenOsc!.frequency.setTargetAtTime(Math.floor(t / 0.6) % 2 ? 960 : 720, t, 0.04);
     const peak = this.calm ? 0.07 : 0.12;
@@ -333,6 +385,9 @@ export class AudioEngine {
     const t = ctx.currentTime + 0.02;
     const k = this.sacred ? 0.5 : 1;
     const env: SynthEnv = { ctx, out: this.mixer.bus('effects'), noise: this.noise };
+    if (name === 'shankha') this.onSound?.('conch', 0);
+    else if (name === 'bell') this.onSound?.('temple-bell', 0);
+    else if (name === 'uluDhwani') this.onSound?.('ulu', 0);
     switch (name) {
       case 'shankha':
         shankha(env, t, 330, 2.4, 1.3 * k);

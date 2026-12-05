@@ -125,7 +125,17 @@ export class TrafficLights {
     this.lamps.setColorAt(0, new THREE.Color()); // allocate instanceColor
   }
 
+  /** Police on point duty (TR03) force a crossing's light; null hands it back to the lamps. */
+  private readonly overrides = new Map<number, LightState>();
+
+  setOverride(index: number, state: LightState | null): void {
+    if (state) this.overrides.set(index, state);
+    else this.overrides.delete(index);
+  }
+
   state(index: number, time: number): LightState {
+    const o = this.overrides.get(index);
+    if (o) return o;
     const c = this.crossings[index];
     return c ? lightStateAt(time, c.offset) : 'green';
   }
