@@ -898,7 +898,8 @@ export class Game {
       blocked: () => this.menu.isOpen || this.menu.suppressAutoShow || this.miniGameActive,
       photoActive: () => this.photo.isActive,
       guideVisible: () => this.guideHud.visible,
-      setCrowd: (on) => this.pedestrians.setActive(QUALITY[this.quality].pedestrians + (on ? 60 : 0)),
+      setCrowd: (on) =>
+        this.pedestrians.setActive(QUALITY[this.quality].pedestrians + (on ? 60 : 0)),
       applyBoost: (dt) => this.applyCheatBoost(dt),
       inject: (code) => this.input.inject(code),
       consume: (code) => this.input.consume(code),
@@ -968,7 +969,10 @@ export class Game {
   /** Moves the player to the tram stop nearest to them. */
   private cheatTramStop(): void {
     const f = this.session.focus;
-    const x = TRAM_STOPS.reduce((b, s) => (Math.abs(s - f.x) < Math.abs(b - f.x) ? s : b), TRAM_STOPS[0]!);
+    const x = TRAM_STOPS.reduce(
+      (b, s) => (Math.abs(s - f.x) < Math.abs(b - f.x) ? s : b),
+      TRAM_STOPS[0]!,
+    );
     this.session.forceOnFoot({ x, y: 1.2, z: TRAM_LINE_Z + 6.4 });
     this.world.preload(new THREE.Vector3(x, 0, TRAM_LINE_Z));
   }
@@ -2062,7 +2066,8 @@ export class Game {
       });
     }
     const tracked = this.trackedPoint(focus);
-    if (tracked) blips.push({ x: tracked.x, z: tracked.z, color: '#ffd34d', shape: 'diamond', edge: true });
+    if (tracked)
+      blips.push({ x: tracked.x, z: tracked.z, color: '#ffd34d', shape: 'diamond', edge: true });
     blips.push({ x: this.tram.x, z: 190, color: '#2fb5a8', shape: 'square' });
     for (const v of this.vehicles) {
       const p = v.position;

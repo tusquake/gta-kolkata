@@ -423,7 +423,11 @@ export class StoryNpcs {
    * arrives, calls `onArrive` (the game makes them greet). Far away they stroll back home.
    * Pass `player = null` while driving or in menus.
    */
-  update(dt: number, player: Pos | null = null, onArrive?: (npc: StoryNpc) => boolean | void): void {
+  update(
+    dt: number,
+    player: Pos | null = null,
+    onArrive?: (npc: StoryNpc) => boolean | void,
+  ): void {
     for (const f of this.figures.values()) {
       const root = f.model.root;
       if (!root.visible) continue;

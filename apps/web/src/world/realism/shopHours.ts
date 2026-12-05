@@ -1,7 +1,15 @@
 /** W04: shop opening hours by shop type, weekday and festival. */
 
 export type ShopKind =
-  'sweets' | 'pharmacy' | 'tea' | 'cafe' | 'books' | 'textile' | 'hardware' | 'fruit' | 'general';
+  | 'sweets'
+  | 'pharmacy'
+  | 'tea'
+  | 'cafe'
+  | 'books'
+  | 'textile'
+  | 'hardware'
+  | 'fruit'
+  | 'general';
 
 /** Places that are never "closed": worship, pandals and festival stages. */
 export type AlwaysOpenKind = 'worship' | 'pandal' | 'festival';

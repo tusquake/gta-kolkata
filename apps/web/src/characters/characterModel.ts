@@ -807,7 +807,12 @@ export class CharacterModel {
     a.t += dt;
     const u = Math.min(1, a.t / a.dur);
     // -0.3 (wind-up) .. 1 (fully extended) .. 0 (recovered)
-    const amp = u < 0.35 ? -0.3 * (u / 0.35) : u < 0.6 ? -0.3 + 1.3 * ((u - 0.35) / 0.25) : 1 - (u - 0.6) / 0.4;
+    const amp =
+      u < 0.35
+        ? -0.3 * (u / 0.35)
+        : u < 0.6
+          ? -0.3 + 1.3 * ((u - 0.35) / 0.25)
+          : 1 - (u - 0.6) / 0.4;
     if (!this.detailed) {
       const arm = a.kind === 'punch2' ? 0 : 1;
       if (a.kind === 'kick') this.liteLegs[1]!.rotation.x = -amp * 1.3;

@@ -13,7 +13,10 @@
   background: rgba(14, 16, 22, 0.78);
   border: 1px solid rgba(125, 255, 178, 0.45);
   color: #f3efe4;
-  font: 600 14px/1.25 system-ui, 'Noto Sans Bengali', sans-serif;
+  font:
+    600 14px/1.25 system-ui,
+    'Noto Sans Bengali',
+    sans-serif;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
   pointer-events: auto;
 }
@@ -48,14 +51,18 @@
   border: 1px solid #55607a;
   border-radius: 4px;
   padding: 0 5px;
-  font: 600 11px system-ui, sans-serif;
+  font:
+    600 11px system-ui,
+    sans-serif;
 }
 #guide button {
   background: none;
   border: none;
   color: #9fb0c8;
   cursor: pointer;
-  font: 500 11.5px system-ui, sans-serif;
+  font:
+    500 11.5px system-ui,
+    sans-serif;
   padding: 0 2px;
   text-decoration: underline;
 }
