@@ -1,6 +1,7 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { PhysicsWorld, initPhysics } from '../physics/physicsWorld';
+import { TOP_SPEED_BOOST } from './driveModel';
 import { VehiclePhysics } from './vehiclePhysics';
 import { TAXI, VEHICLE_SPECS, groundOffset } from './vehicleSpecs';
 
@@ -36,13 +37,14 @@ describe('taxi physics (headless Rapier)', () => {
   });
 
   it('accelerates forward, stays upright and respects top speed', () => {
-    const { car, log } = drive(12, { throttle: 1, steer: 0, handbrake: false });
+    // 7 s keeps the car on the small test ground even with the faster pace tuning.
+    const { car, log } = drive(7, { throttle: 1, steer: 0, handbrake: false });
     const f = car.forward();
     expect(f.z).toBeLessThan(-0.99); // still heading north
     expect(car.body.translation().z).toBeLessThan(200 - 40); // moved forward a good way
     expect(log.every((l) => l.up > 0.97)).toBe(true);
     expect(car.forwardSpeed()).toBeGreaterThan(12);
-    expect(car.forwardSpeed()).toBeLessThanOrEqual(TAXI.maxSpeed + 1);
+    expect(car.forwardSpeed()).toBeLessThanOrEqual(TAXI.maxSpeed * TOP_SPEED_BOOST + 1);
   });
 
   it('turns right for steer = +1 and left for steer = -1', () => {

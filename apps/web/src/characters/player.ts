@@ -7,8 +7,8 @@ const RADIUS = 0.35;
 /** Distance from the capsule centre to the soles of the feet. */
 export const FOOT_OFFSET = HALF_HEIGHT + RADIUS;
 
-const WALK_SPEED = 3.2;
-const RUN_SPEED = 7;
+const WALK_SPEED = 4.3;
+const RUN_SPEED = 9.5;
 const JUMP_SPEED = 6.5;
 const GRAVITY = -22;
 const ACCEL = 40; // m/s^2 horizontal (snappy, arcade)

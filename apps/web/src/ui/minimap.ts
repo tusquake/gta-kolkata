@@ -1,6 +1,6 @@
 import { ROADS } from '../world/roadData';
 
-const SIZE = 150;
+const SIZE = 210;
 const WORLD = 880; // map spans -440..440
 const SCALE = 0.9; // minimap pixels per world unit
 
@@ -50,7 +50,7 @@ export class Minimap {
   drawFull(px: number, pz: number, yaw: number, blips: Blip[]): void {
     const c = this.full;
     if (!c || c.hidden) return;
-    const side = Math.floor(Math.min(window.innerWidth, window.innerHeight) * 0.86);
+    const side = Math.floor(Math.min(window.innerWidth, window.innerHeight) * 0.94);
     const ratio = Math.min(window.devicePixelRatio, 2);
     if (c.width !== side * ratio) {
       c.width = c.height = side * ratio;

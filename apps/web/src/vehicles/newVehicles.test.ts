@@ -124,14 +124,14 @@ describe('distinct handling', () => {
     return car.forwardSpeed();
   };
 
-  it('bicycle gets to about 7 m/s but slowly; scooter is slower than the bike', () => {
+  it('bicycle gets to about 10-13 m/s but gradually; scooter is slower than the bike', () => {
     const { car, run } = spawn(BICYCLE);
     car.input = { throttle: 1, steer: 0, handbrake: false };
     run(60 * 2);
-    expect(car.forwardSpeed()).toBeLessThan(5.5);
+    expect(car.forwardSpeed()).toBeLessThan(7.5);
     run(60 * 20);
-    expect(car.forwardSpeed()).toBeGreaterThan(5.5);
-    expect(car.forwardSpeed()).toBeLessThanOrEqual(8.2);
+    expect(car.forwardSpeed()).toBeGreaterThan(7.5);
+    expect(car.forwardSpeed()).toBeLessThanOrEqual(14.5);
     expect(topSpeed(SCOOTER)).toBeLessThan(topSpeed(BIKE));
   });
 

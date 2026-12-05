@@ -134,8 +134,8 @@
   position: fixed;
   left: 14px;
   bottom: 30px;
-  width: 150px;
-  height: 150px;
+  width: 210px;
+  height: 210px;
   border-radius: 50%;
   border: 3px solid rgba(255, 255, 255, 0.7);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
@@ -176,6 +176,13 @@
 /* Photo mode hides every game overlay except the frame. */
 body.photo-mode #bar,
 body.photo-mode #expanded,
+@media (pointer: coarse), (max-width: 760px) {
+  #minimap {
+    width: 140px;
+    height: 140px;
+    bottom: 14px;
+  }
+}
 body.photo-mode #minimap,
 body.photo-mode #prompt,
 body.photo-mode #speedo,
