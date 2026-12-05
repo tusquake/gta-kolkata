@@ -2,8 +2,10 @@ import './style.css';
 import { Game } from './core/game';
 import { isWebGLAvailable, showFatal } from './core/webgl';
 import { StatusPanel } from './ui/status';
+import { registerServiceWorker } from './pwa/register';
 
 const status = new StatusPanel();
+registerServiceWorker();
 
 // The status panel works even when WebGL doesn't, so API problems stay visible.
 void status.pollHealth();

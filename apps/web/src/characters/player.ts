@@ -28,6 +28,8 @@ export class Player {
   readonly model = new CharacterModel();
   private readonly kcc: RAPIER.KinematicCharacterController;
   private vel = new THREE.Vector3();
+  /** Extra burst velocity (dodge roll); decays by itself. */
+  private readonly dash = new THREE.Vector3();
   grounded = false;
   /** Jump strength multiplier (1 = normal; the SUPERJUMP cheat raises it). */
   jumpScale = 1;
@@ -83,10 +85,11 @@ export class Player {
     else this.vel.y += GRAVITY * dt;
 
     this.kcc.computeColliderMovement(this.collider, {
-      x: this.vel.x * dt,
+      x: (this.vel.x + this.dash.x) * dt,
       y: this.vel.y * dt,
-      z: this.vel.z * dt,
+      z: (this.vel.z + this.dash.z) * dt,
     });
+    this.dash.multiplyScalar(Math.exp(-5 * dt));
     this.grounded = this.kcc.computedGrounded();
     const m = this.kcc.computedMovement();
     const p = this.body.translation();
@@ -113,6 +116,12 @@ export class Player {
     this.body.setEnabled(active);
     this.model.root.visible = active;
     if (!active) this.vel.set(0, 0, 0);
+  }
+
+  /** A short burst of speed (metres per second) along (dx, dz), e.g. a dodge roll. */
+  startDash(dx: number, dz: number, speed: number): void {
+    const l = Math.hypot(dx, dz) || 1;
+    this.dash.set((dx / l) * speed, 0, (dz / l) * speed);
   }
 
   teleport(p: { x: number; y: number; z: number }): void {

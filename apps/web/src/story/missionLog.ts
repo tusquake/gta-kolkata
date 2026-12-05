@@ -67,6 +67,7 @@ const SIDE_LABELS: Record<string, [bengali: string, english: string]> = {
   ferry: ['খেয়া', 'Ferry'],
   bookhunt: ['বইপাড়া', 'Book hunt'],
   pandal: ['প্যান্ডেল', 'Pandals'],
+  hidden: ['গোপন', 'Hidden finds'],
 };
 
 const titleCase = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);

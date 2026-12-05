@@ -344,6 +344,27 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     'রাতের শহর কাহিনি শেষ করো।',
     'Finish the Raater Shohor (Night City) story.',
   ),
+  c(
+    'foodie-of-kolkata',
+    'কলকাতার খাদ্যরসিক',
+    'Foodie of Kolkata',
+    'আটটি পদের সেরা ঠিকানায় গিয়ে চেখে দেখো।',
+    'Taste all 8 street dishes at their specialist spots.',
+  ),
+  c(
+    'itihas-pothik',
+    'ইতিহাসের পথিক',
+    'History Wayfarer',
+    'দশটি ঐতিহাসিক জায়গা ক্রমানুসারে ঘুরে দেখো।',
+    'Complete the ten-stop local history trail.',
+  ),
+  c(
+    'bhasan-sathi',
+    'বিসর্জনের সঙ্গী',
+    'Bisarjan Companion',
+    'দশমীর সন্ধ্যায় প্রতিমার শোভাযাত্রার সঙ্গে হাঁটো।',
+    'Walk with the Bisarjan procession on Dashami evening.',
+  ),
 ];
 
 export const ACHIEVEMENT_BY_ID: Record<string, AchievementDef> = Object.fromEntries(

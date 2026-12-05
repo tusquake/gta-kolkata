@@ -38,7 +38,7 @@ export const FIGHTER_PROFILES: Record<FighterKind, FighterProfile> = {
     hp: 30,
     speed: 3.6,
     reach: 1.5,
-    windup: 0.5,
+    windup: 0.65,
     cooldown: 1.5,
     damage: 5,
     stun: 0.5,
@@ -49,7 +49,7 @@ export const FIGHTER_PROFILES: Record<FighterKind, FighterProfile> = {
     hp: 20,
     speed: 3.9,
     reach: 1.4,
-    windup: 0.55,
+    windup: 0.65,
     cooldown: 1.7,
     damage: 4,
     stun: 0.55,
@@ -94,6 +94,11 @@ export class FighterBrain {
     this.profile = FIGHTER_PROFILES[kind];
     this.hp = this.profile.hp;
     if (angry) this.mode = 'chase';
+  }
+
+  /** 0..1 while winding up a punch (the renderer shows a warning so you can block or dodge). */
+  get telegraph(): number {
+    return this.mode === 'windup' ? Math.min(1, 1 - this.timer / this.profile.windup) : 0;
   }
 
   get defeated(): boolean {

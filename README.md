@@ -64,6 +64,11 @@ at once, so give it a few seconds (a "Loading Kolkata" screen shows).
 | Digit 2                    | phone: contacts, quick travel, gigs, your properties              |
 | Digit 3                    | stats: level, streak, skills, reputation, postcards found         |
 | Digit 4                    | radio station picker                                              |
+| Digit 5                    | Kolkata Guide: Puja programme, food quests, quizzes, history trail |
+| Digit 6                    | give a gift to a friend you are talking to (raises the bond)      |
+| Digit 7                    | copy a share link to this spot, time and weather                  |
+| `;` hold / `'`             | block / dodge-roll in a fight                                     |
+| `\`                        | camera while driving: chase, cockpit, cinematic                   |
 | F3                         | performance overlay (FPS, draw calls, copy report)                |
 | I                          | full-screen city map                                              |
 | X / Q / Z                  | talk to someone / eat at a stall / always-run                     |
@@ -73,6 +78,15 @@ at once, so give it a few seconds (a "Loading Kolkata" screen shows).
 Touch devices get an on-screen joystick, look pad and buttons automatically.
 
 ## What to do
+
+- **Culture:** the full Durga Puja week with the Bisarjan procession, the Poila Boishakh fair,
+  eight street-food quests, phrasebook quizzes and a landmark history trail (key 5).
+- **City life:** queues at stops and stalls, cyclists and pullers, kids playing cricket, strangers
+  who ask for small errands, and gossip about what you did.
+- **Friends and fights:** bonds with 15 characters, a bamboo lathi, block and dodge, a bail
+  bondsman, mission medals and replays, hidden missions marked "???" in the log.
+- **On the road:** speed cameras and fines, parking bays, headlights and indicators, cockpit camera.
+- **Install it:** the live site works as an installable offline app (Add to Home Screen).
 
 - **Earn and grow:** XP and levels, neighbourhood reputation, a daily streak, 50 hidden postcards,
   skills that improve with use, taxi and food-delivery gigs, fuel, flats and tea stalls, and a

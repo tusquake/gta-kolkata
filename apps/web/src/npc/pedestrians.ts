@@ -1,5 +1,13 @@
 import * as THREE from 'three';
 import { CharacterModel } from '../characters/characterModel';
+import {
+  acceptSpot,
+  attractionAt,
+  crowdScale,
+  idleRate,
+  preferredDir,
+  type Hotspot,
+} from '../people/routines';
 import type { Route } from './route';
 import type { TrafficLights } from './trafficLights';
 
@@ -101,6 +109,21 @@ export class Pedestrians {
   }
   private activeCount = Infinity;
 
+  /** P01: places people are drawn to by the hour (people/routines.ts), and the share out and about. */
+  private hotspots: Hotspot[] = [];
+  private hour = 12;
+  private crowd = 1;
+
+  setHotspots(h: Hotspot[]): void {
+    this.hotspots = h;
+  }
+
+  /** Clock hour 0..24: quieter streets at night, commuters in the morning. */
+  setHour(hour: number): void {
+    this.hour = hour;
+    this.crowd = crowdScale(hour);
+  }
+
   /** A horn nearby: pedestrians stop and look round. */
   onPlayerHorn(x: number, z: number): void {
     this.list.forEach((p, i) => {
@@ -149,9 +172,14 @@ export class Pedestrians {
     rain = 0,
   ): void {
     let relocated = 0;
+    const limit = Math.floor(this.activeCount * this.crowd);
     this.list.forEach((p, i) => {
       if (i >= this.activeCount) return;
       const root = p.model.root;
+      if (i >= limit && p.state !== 'knocked') {
+        root.visible = false;
+        return;
+      }
       if (p.claimed) {
         root.visible = false;
         return;
@@ -245,10 +273,13 @@ export class Pedestrians {
       const c = r.at(s);
       const d = Math.hypot(c.x - focus.x, c.z - focus.z);
       if (d < 25 || d > 95) continue;
+      const att = this.hotspots.length ? attractionAt(this.hour, this.hotspots, c.x, c.z) : null;
+      if (att && this.rng() > acceptSpot(att.value)) continue;
       p.route = r;
       p.s = s;
       p.side = this.rng() < 0.5 ? 1 : -1;
       p.dir = this.rng() < 0.5 ? 1 : -1;
+      if (att) p.dir = preferredDir(this.hour, { x: c.tx, z: c.tz }, c, att.spot) || p.dir;
       p.state = 'walk';
       p.crossing = -1;
       p.lastCrossing = -1;
@@ -275,13 +306,20 @@ export class Pedestrians {
 
     switch (p.state) {
       case 'walk': {
+        const root0 = p.model.root.position;
         const fleeing = (p.fleeTimer ?? 0) > 0;
         speed = fleeing ? p.speed * 2.3 : p.speed;
         p.s += p.dir * speed * dt;
-        if (!fleeing && this.rng() < dt / 40) {
-          p.state = 'idle';
-          p.timer = 3 + this.rng() * 4;
-          break;
+        if (!fleeing && this.rng() < dt / 10) {
+          // Stops more often near tea stalls, sweet shops and stations at the right hour.
+          const near = this.hotspots.length
+            ? attractionAt(this.hour, this.hotspots, root0.x, root0.z).value
+            : 0;
+          if (this.rng() < idleRate(near) * 10) {
+            p.state = 'idle';
+            p.timer = 3 + this.rng() * 4;
+            break;
+          }
         }
         // Approaching a crossing on this route?
         for (const cr of this.lights.crossings) {

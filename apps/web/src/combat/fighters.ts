@@ -8,6 +8,9 @@ import { FighterBrain, type FighterKind } from './fighterBrain';
 let nextId = 0;
 const starGeo = new THREE.OctahedronGeometry(0.09);
 const starMat = new THREE.MeshBasicMaterial({ color: 0xffe14a, toneMapped: false });
+const warnMat = new THREE.MeshBasicMaterial({ color: 0xff3b30, toneMapped: false });
+const warnBar = new THREE.BoxGeometry(0.1, 0.3, 0.1);
+const warnDot = new THREE.BoxGeometry(0.1, 0.1, 0.1);
 
 /** One street fighter: brain + a procedural body that walks straight at the player (with a wall check). */
 export class Fighter {
@@ -25,6 +28,8 @@ export class Fighter {
   private fall = 0;
   private prevMode = '';
   private readonly dizzy = new THREE.Group();
+  /** Red "!" over the head while a punch winds up: block (;) or dodge (') in time. */
+  private readonly warn = new THREE.Group();
   /** Seconds spent trying to walk without being able to (boxed in by walls). */
   stuck = 0;
   /** Encounter this fighter belongs to (for "street fight won"). */
@@ -57,6 +62,13 @@ export class Fighter {
     this.dizzy.visible = false;
     this.dizzy.position.y = 2.1;
     this.model.root.add(this.dizzy);
+    const bar = new THREE.Mesh(warnBar, warnMat);
+    bar.position.y = 0.12;
+    const dot = new THREE.Mesh(warnDot, warnMat);
+    this.warn.add(bar, dot);
+    this.warn.visible = false;
+    this.warn.position.y = 2.35;
+    this.model.root.add(this.warn);
     this.place();
   }
 
@@ -146,6 +158,9 @@ export class Fighter {
     this.model.setFall(this.fall);
     this.dizzy.visible = mode === 'down' || (mode === 'stunned' && this.kind === 'cop');
     this.dizzy.rotation.y += dt * 5;
+    const tele = this.brain.telegraph;
+    this.warn.visible = tele > 0;
+    this.warn.scale.setScalar(0.8 + 0.5 * tele);
     this.model.animate(dt, mode === 'flee' ? 5 : speed, false);
     this.place();
     return step.strike && dist <= this.brain.profile.reach + 0.5;

@@ -92,6 +92,11 @@ export type DialogueContext =
   | 'ferry-ride'
   | 'river-ghat'
   | 'proverb'
+  | 'errand-offer'
+  | 'errand-done'
+  | 'errand-reminder'
+  /** What you did lately: `gossip-race`, `gossip-arrested`, `gossip-helped`, `gossip-fought`, `gossip-mission`. */
+  | `gossip-${string}`
   /** One per landmark id in world/landmarkIds.ts, e.g. `visit-howrah-bridge`. */
   | `visit-${string}`;
 

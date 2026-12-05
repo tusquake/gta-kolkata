@@ -2389,5 +2389,566 @@
     "context": "chat-shyamal-babu",
     "speaker": "shyamal-babu",
     "reviewed": false
+  },
+  {
+    "id": "gossip-race-race-1",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "শুনলাম আপনি নাকি রেসে দারুণ গাড়ি চালিয়েছেন!",
+    "romanised": "Shunlam apni naki rese darun gari chaliyechhen!",
+    "englishMeaning": "I heard you drove brilliantly in that race!",
+    "context": "gossip-race",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-race-race-2",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "ওই রেসের ছেলেটা তো আপনিই, না? পুরো পাড়া কথা বলছে।",
+    "romanised": "Oi reser chheleta to apnie, na? Puro para kotha bolchhe.",
+    "englishMeaning": "You're the one from the race, aren't you? The whole neighbourhood is talking.",
+    "context": "gossip-race",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-race-race-3",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "রেসে জিতে মিষ্টি খাওয়ালেন না কিন্তু!",
+    "romanised": "Rese jite mishti khawalen na kintu!",
+    "englishMeaning": "You did well in the race and didn't even treat us to sweets!",
+    "context": "gossip-race",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-race-race-4",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "আমার নাতিটা আপনার মতো ড্রাইভার হতে চায়।",
+    "romanised": "Amar natita apnar moto driver hote chay.",
+    "englishMeaning": "My grandson wants to be a driver like you.",
+    "context": "gossip-race",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-arrested-arrested-1",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "শুনলাম থানায় একটু ঘুরে এসেছেন? চা খেয়েছিলেন তো?",
+    "romanised": "Shunlam thanay ektu ghure esechhen? Cha kheyechhilen to?",
+    "englishMeaning": "Heard you paid the police station a little visit? Did you at least get tea?",
+    "context": "gossip-arrested",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-arrested-arrested-2",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "পুলিশের গাড়ি দেখলে এখন সাবধানে চালাবেন, দাদা।",
+    "romanised": "Police-er gari dekhle ekhon sabdhane chalaben, dada.",
+    "englishMeaning": "Drive carefully around police cars from now on, brother.",
+    "context": "gossip-arrested",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-arrested-arrested-3",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "ভুল সবারই হয়, তবে এবার একটু নিয়ম মেনে চলুন।",
+    "romanised": "Bhul shobarei hoy, tobe ebar ektu niyom mene cholun.",
+    "englishMeaning": "Everyone makes mistakes, but follow the rules a little this time.",
+    "context": "gossip-arrested",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-arrested-arrested-4",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "পাড়ায় রটে গেছে আপনি ধরা পড়েছিলেন, কিন্তু আমি বিশ্বাস করিনি!",
+    "romanised": "Paray rote gechhe apni dhora poreechhilen, kintu ami bishwas korini!",
+    "englishMeaning": "The word is out that you got caught, but I didn't believe it!",
+    "context": "gossip-arrested",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-helped-helped-1",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "আপনি নাকি সেদিন একজনকে সাহায্য করেছিলেন? ভগবান ভালো করুন।",
+    "romanised": "Apni naki sedin ekjonke sahajyo korechhilen? Bhagwan bhalo korun.",
+    "englishMeaning": "I hear you helped someone the other day? God bless you.",
+    "context": "gossip-helped",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-helped-helped-2",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "এই পাড়ায় আপনার মতো লোক আজকাল বিরল।",
+    "romanised": "Ei paray apnar moto lok ajkal biral.",
+    "englishMeaning": "People like you are rare in this neighbourhood these days.",
+    "context": "gossip-helped",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-helped-helped-3",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "আপনার কথা শুনে চায়ের দোকানের সবাই প্রশংসা করছিল।",
+    "romanised": "Apnar kotha shune chayer dokaner shobai proshongsha korchhilo.",
+    "englishMeaning": "Everyone at the tea stall was praising you.",
+    "context": "gossip-helped",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-helped-helped-4",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "ভালো কাজের খবর হাওয়ার আগে পৌঁছে যায়, জানেন তো?",
+    "romanised": "Bhalo kajer khobor haowar age pouchhe jay, janen to?",
+    "englishMeaning": "News of good deeds travels faster than the wind, you know.",
+    "context": "gossip-helped",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-fought-fought-1",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "শুনলাম কাল রাস্তায় একটু হাতাহাতি হয়েছিল? ঠিক আছেন তো?",
+    "romanised": "Shunlam kal rastay ektu hatahati hoyechhilo? Thik achhen to?",
+    "englishMeaning": "Heard there was a little scuffle in the street yesterday? Are you alright?",
+    "context": "gossip-fought",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-fought-fought-2",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "মারামারি করে কিছু হয় না, দাদা, বরং এক কাপ চা খান।",
+    "romanised": "Maramari kore kichhu hoy na, dada, boroong ek cup cha khan.",
+    "englishMeaning": "Fighting gets you nowhere, brother; have a cup of tea instead.",
+    "context": "gossip-fought",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-fought-fought-3",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "আপনার ঘুষির কথা সবাই বলাবলি করছে, তবে একটু শান্ত হন।",
+    "romanised": "Apnar ghushir kotha shobai bolabali korchhe, tobe ektu shanto hon.",
+    "englishMeaning": "Everyone is talking about your punch, but do calm down a little.",
+    "context": "gossip-fought",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-fought-fought-4",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "ওই মোড়ের ছেলেরা এখন আপনাকে দেখলে রাস্তা বদলায়!",
+    "romanised": "Oi morer chheleera ekhon apnake dekhle rasta bodlay!",
+    "englishMeaning": "The boys at that corner cross the road when they see you now!",
+    "context": "gossip-fought",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-mission-mission-1",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "শুনলাম আপনি একটা বড় কাজ সামলেছেন! পাড়ায় সবাই জানে।",
+    "romanised": "Shunlam apni ekta boro kaj samlechhen! Paray shobai jane.",
+    "englishMeaning": "Heard you pulled off a big job! The whole neighbourhood knows.",
+    "context": "gossip-mission",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-mission-mission-2",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "আপনার কাজের কথা শুনে আমার ছেলে বলল, আমিও এমন হব।",
+    "romanised": "Apnar kajer kotha shune amar chhele bollo, amio emon hobo.",
+    "englishMeaning": "My son heard about your work and said, I'll be like that too.",
+    "context": "gossip-mission",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-mission-mission-3",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "কাজ শেষ করেছেন? তাহলে একটু জিরিয়ে নিন, চা আমার তরফে।",
+    "romanised": "Kaj shesh korechhen? Tahole ektu jiriye nin, cha amar torofe.",
+    "englishMeaning": "Finished the job? Then take a breather, the tea is on me.",
+    "context": "gossip-mission",
+    "reviewed": false
+  },
+  {
+    "id": "gossip-mission-mission-4",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "এই শহরে কাজের মানুষের কদর আছে, জানেন?",
+    "romanised": "Ei shohore kajer manusher kodor achhe, janen?",
+    "englishMeaning": "This city values people who get things done, you know.",
+    "context": "gossip-mission",
+    "reviewed": false
+  },
+  {
+    "id": "errand-offer-offer-1",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "ভাই, একটা ছোট্ট কাজ করে দেবেন? এক্ষুনি, সামান্য ব্যাপার।",
+    "romanised": "Bhai, ekta chhotto kaj kore deben? Ekkhuni, samanyo byapar.",
+    "englishMeaning": "Brother, could you do me a tiny favour? Right now, it's nothing much.",
+    "context": "errand-offer",
+    "reviewed": false
+  },
+  {
+    "id": "errand-offer-offer-2",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "দাদা, একটু সাহায্য লাগবে। পারবেন একটু দৌড়ে আসতে?",
+    "romanised": "Dada, ektu sahajyo lagbe. Parben ektu dourhe ashte?",
+    "englishMeaning": "Brother, I need a little help. Could you run a quick errand?",
+    "context": "errand-offer",
+    "reviewed": false
+  },
+  {
+    "id": "errand-offer-offer-3",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "এই যে, আপনাকে ভালো মানুষ মনে হচ্ছে। একটা কাজ করে দেবেন?",
+    "romanised": "Ei je, apnake bhalo manush mone hochhe. Ekta kaj kore deben?",
+    "englishMeaning": "Excuse me, you look like a kind person. Would you do something for me?",
+    "context": "errand-offer",
+    "reviewed": false
+  },
+  {
+    "id": "errand-done-done-1",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "বাঃ! ঠিক সময়ে করে দিলেন। অনেক ধন্যবাদ!",
+    "romanised": "Bah! Thik shomoye kore dilen. Onek dhonyobad!",
+    "englishMeaning": "Wonderful! Done just in time. Thank you so much!",
+    "context": "errand-done",
+    "reviewed": false
+  },
+  {
+    "id": "errand-done-done-2",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "আপনি না থাকলে কী যে হতো! এই নিন, সামান্য বকশিশ।",
+    "romanised": "Apni na thakle ki je hoto! Ei nin, samanyo bokshish.",
+    "englishMeaning": "What would I have done without you! Here, a small tip.",
+    "context": "errand-done",
+    "reviewed": false
+  },
+  {
+    "id": "errand-done-done-3",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "ভগবান আপনার ভালো করুন, ভাই। পাড়ায় এমন মানুষ কম।",
+    "romanised": "Bhagwan apnar bhalo korun, bhai. Paray emon manush kom.",
+    "englishMeaning": "God bless you, brother. People like you are rare around here.",
+    "context": "errand-done",
+    "reviewed": false
+  },
+  {
+    "id": "errand-reminder-reminder-1",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "ভুলে যাননি তো? আমি কিন্তু অপেক্ষা করছি।",
+    "romanised": "Bhule jaanni to? Ami kintu opekkha korchhi.",
+    "englishMeaning": "You haven't forgotten, have you? I'm still waiting.",
+    "context": "errand-reminder",
+    "reviewed": false
+  },
+  {
+    "id": "errand-reminder-reminder-2",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "একটু তাড়াতাড়ি করবেন? সময় ফুরিয়ে আসছে।",
+    "romanised": "Ektu taratari korben? Shomoy phuriye asche.",
+    "englishMeaning": "Could you hurry a little? Time is running out.",
+    "context": "errand-reminder",
+    "reviewed": false
+  },
+  {
+    "id": "errand-reminder-reminder-3",
+    "category": "pedestrian-chatter",
+    "bengaliScript": "কাজটা হয়ে গেলে একবার এসে বলে যাবেন।",
+    "romanised": "Kajta hoye gele ekbar eshe bole jaben.",
+    "englishMeaning": "Come and tell me once it is done.",
+    "context": "errand-reminder",
+    "reviewed": false
+  },
+  {
+    "id": "bond-thakuma-1",
+    "category": "character-chat",
+    "bengaliScript": "তুই আমার ঘরের আলো, দাদুভাই।",
+    "romanised": "Tui amar ghorer alo, dadubhai.",
+    "englishMeaning": "You are the light of my house, dear one.",
+    "context": "bond-thakuma",
+    "speaker": "thakuma",
+    "reviewed": false
+  },
+  {
+    "id": "bond-thakuma-2",
+    "category": "character-chat",
+    "bengaliScript": "চিঠি লিখতে ভুলিস না, আমি পথ চেয়ে থাকি।",
+    "romanised": "Chithi likhte bhulish na, ami poth cheye thaki.",
+    "englishMeaning": "Don't forget to write; I wait watching the road.",
+    "context": "bond-thakuma",
+    "speaker": "thakuma",
+    "reviewed": false
+  },
+  {
+    "id": "bond-pishi-1",
+    "category": "character-chat",
+    "bengaliScript": "আজ তোর জন্য নারকেল নাড়ু বানিয়েছি।",
+    "romanised": "Aaj tor jonno narkel naru baniyechhi.",
+    "englishMeaning": "I made coconut laddoos for you today.",
+    "context": "bond-pishi",
+    "speaker": "pishi",
+    "reviewed": false
+  },
+  {
+    "id": "bond-pishi-2",
+    "category": "character-chat",
+    "bengaliScript": "তুই এলে বাড়িটা ভরে যায়।",
+    "romanised": "Tui ele barita bhore jay.",
+    "englishMeaning": "The house feels full when you come.",
+    "context": "bond-pishi",
+    "speaker": "pishi",
+    "reviewed": false
+  },
+  {
+    "id": "bond-taxi-dada-1",
+    "category": "character-chat",
+    "bengaliScript": "চল রে, আজ মিটার ছাড়াই ঘুরিয়ে দেব।",
+    "romanised": "Chol re, aaj meter chharai ghuriye debo.",
+    "englishMeaning": "Come on, today I'll take you round without the meter.",
+    "context": "bond-taxi-dada",
+    "speaker": "taxi-dada",
+    "reviewed": false
+  },
+  {
+    "id": "bond-taxi-dada-2",
+    "category": "character-chat",
+    "bengaliScript": "এই শহরের সব গলি আমার চেনা, তোর জন্য শর্টকাট আছে।",
+    "romanised": "Ei shohorer shob goli amar chena, tor jonno shortcut ache.",
+    "englishMeaning": "I know every lane in this city; I have a shortcut for you.",
+    "context": "bond-taxi-dada",
+    "speaker": "taxi-dada",
+    "reviewed": false
+  },
+  {
+    "id": "bond-chawala-kaku-1",
+    "category": "character-chat",
+    "bengaliScript": "বোস, বোস, আজ ভাঁড়ের চা আমার তরফে।",
+    "romanised": "Bosh, bosh, aaj bhaarer cha amar torofe.",
+    "englishMeaning": "Sit, sit, today's chai in a bhaar is on me.",
+    "context": "bond-chawala-kaku",
+    "speaker": "chawala-kaku",
+    "reviewed": false
+  },
+  {
+    "id": "bond-chawala-kaku-2",
+    "category": "character-chat",
+    "bengaliScript": "আদা-এলাচের গোপন মাপ শুধু তোকেই বলব।",
+    "romanised": "Ada-elacher gopon map shudhu toke-i bolbo.",
+    "englishMeaning": "I'll tell only you the secret measure of ginger and cardamom.",
+    "context": "bond-chawala-kaku",
+    "speaker": "chawala-kaku",
+    "reviewed": false
+  },
+  {
+    "id": "bond-college-friend-1",
+    "category": "character-chat",
+    "bengaliScript": "মনে আছে কলেজের সেই আড্ডা? তোকে ছাড়া জমত না।",
+    "romanised": "Mone ache college-er shei adda? Toke chhara jomto na.",
+    "englishMeaning": "Remember the college adda? It was never the same without you.",
+    "context": "bond-college-friend",
+    "speaker": "college-friend",
+    "reviewed": false
+  },
+  {
+    "id": "bond-college-friend-2",
+    "category": "character-chat",
+    "bengaliScript": "চল, কফি হাউসে একদিন সারাদিন কাটাই।",
+    "romanised": "Chol, Coffee House-e ekdin sharadin katai.",
+    "englishMeaning": "Come, let's spend a whole day at the Coffee House.",
+    "context": "bond-college-friend",
+    "speaker": "college-friend",
+    "reviewed": false
+  },
+  {
+    "id": "bond-idol-maker-1",
+    "category": "character-chat",
+    "bengaliScript": "মাটির এই হাতটা তোর জন্য একটু আলাদা করে গড়লাম।",
+    "romanised": "Matir ei hatta tor jonno ektu alada kore goralam.",
+    "englishMeaning": "I shaped this clay hand a little differently, just for you.",
+    "context": "bond-idol-maker",
+    "speaker": "idol-maker",
+    "reviewed": false
+  },
+  {
+    "id": "bond-idol-maker-2",
+    "category": "character-chat",
+    "bengaliScript": "মায়ের চোখ আঁকার সময় তোকে ডাকব, কথা দিলাম।",
+    "romanised": "Mayer chokh aankar shomoy toke dakbo, kotha dilam.",
+    "englishMeaning": "I'll call you when I paint the Mother's eyes, I promise.",
+    "context": "bond-idol-maker",
+    "speaker": "idol-maker",
+    "reviewed": false
+  },
+  {
+    "id": "bond-bookseller-1",
+    "category": "character-chat",
+    "bengaliScript": "এই পুরনো বইটা তোর জন্য আলাদা করে রেখেছি।",
+    "romanised": "Ei purono boita tor jonno alada kore rekhechhi.",
+    "englishMeaning": "I've kept this old book aside for you.",
+    "context": "bond-bookseller",
+    "speaker": "bookseller",
+    "reviewed": false
+  },
+  {
+    "id": "bond-bookseller-2",
+    "category": "character-chat",
+    "bengaliScript": "বই পড়ার আসল সুখ কাউকে শোনানোয়। বোস, শোন।",
+    "romanised": "Boi porar ashol shukh kauke shonanoy. Bosh, shon.",
+    "englishMeaning": "The real joy of reading is telling it to someone. Sit, listen.",
+    "context": "bond-bookseller",
+    "speaker": "bookseller",
+    "reviewed": false
+  },
+  {
+    "id": "bond-bhola-1",
+    "category": "character-chat",
+    "bengaliScript": "গাড়ি যেমন তেল ছাড়া চলে না, শহরও বন্ধু ছাড়া না। তুই আমার বন্ধু।",
+    "romanised": "Gari jemon tel chhara chole na, shohor-o bondhu chhara na. Tui amar bondhu.",
+    "englishMeaning": "A car doesn't run without oil, nor a city without friends. You're my friend.",
+    "context": "bond-bhola",
+    "speaker": "bhola",
+    "reviewed": false
+  },
+  {
+    "id": "bond-bhola-2",
+    "category": "character-chat",
+    "bengaliScript": "তোর ট্যাক্সির আওয়াজ আমি দূর থেকেই চিনি।",
+    "romanised": "Tor taxir awaj ami dur theke-i chini.",
+    "englishMeaning": "I know the sound of your taxi from far away.",
+    "context": "bond-bhola",
+    "speaker": "bhola",
+    "reviewed": false
+  },
+  {
+    "id": "bond-munni-didi-1",
+    "category": "character-chat",
+    "bengaliScript": "আয়, আজ ফুচকায় বেশি তেঁতুলজল দেব, তোর পছন্দ জানি।",
+    "romanised": "Aay, aaj fuchkay beshi tetul-jol debo, tor pochhondo jani.",
+    "englishMeaning": "Come, extra tamarind water in your fuchka today; I know what you like.",
+    "context": "bond-munni-didi",
+    "speaker": "munni-didi",
+    "reviewed": false
+  },
+  {
+    "id": "bond-munni-didi-2",
+    "category": "character-chat",
+    "bengaliScript": "রাতের শহরে তুই একা নোস, মনে রাখিস।",
+    "romanised": "Rater shohore tui eka nos, mone rakhish.",
+    "englishMeaning": "You aren't alone in the night city; remember that.",
+    "context": "bond-munni-didi",
+    "speaker": "munni-didi",
+    "reviewed": false
+  },
+  {
+    "id": "bond-lahiri-babu-1",
+    "category": "character-chat",
+    "bengaliScript": "তোমাকে একটা সত্যি কথা বলি, এই ঘড়িটা সত্যিই পুরনো। আজ অন্তত।",
+    "romanised": "Tomake ekta shotti kotha boli, ei ghoritai shotti-i purono. Aaj ontoto.",
+    "englishMeaning": "A true word for you: this clock really is old. Today, at least.",
+    "context": "bond-lahiri-babu",
+    "speaker": "lahiri-babu",
+    "reviewed": false
+  },
+  {
+    "id": "bond-lahiri-babu-2",
+    "category": "character-chat",
+    "bengaliScript": "তুমি এলে আমি দামটা একটু কমিয়েই বলি।",
+    "romanised": "Tumi ele ami damta ektu komiye-i boli.",
+    "englishMeaning": "When you come, I name the price a bit lower.",
+    "context": "bond-lahiri-babu",
+    "speaker": "lahiri-babu",
+    "reviewed": false
+  },
+  {
+    "id": "bond-montu-1",
+    "category": "character-chat",
+    "bengaliScript": "তোর টিকিট আমি আগেভাগেই রেখেছি, লাইন লাগবে না।",
+    "romanised": "Tor ticket ami agebhage-i rekhechhi, line lagbe na.",
+    "englishMeaning": "I've kept your ticket aside already; no queue for you.",
+    "context": "bond-montu",
+    "speaker": "montu",
+    "reviewed": false
+  },
+  {
+    "id": "bond-montu-2",
+    "category": "character-chat",
+    "bengaliScript": "তুই ঠিক লোক, তাই তোর কাছে আমি সত্যি দামই চাই।",
+    "romanised": "Tui thik lok, tai tor kachhe ami shotti-i daam-i chai.",
+    "englishMeaning": "You're a decent sort, so from you I only ask the honest price.",
+    "context": "bond-montu",
+    "speaker": "montu",
+    "reviewed": false
+  },
+  {
+    "id": "bond-depot-babu-1",
+    "category": "character-chat",
+    "bengaliScript": "খাতায় তোর নামের পাশে আমি সবসময় 'বন্ধু' লিখে রাখি।",
+    "romanised": "Khatay tor namer pashe ami sobshomoy 'bondhu' likhe rakhi.",
+    "englishMeaning": "In my ledger I always write 'friend' beside your name.",
+    "context": "bond-depot-babu",
+    "speaker": "depot-babu",
+    "reviewed": false
+  },
+  {
+    "id": "bond-depot-babu-2",
+    "category": "character-chat",
+    "bengaliScript": "ট্রামের শেষ ঘণ্টাটা তোর জন্য একটু দেরিতে বাজাব।",
+    "romanised": "Tramer shesh ghontata tor jonno ektu derite bajabo.",
+    "englishMeaning": "I'll ring the last tram bell a little late for you.",
+    "context": "bond-depot-babu",
+    "speaker": "depot-babu",
+    "reviewed": false
+  },
+  {
+    "id": "bond-daroga-haldar-1",
+    "category": "character-chat",
+    "bengaliScript": "আরে, দেরি করে এসেছি বলে রাগ কোরো না, চা খাবে?",
+    "romanised": "Aare, deri kore eschhi bole rag koro na, cha khabe?",
+    "englishMeaning": "Oh, don't be cross that I'm late; will you have tea?",
+    "context": "bond-daroga-haldar",
+    "speaker": "daroga-haldar",
+    "reviewed": false
+  },
+  {
+    "id": "bond-daroga-haldar-2",
+    "category": "character-chat",
+    "bengaliScript": "তোমার মতো মানুষ থাকলে আমার কাজ অনেক সহজ হয়।",
+    "romanised": "Tomar moto manush thakle amar kaj onek sohoj hoy.",
+    "englishMeaning": "With people like you around, my job gets a lot easier.",
+    "context": "bond-daroga-haldar",
+    "speaker": "daroga-haldar",
+    "reviewed": false
+  },
+  {
+    "id": "bond-shyamal-babu-1",
+    "category": "character-chat",
+    "bengaliScript": "সিনেমার একটা সিট তোমার জন্য সবসময় ফাঁকা থাকবে।",
+    "romanised": "Cinemar ekta seat tomar jonno sobshomoy fanka thakbe.",
+    "englishMeaning": "A seat at the cinema will always be empty for you.",
+    "context": "bond-shyamal-babu",
+    "speaker": "shyamal-babu",
+    "reviewed": false
+  },
+  {
+    "id": "bond-shyamal-babu-2",
+    "category": "character-chat",
+    "bengaliScript": "পর্দার পেছনের গল্পগুলো তোমাকেই বলতে ইচ্ছে করে।",
+    "romanised": "Pordar pechhoner golpogulo tomakei bolte ichchhe kore.",
+    "englishMeaning": "I feel like telling you the stories behind the screen.",
+    "context": "bond-shyamal-babu",
+    "speaker": "shyamal-babu",
+    "reviewed": false
+  },
+  {
+    "id": "bond-tram-conductor-1",
+    "category": "character-chat",
+    "bengaliScript": "তোর জন্য জানলার ধারের সিটটা আমি ধরে রাখব।",
+    "romanised": "Tor jonno janlar dharer sitta ami dhore rakhbo.",
+    "englishMeaning": "I'll hold the window seat for you.",
+    "context": "bond-tram-conductor",
+    "speaker": "tram-conductor",
+    "reviewed": false
+  },
+  {
+    "id": "bond-tram-conductor-2",
+    "category": "character-chat",
+    "bengaliScript": "টিকিট লাগবে না, তোর হাসিটাই ভাড়া।",
+    "romanised": "Ticket lagbe na, tor hashitai bhara.",
+    "englishMeaning": "No ticket needed; your smile is the fare.",
+    "context": "bond-tram-conductor",
+    "speaker": "tram-conductor",
+    "reviewed": false
   }
 ]

@@ -65,6 +65,11 @@ const DEFAULT_LOOK: Look = {
   accessory: 'none',
 };
 
+const STICK_GEO = new THREE.CylinderGeometry(0.022, 0.026, 1.25, 7);
+const STICK_RING = new THREE.TorusGeometry(0.026, 0.007, 4, 8);
+const STICK_MAT = new THREE.MeshLambertMaterial({ color: 0xc9a64a });
+const STICK_NODE = new THREE.MeshLambertMaterial({ color: 0x7a5a1c });
+
 const LONG_GARMENTS: OutfitStyle[] = ['saree', 'lungi', 'dhuti'];
 
 /**
@@ -755,6 +760,7 @@ export class CharacterModel {
       this.liteArms[0]!.rotation.x = -swing * 0.8;
       this.liteArms[1]!.rotation.x = swing * 0.8;
       this.applyAttack(dt);
+      this.applyGuard();
       return;
     }
     const A = 0.62 * sf;
@@ -783,18 +789,80 @@ export class CharacterModel {
     this.full!.position.y = Math.abs(Math.sin(p)) * 0.035 * sf;
     if (this.skirt) this.skirt.rotation.y = Math.sin(p) * 0.12 * sf;
     this.applyAttack(dt);
+    this.applyGuard();
   }
 
   /** Swing in progress (see playAttack). */
-  private attack: { kind: string; t: number; dur: number } | null = null;
+  private attack: { kind: string; t: number; dur: number; stick: boolean } | null = null;
 
   /**
    * Cartoon attack pose on top of the walk cycle: 'punch1' (right), 'punch2' (left), 'punch3'
    * (big two-armed), 'kick' (right leg), 'heavy' (overhead swing, e.g. a lathi). Ends by itself.
    */
-  playAttack(kind: 'punch1' | 'punch2' | 'punch3' | 'kick' | 'heavy'): void {
+  playAttack(kind: 'punch1' | 'punch2' | 'punch3' | 'kick' | 'heavy', stick = false): void {
     const dur = { punch1: 0.32, punch2: 0.34, punch3: 0.55, kick: 0.6, heavy: 1.0 }[kind];
-    this.attack = { kind, t: 0, dur };
+    this.attack = { kind, t: 0, dur, stick: stick && kind !== 'kick' && this.stickMesh !== null };
+  }
+
+  private stickMesh: THREE.Group | null = null;
+  private guardOn = false;
+  private rolling = false;
+
+  /** Shows (or hides) a bamboo lathi in the right hand; swings then use the stick animation. */
+  setStick(on: boolean): void {
+    if (on && !this.stickMesh) {
+      const g = new THREE.Group();
+      const bamboo = new THREE.Mesh(STICK_GEO, STICK_MAT);
+      bamboo.position.y = 0.3;
+      g.add(bamboo);
+      for (const y of [-0.15, 0.2, 0.55, 0.9]) {
+        const ring = new THREE.Mesh(STICK_RING, STICK_NODE);
+        ring.position.y = y;
+        ring.rotation.x = Math.PI / 2;
+        g.add(ring);
+      }
+      g.position.set(0, -0.28, 0);
+      g.rotation.x = 1.98; // tip points forward and down from the fist
+      this.elbowR.add(g);
+      this.stickMesh = g;
+    }
+    if (this.stickMesh && this.stickMesh.parent !== this.elbowR) this.elbowR.add(this.stickMesh);
+    if (this.stickMesh) this.stickMesh.visible = on;
+  }
+
+  get hasStick(): boolean {
+    return this.stickMesh?.visible ?? false;
+  }
+
+  /** Hand-guard pose (blocking): forearms raised in front of the face. */
+  setGuard(on: boolean): void {
+    this.guardOn = on;
+  }
+
+  /** Dodge-roll tuck: 0 = upright, 1 = one full forward somersault completed. */
+  setRoll(u: number): void {
+    if (u > 0) {
+      this.rolling = true;
+      this.inner.rotation.x = u * Math.PI * 2;
+      this.inner.position.y = Math.sin(u * Math.PI) * 0.45;
+    } else if (this.rolling) {
+      this.rolling = false;
+      this.inner.rotation.x = 0;
+      this.inner.position.y = 0;
+    }
+  }
+
+  private applyGuard(): void {
+    if (!this.guardOn || this.attack) return;
+    if (!this.detailed) {
+      this.liteArms[0]!.rotation.x = this.liteArms[1]!.rotation.x = -1.3;
+      return;
+    }
+    this.shoulderL.rotation.x = this.shoulderR.rotation.x = -1.35;
+    this.shoulderL.rotation.z = 0.3;
+    this.shoulderR.rotation.z = -0.3;
+    this.elbowL.rotation.x = this.elbowR.rotation.x = -1.9;
+    this.torso.rotation.x = 0.16;
   }
 
   get attacking(): boolean {
@@ -815,11 +883,19 @@ export class CharacterModel {
           : 1 - (u - 0.6) / 0.4;
     if (!this.detailed) {
       const arm = a.kind === 'punch2' ? 0 : 1;
-      if (a.kind === 'kick') this.liteLegs[1]!.rotation.x = -amp * 1.3;
+      if (a.stick) this.liteArms[1]!.rotation.x = -amp * 2.4;
+      else if (a.kind === 'kick') this.liteLegs[1]!.rotation.x = -amp * 1.3;
       else if (a.kind === 'heavy' || a.kind === 'punch3') {
         this.liteArms[0]!.rotation.x = -amp * 2;
         this.liteArms[1]!.rotation.x = -amp * 2;
       } else this.liteArms[arm]!.rotation.x = -amp * 1.7;
+    } else if (a.stick) {
+      // One-handed overhead chop with the lathi.
+      const lift = u < 0.4 ? -(u / 0.4) * 2.5 : -2.5 + ((u - 0.4) / 0.25) * 2.3;
+      this.shoulderR.rotation.x = u < 0.65 ? lift : -0.2 * (1 - (u - 0.65) / 0.35);
+      this.elbowR.rotation.x = -0.35;
+      this.torso.rotation.y = u > 0.4 && u < 0.7 ? -0.35 : 0;
+      this.torso.rotation.x = 0.05 + (u > 0.4 && u < 0.7 ? 0.3 : 0);
     } else {
       switch (a.kind) {
         case 'punch1':

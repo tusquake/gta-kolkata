@@ -12,7 +12,9 @@
  *   godMode                 get/set: no damage, cannot be busted or wasted
  *   frozen                  true while the BUSTED/WASTED banner is up (game blocks controls)
  *
- * Controls: Period / left click = punch combo (3 hits), Comma = kick, Shift+Period = heavy swing.
+ * Controls: Period / left click = punch combo (3 hits), Comma = kick, Shift+Period = heavy swing,
+ * hold Semicolon = block, tap Quote = dodge-roll. Walk over a bamboo lathi to wield it; E at the
+ * bail bondsman's ring pays off wanted stars.
  * Cartoon rules: no blood, no weapons; civilians flee and tumble, goons get dazed and run off,
  * officers shake it off. Places of worship stay calm: no fighting, no crimes, no arrests there.
  *
@@ -32,7 +34,10 @@ import type { Blip } from '../ui/minimap';
 import { groundHeightAt } from '../world/terrain';
 import { ArrestMeter } from './arrest';
 import { CombatUi } from './combatUi';
+import { CombatProps } from './combatProps';
 import { Fighters, type Fighter } from './fighters';
+import { DODGE_COST, DODGE_SPEED, GuardState } from './guard';
+import { LathiKit, lathiSpec } from './lathi';
 import { Health } from './health';
 import { MeleeState, inCone, type AttackRequest, type AttackSpec } from './melee';
 import {
@@ -64,6 +69,8 @@ export interface CombatDeps {
   sacred(): boolean;
   /** Adds to the chaos meter (game's onChaos hook; already respects sacred sites). */
   addChaos(amount: number, reason: string): void;
+  /** Neighbourhood reputation (-100..100) around a point (bail prices). */
+  reputation?(x: number, z: number): number;
   /** Called on respawn so the game can cool chaos, etc. */
   onRespawn(): void;
   rng?: () => number;
@@ -95,6 +102,13 @@ export class CombatHub {
   readonly healthState = new Health();
   readonly wanted: WantedLevel;
   readonly melee = new MeleeState();
+  /** Block and dodge (hold Semicolon / tap Quote). */
+  readonly guard = new GuardState();
+  /** The bamboo lathi in hand (picked up from spots around town). */
+  readonly lathi = new LathiKit();
+  /** Lathi pickups and the bail bondsman's storefront. */
+  readonly props: CombatProps;
+  private swingStick = false;
   /** Punch damage multiplier (the progression system raises it with the strength skill). */
   damageScale = 1;
   /** Progression hooks: a punch connected with a fighter / a fighter was knocked out. */
@@ -127,6 +141,16 @@ export class CombatHub {
     this.policeSites = POLICE_ANCHORS.map((s) => resolveSite(s, deps.routes));
     this.hospitalSites = HOSPITAL_ANCHORS.map((s) => resolveSite(s, deps.routes));
     this.buildEncounters();
+    this.props = new CombatProps({
+      kit: this.lathi,
+      getMoney: () => deps.getMoney(),
+      addMoney: (d) => deps.addMoney(d),
+      stars: () => this.wanted.stars,
+      setStars: (n) => this.wanted.setStars(n),
+      reputation: (x, z) => deps.reputation?.(x, z) ?? 0,
+      notify: (t, sub, k) => deps.notify(t, sub, k),
+    });
+    this.group.add(this.props.group);
   }
 
   // ---- public API -------------------------------------------------------------------------
@@ -212,6 +236,9 @@ export class CombatHub {
     this.state = null;
     this.ui.hideBanner();
     this.melee.reset();
+    this.guard.reset();
+    this.lathi.drop();
+    this.props.reset();
   }
 
   // ---- frame -------------------------------------------------------------------------------
@@ -234,9 +261,21 @@ export class CombatHub {
     this.healthState.update(dt);
     const sacred = this.deps.sacred();
 
+    this.updateGuard(dt, onFoot && session.controlsEnabled);
     if (onFoot && session.controlsEnabled) this.readInput(sacred);
+    session.player.model.setStick(this.lathi.held && !sacred);
     const landed = this.melee.update(dt);
-    if (landed) this.resolveHit(landed);
+    if (landed) {
+      const spec = this.swingStick ? lathiSpec(landed) : landed;
+      if (this.resolveHit(spec) && this.swingStick && this.lathi.use()) {
+        this.deps.notify('লাঠি ভেঙে গেল!', 'The bamboo lathi cracked in two', 'info');
+        this.ui.pop('কড়াক!');
+      }
+    }
+    const pp = session.player.position;
+    this.props.update(dt, pp.x, pp.z, onFoot, sacred);
+    if (onFoot && session.controlsEnabled && this.deps.input.pressed('KeyE'))
+      this.props.interact(pp.x, pp.z);
 
     this.updateFighters(dt, p, true);
     this.updateEncounters(dt, p, onFoot && !sacred);
@@ -260,15 +299,36 @@ export class CombatHub {
       this.say('শান্ত থাকো', 'Keep the peace near a place of worship');
       return;
     }
-    if (this.melee.busy) return;
-    const spec = this.melee.start(req, this.deps.stamina.value);
+    if (this.melee.busy || !this.guard.canAttack) return;
+    const base = this.melee.start(req, this.deps.stamina.value);
+    const spec = base && this.lathi.held && req !== 'kick' ? lathiSpec(base) : base;
+    this.swingStick = !!base && spec !== base;
     if (!spec) {
       this.say('ক্লান্ত', 'Too tired to fight: grab some street food');
       return;
     }
     this.deps.stamina.drain(spec.stamina);
     this.aimAssist(spec);
-    session.player.model.playAttack(spec.kind);
+    session.player.model.playAttack(spec.kind, this.swingStick);
+  }
+
+  /** Block (hold Semicolon) and dodge-roll (tap Quote). */
+  private updateGuard(dt: number, active: boolean): void {
+    const { input, session, stamina } = this.deps;
+    const player = session.player;
+    const drain = this.guard.update(dt, active && input.isDown('Semicolon'), stamina.value);
+    if (drain > 0) stamina.drain(drain);
+    if (active && input.pressed('Quote')) {
+      if (this.guard.tryDodge(stamina.value)) {
+        stamina.drain(DODGE_COST);
+        const dir = player.horizontalSpeed > 0.5 ? player.heading : player.heading + Math.PI;
+        player.startDash(Math.sin(dir), Math.cos(dir), DODGE_SPEED);
+        this.melee.reset();
+        this.ui.pop('সরে গেলাম!');
+      } else if (this.guard.cooldownLeft <= 0) this.say('ক্লান্ত', 'Too tired to dodge');
+    }
+    player.model.setGuard(this.guard.blocking);
+    player.model.setRoll(this.guard.dodgeProgress);
   }
 
   private say(title: string, sub: string): void {
@@ -304,7 +364,7 @@ export class CombatHub {
   }
 
   /** The blow connects: hit everything in the cone (nearest first, at most 2, heavy 3). */
-  private resolveHit(spec: AttackSpec): void {
+  private resolveHit(spec: AttackSpec): boolean {
     const { session, pedestrians } = this.deps;
     const p = session.player.position;
     const h = session.player.heading;
@@ -329,6 +389,7 @@ export class CombatHub {
     targets.slice(0, spec.kind === 'heavy' ? 3 : 2).forEach((t) => t.hit());
     if (targets.length)
       this.ui.pop(spec.kind === 'kick' ? 'ধাম!' : spec.kind === 'heavy' ? 'ধপাস!' : 'ঠাস!');
+    return targets.length > 0;
   }
 
   private hitCivilian(ped: import('../npc/pedestrians').Pedestrian, spec: AttackSpec): void {
@@ -380,7 +441,13 @@ export class CombatHub {
         playerAlive && !this.deps.sacred(),
       );
       if (landed && onFoot && playerAlive) {
-        this.damage(f.brain.profile.damage);
+        const r = this.guard.incoming(f.brain.profile.damage);
+        if (r.outcome === 'dodged') this.ui.pop('ফসকে গেল!');
+        else if (r.outcome === 'blocked') {
+          this.ui.pop('ঠেকালাম!');
+          this.deps.stamina.drain(r.staminaCost);
+        }
+        if (r.damage > 0) this.damage(r.damage);
       }
       const far = f.distanceTo(p.x, p.z) > (f.kind === 'cop' ? 160 : 110);
       const boxedIn = f.stuck > (f.kind === 'cop' ? 3 : 6);
@@ -570,6 +637,7 @@ export class CombatHub {
     };
     this.arrest.reset();
     this.melee.reset();
+    this.guard.reset();
     this.savedControls = session.controlsEnabled;
     session.controlsEnabled = false; // frozen while the banner is up
     missions.fire(kind === 'busted' ? bustedEvent() : wastedEvent());

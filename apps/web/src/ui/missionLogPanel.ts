@@ -7,6 +7,8 @@ import {
   type LogGroup,
   type LogSource,
 } from '../story/missionLog';
+import { heartsText } from '../story/bonds';
+import type { LogExtras } from '../story/storyExtras';
 import { PROTAGONISTS, protagonistById, type ProtagonistId } from '../story/protagonists';
 import { BENGALI_FONT } from './fonts';
 import './missionLogPanel.css';
@@ -24,6 +26,8 @@ export interface MissionLogDeps {
   /** Is the second arc unlocked? Controls whether the "Play as" row is shown. */
   arcUnlocked: () => boolean;
   onSwitch: (id: ProtagonistId) => string | void;
+  /** Medals, replay, hidden missions and bond hearts (story/storyExtras.ts). */
+  extras?: () => LogExtras;
 }
 
 const el = <K extends keyof HTMLElementTagNameMap>(
@@ -116,6 +120,7 @@ export class MissionLogPanel {
     if (this.deps.arcUnlocked()) card.append(this.whoRow());
     const firstOpen = model.groups.findIndex((g) => g.done < g.total);
     model.groups.forEach((g, i) => card.append(this.groupEl(g, i === firstOpen)));
+    card.append(...this.extraSections());
     this.root.replaceChildren(card);
     card.scrollTop = scroll;
   }
@@ -184,7 +189,66 @@ export class MissionLogPanel {
       });
       meta.append(t);
     }
+    const ex = this.deps.extras?.();
+    const medal = e.status === 'done' ? ex?.medal(e.id) : null;
+    if (ex && medal) {
+      meta.append(el('span', 'ml-medal', `${medal.icon} ${medal.label} · ${medal.detail}`));
+    }
+    if (ex && e.status === 'done') {
+      const r = el('button', undefined, 'Replay (half pay)');
+      r.disabled = !ex.canReplay(e.id);
+      r.addEventListener('click', () => {
+        const msg = ex.onReplay(e.id);
+        if (msg) {
+          this.note = msg;
+          this.build();
+        } else this.close();
+      });
+      meta.append(r);
+    }
     item.append(meta);
     return item;
+  }
+
+  /** Hidden missions ("???" until found) and the relationship hearts. */
+  private extraSections(): HTMLElement[] {
+    const ex = this.deps.extras?.();
+    if (!ex) return [];
+    const out: HTMLElement[] = [];
+    const hid = ex.hidden();
+    if (hid.hints.length) {
+      const d = el('details');
+      const sum = el('summary');
+      sum.append(
+        el('span', undefined, '??? · গোপন সন্ধান · Hidden finds'),
+        el('span', undefined, `${hid.found}/${hid.total}`),
+      );
+      d.append(sum);
+      for (const h of hid.hints) {
+        const item = el('div', 'ml-item');
+        const row = el('div', 'ml-row');
+        row.append(el('span', 'ml-title', '???'), el('span', 'ml-status locked', 'Undiscovered'));
+        item.append(row, el('div', 'ml-blurb', h));
+        d.append(item);
+      }
+      out.push(d);
+    }
+    const d = el('details');
+    const sum = el('summary');
+    sum.append(el('span', undefined, '♥ সম্পর্ক · Bonds'), el('span', undefined, ''));
+    d.append(sum);
+    for (const r of ex.bonds()) {
+      const item = el('div', 'ml-item');
+      const row = el('div', 'ml-row');
+      row.append(
+        el('span', 'ml-title', `${r.bn} · ${r.en}`),
+        el('span', 'ml-hearts', `${heartsText(r.hearts)} ${r.value}`),
+      );
+      item.append(row);
+      if (r.next) item.append(el('div', 'ml-blurb', `At ${r.next.at}: ${r.next.label.en}`));
+      d.append(item);
+    }
+    out.push(d);
+    return out;
   }
 }

@@ -1,4 +1,5 @@
 import { registerMissionName } from '../i18n/missionNames';
+import { HIDDEN_MISSIONS } from '../story/hiddenMissions';
 import { NIGHT_MISSIONS } from '../story/nightCity';
 import { STORY_MISSIONS } from '../story/story';
 import { gather, go, happen, ring } from './build';
@@ -539,6 +540,7 @@ export const ALL_MISSIONS: MissionDef[] = [
   ...EXTRA_MISSIONS,
   ...STORY_MISSIONS,
   ...NIGHT_MISSIONS,
+  ...HIDDEN_MISSIONS,
 ];
 
 for (const m of EXTRA_MISSIONS) {

@@ -1,6 +1,13 @@
 import * as THREE from 'three';
 import type RAPIER from '@dimforge/rapier3d-compat';
 import type { PhysicsWorld } from '../physics/physicsWorld';
+import {
+  BASE_FOV,
+  cinematicPose,
+  cockpitPose,
+  loadCameraMode,
+  type CameraMode,
+} from './cameraModes';
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
@@ -15,6 +22,12 @@ export class ThirdPersonCamera {
   private distance = 5;
   private readonly pos = new THREE.Vector3();
   private initialised = false;
+  /** Driving view: chase (default), cockpit or cinematic (Backslash cycles; persisted). */
+  mode: CameraMode = loadCameraMode();
+  /** True while something else owns the lens (photo mode): the field of view is left alone. */
+  suspendModes = false;
+  private modeTime = 0;
+  private fovScripted = false;
 
   constructor(private readonly camera: THREE.PerspectiveCamera) {}
 
@@ -43,11 +56,23 @@ export class ThirdPersonCamera {
   update(
     dt: number,
     target: THREE.Vector3,
-    follow: { heading: number; speed: number } | null,
+    follow: {
+      heading: number;
+      speed: number;
+      /** Vehicle body centre and where the driver's eyes are (cockpit / cinematic views). */
+      body?: { x: number; y: number; z: number };
+      eye?: { fwd: number; up: number };
+    } | null,
     physics: PhysicsWorld,
     exclude?: RAPIER.RigidBody,
   ): void {
     this.idle += dt;
+    if (follow?.body && this.mode !== 'chase' && !this.suspendModes) {
+      this.updateScripted(dt, follow as ScriptedFollow);
+      return;
+    }
+    this.modeTime = 0;
+    if (this.fovScripted) this.setFov(BASE_FOV);
     const wantDist = follow ? 8.5 : 4.6;
     this.distance += (wantDist - this.distance) * Math.min(1, 4 * dt);
 
@@ -82,4 +107,36 @@ export class ThirdPersonCamera {
     this.camera.position.copy(this.pos);
     this.camera.lookAt(target);
   }
+
+  /** Cockpit and cinematic views: a pose from pure maths, applied to the camera. */
+  private updateScripted(dt: number, f: ScriptedFollow): void {
+    this.modeTime += dt;
+    const pose =
+      this.mode === 'cockpit'
+        ? cockpitPose(f.body, f.heading, f.eye ?? { fwd: 0.2, up: 1 }, f.speed)
+        : cinematicPose(f.body, f.heading, f.speed, this.modeTime);
+    const desired = new THREE.Vector3(pose.px, pose.py, pose.pz);
+    if (this.mode === 'cockpit' || !this.initialised) this.pos.copy(desired);
+    else this.pos.lerp(desired, Math.min(1, 5 * dt));
+    this.initialised = true;
+    this.yaw = f.heading + Math.PI; // keep the minimap / on-foot hand-over sensible
+    this.camera.position.copy(this.pos);
+    this.camera.lookAt(pose.lx, pose.ly, pose.lz);
+    this.setFov(pose.fov, true);
+  }
+
+  private setFov(fov: number, scripted = false): void {
+    this.fovScripted = scripted;
+    if (Math.abs(this.camera.fov - fov) < 0.05) return;
+    this.camera.fov += (fov - this.camera.fov) * (scripted ? 0.12 : 1);
+    if (!scripted) this.camera.fov = fov;
+    this.camera.updateProjectionMatrix();
+  }
+}
+
+interface ScriptedFollow {
+  heading: number;
+  speed: number;
+  body: { x: number; y: number; z: number };
+  eye?: { fwd: number; up: number };
 }

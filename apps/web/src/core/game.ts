@@ -7,9 +7,13 @@ import { GuideHud } from '../ui/guideHud';
 import { StoryNpcs, type StoryNpc } from '../story/storyNpcs';
 import { GaragePanel } from '../ui/garagePanel';
 import { PhotoMode } from '../ui/photoMode';
+import { RoadLifeHub } from './roadLifeHub';
+import { ShareHub } from './shareHub';
 import { PlatformHub } from './platformHub';
 import { buildControlsSection } from '../ui/controlsSection';
 import { Extras } from '../game/extras';
+import { KolkataGuide } from '../kguide/kolkataGuide';
+import { GuidePanel } from '../kguide/guidePanel';
 import { TRAM_LINE_Z, TRAM_STOPS } from '../npc/tram';
 import { FOOT_OFFSET } from '../characters/player';
 import { Garage, paintCost, factoryStyle } from '../vehicles/garage';
@@ -34,6 +38,7 @@ import { Discovery } from '../game/discovery';
 import { CultureHub } from '../game/cultureHub';
 import { ActivitiesHub } from '../activities/activitiesHub';
 import { ProgressHub } from '../progress/progressHub';
+import { PeopleHub } from '../people/peopleHub';
 import { ALL_SITES as PROGRESS_SITES } from '../world/landmarkSites';
 import { SettingsStore, type Settings } from '../game/settings';
 import type { Lang } from '../culture/types';
@@ -44,6 +49,9 @@ import type { Look } from '../characters/characterModel';
 import { ProtagonistState, protagonistById, type ProtagonistId } from '../story/protagonists';
 import { NIGHT_ACHIEVEMENT_ID, NIGHT_FINALE_ID, currentNightChapter } from '../story/nightCity';
 import { trackedWaypoint } from '../story/missionLog';
+import { StoryExtras } from '../story/storyExtras';
+import { HiddenWorld } from '../story/hiddenWorld';
+import { zoneAt } from '../progress/reputation';
 import { setBengaliNumerals, setLanguage } from '../i18n';
 import { FestivalSchedule } from '../culture/calendar/festivals';
 import { ALL_SITES, landmarkName } from '../world/landmarkSites';
@@ -129,6 +137,8 @@ export class Game {
   combat!: CombatHub;
   /** XP, reputation, daily streak, postcards, stats and skills (progress/progressHub.ts). */
   progress!: ProgressHub;
+  /** Routines, queues, road users, kids, errands, gossip (people/peopleHub.ts). */
+  people!: PeopleHub;
   chaseTarget = new ChaseTarget();
   missions!: MissionRunner;
   markers!: MissionMarkers;
@@ -174,6 +184,8 @@ export class Game {
   photo!: PhotoMode;
   /** Gamepad, F3 diagnostics, radio picker (4), save slots. */
   platform!: PlatformHub;
+  roadLife!: RoadLifeHub;
+  share!: ShareHub;
   garagePanel!: GaragePanel;
   garage = Garage.fromJSON(readJson('gta-kolkata:garage'));
   /** Look chosen per vehicle type (applied to every vehicle of that type). */
@@ -194,6 +206,9 @@ export class Game {
   settings!: SettingsStore;
   settingsPanel!: SettingsPanel;
   missionLog!: MissionLogPanel;
+  /** Relationship meters, medals and hidden missions (story/storyExtras.ts). */
+  storyExtras!: StoryExtras;
+  private hiddenWorld!: HiddenWorld;
   protagonists = new ProtagonistState();
   private storyHud = new StoryHud();
   private trackedMission: string | null = null;
@@ -204,6 +219,9 @@ export class Game {
   metroPanel!: MetroPanel;
   phrasebook!: PhraseBook;
   phrasePanel!: PhraseBookPanel;
+  /** Kolkata Guide (Digit5): Puja programme, Bisarjan, fair, food quests, quizzes, history trail. */
+  kguide!: KolkataGuide;
+  kguidePanel!: GuidePanel;
   letters!: Letters;
   letterPanel!: LetterPanel;
   private metroWorld!: MetroWorld;
@@ -355,6 +373,7 @@ export class Game {
         if (!this.sacredHere) this.chaos.add(a);
       },
       onRespawn: () => this.chaos.reset(),
+      reputation: (x, z) => this.progress.rep.get(zoneAt(PROGRESS_SITES, x, z)),
     });
     this.game.scene.add(this.combat.group);
     this.progress = new ProgressHub({
@@ -431,6 +450,40 @@ export class Game {
     });
     this.setupExtras();
     this.setupActivities();
+    this.people = new PeopleHub({
+      routes: this.routes,
+      pedestrians: this.pedestrians,
+      traffic: this.traffic,
+      stalls: this.world.landmarks.stalls,
+      stations: METRO_STATIONS,
+      tramStops: TRAM_STOPS,
+      tramZ: TRAM_LINE_Z,
+      places: ALL_SITES.map((s) => {
+        const n = landmarkName(s.id);
+        return { id: s.id, name: { bn: n.bengali, en: n.english }, x: s.x, z: s.z };
+      }),
+      focus: () => this.session.focus,
+      onFoot: () => this.session.mode === 'onFoot',
+      bumper: () => this.session.bumper,
+      hour: () => this.world.clock.hour,
+      rain: () => this.world.weather.rain,
+      calm: () => !!this.sacredHere || this.calm,
+      wanted: () => this.combat.wantedStars,
+      counters: () => ({
+        missions: this.progress.stats.get('missions'),
+        fights: this.progress.stats.get('fights'),
+        raceMedals: this.act.raceBook.totalMedals(),
+      }),
+      addMoney: (n) => (this.money += n),
+      onHelp: () => this.progress.onHelp(),
+      notify: (t, sub, kind) => this.hud.toast(t, sub, kind, 3600),
+      chime: (good) => this.audio.chime(good),
+      bell: (d) => {
+        if (d < 22) this.audio.bell();
+      },
+      say: (ctx, anchor) => this.dialogue.say(ctx, anchor) !== null,
+    });
+    this.game.scene.add(this.people.group);
     if (import.meta.env.DEV) Object.assign(window, { __gtak: this });
 
     if (this.letters.unlock('arrival')) {
@@ -448,6 +501,7 @@ export class Game {
       this.applySave(saved.data);
       this.hud.toast('Welcome back!', `Saved game loaded (${saved.source})`, 'good');
     }
+    this.share.applyFromHash(); // a shared link beats the saved position
   }
 
   private async spawnVehicles(): Promise<void> {
@@ -643,6 +697,11 @@ export class Game {
         if (def.id === 'taxi-delivery') this.culture.achievements.increment('taxi', 1);
         const spare =
           def.timeLimit !== undefined ? Math.max(0, def.timeLimit - this.missions.elapsed) : 0;
+        this.storyExtras.onMissionComplete(
+          def,
+          this.missions.elapsed,
+          Math.round(reward + spare * 5),
+        );
         void this.saves.submitScore('Player', def.id, Math.round(reward + spare * 5));
         this.hud.toast('Mission complete!', `${def.title}: +₹${reward}`, 'good', 4500);
         this.audio.chime(true);
@@ -673,8 +732,29 @@ export class Game {
   // ---- mission log, tracking and the two protagonists (Raater Shohor) ---------------------
 
   private setupMissionLog(): void {
-    this.missionLog = new MissionLogPanel({
+    this.storyExtras = new StoryExtras({
       defs: () => MISSIONS,
+      addMoney: (n) => (this.money += n),
+      spend: (n) => (this.money >= n ? ((this.money -= n), true) : false),
+      notify: (t, sub, kind) => this.hud.toast(t, sub, kind, 3400),
+      dayKey: () => {
+        const d = this.culture.calendar.now();
+        return d.year * 400 + d.dayOfYear;
+      },
+      hour: () => this.world.clock.hour,
+      canStartMission: (id) =>
+        !this.missions.active &&
+        this.missions.status(id) !== 'locked' &&
+        this.session.mode === 'onFoot' &&
+        !this.combat.frozen,
+      startMission: (id) =>
+        this.missions.start(id) ? undefined : 'Finish or leave the current mission first',
+    });
+    this.hiddenWorld = new HiddenWorld();
+    this.game.scene.add(this.hiddenWorld.group);
+    this.missionLog = new MissionLogPanel({
+      extras: () => this.storyExtras.logExtras(),
+      defs: () => MISSIONS.filter((d) => !this.storyExtras.hidden.isHidden(d.id)),
       source: { status: (id) => this.missions.status(id) },
       tracked: () => this.trackedMission,
       onTrack: (id) => this.trackMission(id),
@@ -883,6 +963,38 @@ export class Game {
       chime: (good) => this.audio.chime(good),
     });
     this.session.engineCut = (v) => this.act.engineDead(v);
+    this.setupRoadLife();
+  }
+
+  /** Speed/red-light cameras and fines, parking bays, vehicle lights, camera modes, share links. */
+  private setupRoadLife(): void {
+    const blocked = () => this.menu.isOpen || this.menu.suppressAutoShow || this.miniGameActive;
+    this.roadLife = new RoadLifeHub({
+      scene: this.game.scene,
+      session: this.session,
+      input: this.input,
+      traffic: this.traffic,
+      lights: this.lights,
+      hour: () => this.world.clock.hour,
+      rain: () => this.world.weather.rain,
+      photoActive: () => this.photo.isActive,
+      getMoney: () => this.money,
+      addMoney: (d) => (this.money = Math.max(0, this.money + d)),
+      addXp: (n) => this.progress.xp.add(n, 'other'),
+      toast: (bn, en, kind, ms) => this.hud.toast(bn, en, kind, ms),
+      blocked,
+    });
+    this.share = new ShareHub({
+      session: this.session,
+      input: this.input,
+      hour: () => this.world.clock.hour,
+      setHour: (h) => this.world.clock.set(h),
+      weather: () => this.world.weather.mode,
+      setWeather: (w) => this.world.weather.setMode(w),
+      preload: (p) => this.world.preload(p),
+      toast: (bn, en, kind, ms) => this.hud.toast(bn, en, kind, ms),
+      blocked,
+    });
   }
 
   /** Builds the cheat/postcard/Puja-night/daily glue and hooks the mission event stream. */
@@ -942,6 +1054,48 @@ export class Game {
       this.extras.onGameEvent(ev);
       fire(ev);
     };
+    this.setupKolkataGuide();
+  }
+
+  /** Kolkata Guide: culture and festival events plus the Digit5 panel (kguide/). */
+  private setupKolkataGuide(): void {
+    const lines = loadDialogues();
+    this.kguide = new KolkataGuide({
+      scene: this.game.scene,
+      date: () => this.culture.calendar.now(),
+      position: () => this.session.focus,
+      blocked: () => this.menu.isOpen || this.menu.suppressAutoShow || this.miniGameActive,
+      toast: (bn, en, kind, ms) => this.hud.toast(bn, en, kind, ms),
+      addMoney: (n) => (this.money += n),
+      award: (xp) => this.progress?.award(xp, 'other'),
+      eat: (foodId) => {
+        const r = this.culture.food.eat(foodId, this.culture.calendar.now().dayOfYear);
+        if (!r.ok) return r.reason === 'no-money' ? 'no-money' : 'unavailable';
+        this.culture.codex.unlock(`food-${foodId}`);
+        this.culture.achievements.setCounter('foods', r.trailCount);
+        return 'ok';
+      },
+      unlock: (id) => void this.culture.achievements.unlock(id),
+      conversationLang: () => this.settings.get().conversationLanguage,
+      heardIds: () => this.phrasebook.entries().map((e) => e.id),
+      lines: () => lines,
+      setCrowdExtra: (n) =>
+        this.pedestrians.setActive(
+          QUALITY[this.quality].pedestrians + n + (this.extras.puja.running ? 60 : 0),
+        ),
+      setShopFactor: (f) => (this.culture.shopFactor = f),
+      storage: (() => {
+        try {
+          return window.localStorage;
+        } catch {
+          return null;
+        }
+      })(),
+    });
+    this.kguidePanel = new GuidePanel(this.kguide, {
+      lang: cultureLang(this.settings.get().language),
+      getPosition: () => this.session.focus,
+    });
   }
 
   /** Parks a vehicle (spec id) a few metres in front of the player. */
@@ -1108,11 +1262,16 @@ export class Game {
   /** X: talk to the nearest story character. */
   private talkToNpc(): void {
     const p = this.session.player.position;
+    this.storyExtras.act({ x: p.x, z: p.z }, 'talk'); // hidden people (S08)
     const npc = this.storyNpcs.nearest({ x: p.x, z: p.z }, 3.5);
-    if (!npc) return;
+    if (!npc) {
+      if (this.people.talk()) this.guideState.talked = true;
+      return;
+    }
     this.guideState.talked = true;
     const lines = this.storyNpcs.talkLines(npc.id, this.storyNpcs.currentChapter ?? undefined);
-    const ctx = lines[Math.floor(Math.random() * lines.length)];
+    const ctx =
+      this.storyExtras.bondLineContext(npc) ?? lines[Math.floor(Math.random() * lines.length)];
     if (ctx) {
       this.dialogue.say(ctx, {
         id: `npc-${npc.id}`,
@@ -1123,13 +1282,23 @@ export class Game {
       });
     }
     this.missions.fire(`talk:${npc.id}`);
+    this.storyExtras.onTalk(npc);
+  }
+
+  /** 6: buy the nearest story character a treat (raises their bond). */
+  private giftNpc(): void {
+    const p = this.session.player.position;
+    const npc = this.storyNpcs.nearest({ x: p.x, z: p.z }, 3.5);
+    if (npc) this.storyExtras.gift(npc, this.progress.stallPriceFactor);
   }
 
   private talkPrompt(): string {
     if (this.session.mode !== 'onFoot') return '';
     const p = this.session.player.position;
     const npc = this.storyNpcs.nearest({ x: p.x, z: p.z }, 3.5);
-    return npc ? `X · কথা বলো (Talk) · ${npc.bengali}` : '';
+    if (!npc) return this.people.prompt();
+    const gift = this.storyExtras.giftPrompt(npc);
+    return `X · কথা বলো (Talk) · ${npc.bengali}${gift ? ` · ${gift}` : ''}`;
   }
 
   private togglePhotoMode(): void {
@@ -1258,7 +1427,9 @@ export class Game {
 
     // Start beacons for the nearest available missions (only while idle); E starts one.
     if (!m.active) {
-      const open = MISSIONS.filter((d) => m.status(d.id) !== 'locked').sort(
+      const open = MISSIONS.filter(
+        (d) => m.status(d.id) !== 'locked' && !this.storyExtras.hidden.isHidden(d.id),
+      ).sort(
         (p, q) =>
           Math.hypot(focus.x - p.start.x, focus.z - p.start.z) -
           Math.hypot(focus.x - q.start.x, focus.z - q.start.z),
@@ -1319,6 +1490,7 @@ export class Game {
     setLanguage(s.language);
     setBengaliNumerals(s.bengaliNumerals);
     this.culture.setLanguage(cultureLang(s.language));
+    this.kguidePanel?.setLanguage(cultureLang(s.language));
     this.progress?.setLanguage(cultureLang(s.language));
     this.dialogue.language = s.conversationLanguage;
     const root = document.documentElement;
@@ -1494,6 +1666,7 @@ export class Game {
     this.policeCooldown = 30;
     this.session.extra = [];
     this.audio.siren(0);
+    if (result === 'busted') this.people.onArrest();
     if (this.combat.onPoliceEnd(result)) return; // busted: banner, fine, respawn at a police station
     if (result === 'busted') {
       const fine = Math.min(this.money, 100);
@@ -1591,6 +1764,7 @@ export class Game {
     this.menu.suppressAutoShow =
       this.metroPanel.isOpen ||
       this.phrasePanel.isOpen ||
+      this.kguidePanel.isOpen ||
       this.letterPanel.isOpen ||
       this.settingsPanel.isOpen ||
       this.missionLog.isOpen ||
@@ -1655,6 +1829,12 @@ export class Game {
       );
     }
     if (input.pressed('KeyX') && session.mode === 'onFoot') this.talkToNpc();
+    if (input.pressed('Digit6') && session.mode === 'onFoot') this.giftNpc();
+    if (input.pressed('KeyE') && session.mode === 'onFoot')
+      this.storyExtras.act(
+        { x: session.player.position.x, z: session.player.position.z },
+        'interact',
+      );
     if (input.pressed('KeyE') && this.missions.active) this.manualAction()?.run();
     if (input.pressed('KeyC') && session.mode !== 'riding' && !this.metroRide)
       this.togglePhotoMode();
@@ -1676,6 +1856,7 @@ export class Game {
       this.minimap.toggleFull();
     }
     if (input.pressed('Slash')) this.toggleGuide();
+    if (input.pressed('Digit5')) this.togglePanel(() => this.kguidePanel.toggle());
     if (input.pressed('KeyK')) this.togglePanel(() => this.phrasePanel.toggle());
     if (input.pressed('KeyL')) this.togglePanel(() => this.letterPanel.toggle());
     if (input.pressed('KeyR'))
@@ -1728,7 +1909,7 @@ export class Game {
                 : 'idle'
           : 'idle';
       this.culture.staminaSaving = this.progress.staminaSaving;
-      this.culture.priceFactor = this.progress.stallPriceFactor;
+      this.culture.priceFactor = this.progress.stallPriceFactor * this.storyExtras.priceFactor;
       session.drivingAssist = this.progress.skills.drivingBonus;
       this.combat.damageScale = 1 + this.progress.skills.strengthBonus;
       this.progress.update(dt, {
@@ -1744,10 +1925,18 @@ export class Game {
     }
     this.updateNpcs(dt);
     this.combat.update(dt);
+    this.people.update(dt);
     this.updateDrivers(dt);
     this.updateMissions(dt, focus);
     this.act.update(dt, focus);
+    this.roadLife.update(dt, this.time);
+    this.share.update();
     this.updateMissionEvents();
+    this.storyExtras.update(
+      { x: this.session.player.position.x, z: this.session.player.position.z },
+      this.session.mode === 'onFoot',
+    );
+    this.hiddenWorld.update(dt, world.clock.hour, focus.x, focus.z);
     this.storyNpcs.update(
       dt,
       this.session.mode === 'onFoot' && !this.menu.isOpen && !this.miniGameActive
@@ -1784,6 +1973,8 @@ export class Game {
     this.updateTriggers(dt, focus);
     this.updateGuide(dt, focus);
     this.extras.update(dt, input.pressed('KeyE'));
+    this.kguide.update(dt);
+    this.kguidePanel.update(dt);
     this.updateTracking(focus);
     this.dialogue.update();
     this.postfx.render();
@@ -1830,6 +2021,11 @@ export class Game {
         : near
           ? `E  start mission: ${near.title}`
           : this.manualAction()?.text ||
+            this.combat.props.prompt(session.player.position.x, session.player.position.z) ||
+            this.storyExtras.prompt({
+              x: session.player.position.x,
+              z: session.player.position.z,
+            }) ||
             this.act.prompt() ||
             this.talkPrompt() ||
             stationPrompt ||
@@ -1991,7 +2187,7 @@ export class Game {
 
     const ped = this.pedestrians.nearest(focus.x, focus.z, 6);
     if (ped && ped.state !== 'knocked' && this.session.mode === 'onFoot') {
-      const said = this.dialogue.say('player-near-npc', {
+      const said = this.dialogue.say(this.people.chatContext() ?? 'player-near-npc', {
         id: ped.id,
         position: () => this.pedestrians.headPosition(ped),
       });
@@ -2055,6 +2251,7 @@ export class Game {
       blips.push({ x: p.x, z: p.z, color: '#ff3b3b', shape: 'square', edge: true });
     }
     this.combat.blips(blips);
+    this.people.blips(blips);
     this.act.blips(blips);
     for (const s of ALL_SITES) {
       // Undiscovered landmarks glow purple on the map; found ones turn a quiet cream.
@@ -2068,6 +2265,8 @@ export class Game {
     const tracked = this.trackedPoint(focus);
     if (tracked)
       blips.push({ x: tracked.x, z: tracked.z, color: '#ffd34d', shape: 'diamond', edge: true });
+    const kg = this.kguide.waypoint();
+    if (kg) blips.push({ x: kg.x, z: kg.z, color: '#ff7ad9', shape: 'diamond', edge: true });
     blips.push({ x: this.tram.x, z: 190, color: '#2fb5a8', shape: 'square' });
     for (const v of this.vehicles) {
       const p = v.position;

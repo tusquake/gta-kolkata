@@ -23,6 +23,8 @@ import {
   jamLevel,
   jamSpeedMultiplier,
 } from '../world/realism/trafficCurve';
+import { VehicleLights, blinkPhase, indicatorForTurn } from '../vehicles/lights';
+import { followCap, FOLLOW_RANGE } from '../people/roadUsers';
 import type { Route } from './route';
 import type { TrafficLights } from './trafficLights';
 
@@ -87,6 +89,10 @@ interface Car {
   desired: number;
   length: number;
   visual: ReturnType<typeof createTrafficVisual>;
+  /** Headlamps, brake lights and indicators (visual only). */
+  lights: VehicleLights | null;
+  /** Slowing down this frame (brake lights on). */
+  braking: boolean;
   body: RAPIER.RigidBody;
   blockedFor: number;
   honkCooldown: number;
@@ -112,6 +118,16 @@ export interface TrafficCarInfo {
 
 export interface TrafficEvents {
   onHonk?: (pos: THREE.Vector3, spec: VehicleSpec) => void;
+}
+
+/** A slow road user (cyclist, handcart, playing kids) that cars ahead of it must queue behind. */
+export interface RoadHint {
+  route: Route;
+  s: number;
+  /** Their speed in m/s (cars follow at about this pace). */
+  v: number;
+  /** Length along the road (m). */
+  length: number;
 }
 
 /** What traffic needs to know about the player to avoid running into them. */
@@ -151,6 +167,10 @@ export class Traffic {
   private targetActive = Infinity;
   private fleetTimer = 0;
   private lastJamHonk = -10;
+  /** Slow road users on the route network; people/peopleHub.ts refreshes this each frame. */
+  readonly hints: RoadHint[] = [];
+  /** Night or heavy rain: traffic switches its headlamps on (set by the lights hub). */
+  headlights = false;
 
   constructor(
     private readonly world: RAPIER.World,
@@ -254,6 +274,8 @@ export class Traffic {
             : [base0.paint];
     const spec = { ...base0, paint: liveries[Math.floor(rng() * liveries.length)]! };
     const visual = createTrafficVisual(spec);
+    const lights = spec.category === 'road' ? new VehicleLights(spec, false) : null;
+    if (lights) visual.root.add(lights.group);
     this.group.add(visual.root);
     const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased());
     this.world.createCollider(
@@ -285,6 +307,8 @@ export class Traffic {
       desired: base * (0.85 + rng() * 0.3),
       length: spec.bodyLength + 1,
       visual,
+      lights,
+      braking: false,
       body,
       removed: false,
       dormant: false,
@@ -402,12 +426,23 @@ export class Traffic {
           const p = route.at(c.s);
           cap = emergencySpeedCap(p.x, p.z, p.tx, p.tz, this.emergency.x, this.emergency.z);
         }
+        // Slow road users ahead (cyclists, handcarts, playing kids): queue up behind them.
+        for (const h of this.hints) {
+          if (h.route !== route) continue;
+          const ahead = route.forwardDistance(c.s, h.s);
+          if (ahead < 0 || ahead > FOLLOW_RANGE + 6) continue;
+          const g = ahead - (c.length + h.length) / 2 - 0.8;
+          gap = Math.min(gap, g);
+          cap = Math.min(cap, followCap(g, h.v));
+        }
         c.pull = Math.min(1, Math.max(0, c.pull + (cap < Infinity ? 0.7 : -0.5) * dt));
 
         const boost = c.yawBoost > 0 ? 1.25 : 1;
         c.yawBoost = Math.max(0, c.yawBoost - dt);
         const jamMul = jamSpeedMultiplier(this.jam, c.s, time);
-        c.v = stepSpeed(c.v, Math.min(c.desired * boost * jamMul, safeSpeed(gap), cap), dt);
+        const nv = stepSpeed(c.v, Math.min(c.desired * boost * jamMul, safeSpeed(gap), cap), dt);
+        c.braking = nv < c.v - 0.5 * dt && c.v > 0.3;
+        c.v = nv;
         c.s += c.v * dt;
         if (!route.closed && c.s > route.length - 5) c.s = 5; // open routes recycle at the end
 
@@ -442,6 +477,18 @@ export class Traffic {
       c.visual.root.position.set(x, y, z);
       c.visual.root.rotation.y = p.heading;
       c.visual.roll(c.s);
+      if (c.lights) {
+        // Indicator: the route is about to turn (heading change over the next few metres).
+        const ahead = c.route.at(c.s + 7 + c.v);
+        let dh = ahead.heading - p.heading;
+        dh = Math.atan2(Math.sin(dh), Math.cos(dh));
+        c.lights.set({
+          headlights: this.headlights,
+          braking: c.braking,
+          indicator: indicatorForTurn(dh),
+          blink: blinkPhase(this.clock + c.s * 0.013),
+        });
+      }
       void dt;
       c.body.setNextKinematicTranslation({ x, y, z });
       const h = p.heading / 2;

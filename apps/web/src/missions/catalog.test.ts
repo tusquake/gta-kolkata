@@ -3,6 +3,7 @@ import { getMissionName } from '../i18n/missionNames';
 import { FOODS } from '../culture/food/foods';
 import { METRO_STATIONS } from '../metro/metroData';
 import { STORY_CHAPTER_IDS } from '../story/lettersData';
+import { HIDDEN_MISSIONS } from '../story/hiddenMissions';
 import { NIGHT_MISSIONS } from '../story/nightCity';
 import { ALL_MISSIONS, EXTRA_MISSIONS, FOOD_TRAIL_IDS } from './catalog';
 import { MISSIONS } from './defs';
@@ -48,7 +49,9 @@ describe('mission catalog', () => {
   it('has the five originals plus at least 15 extras and the 16 story missions', () => {
     expect(MISSIONS).toHaveLength(5);
     expect(EXTRA_MISSIONS.length).toBeGreaterThanOrEqual(15);
-    expect(ALL_MISSIONS).toHaveLength(5 + EXTRA_MISSIONS.length + 16 + NIGHT_MISSIONS.length);
+    expect(ALL_MISSIONS).toHaveLength(
+      5 + EXTRA_MISSIONS.length + 16 + NIGHT_MISSIONS.length + HIDDEN_MISSIONS.length,
+    );
   });
 
   it('has unique ids and an acyclic requires graph', () => {

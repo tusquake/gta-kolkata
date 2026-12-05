@@ -1,0 +1,153 @@
+/* Kolkata Guide panel (Digit5). */
+.kg-panel {
+  position: fixed;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 560px);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(30, 22, 14, 0.95);
+  color: #fdf3dc;
+  border: 1px solid #c9a15a;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 70;
+}
+.kg-panel[hidden] {
+  display: none;
+}
+.kg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.kg-title-bn {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.kg-title-en {
+  opacity: 0.75;
+}
+.kg-close {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.kg-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 8px;
+  flex-wrap: wrap;
+}
+.kg-tab {
+  flex: 1 1 auto;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #7a6238;
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.kg-tab[aria-selected='true'] {
+  background: #c9a15a;
+  color: #2a1d0e;
+  font-weight: 700;
+}
+.kg-body {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.kg-h {
+  font-weight: 700;
+  margin: 8px 0 4px;
+}
+.kg-sub {
+  opacity: 0.8;
+  font-size: 0.85em;
+}
+.kg-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  margin: 4px 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.kg-row.kg-done {
+  background: rgba(125, 255, 178, 0.12);
+}
+.kg-row.kg-now {
+  border-left: 3px solid #ffd36b;
+}
+.kg-row.kg-locked {
+  opacity: 0.55;
+}
+.kg-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.kg-btn {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #c9a15a;
+  background: rgba(201, 161, 90, 0.18);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.kg-btn:hover {
+  background: rgba(201, 161, 90, 0.35);
+}
+.kg-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 4px 0 8px;
+  overflow: hidden;
+}
+.kg-bar > i {
+  display: block;
+  height: 100%;
+  background: #ffd36b;
+}
+.kg-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 5px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #7a6238;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.kg-opt:hover {
+  background: rgba(201, 161, 90, 0.3);
+}
+.kg-q {
+  font-size: 1.15rem;
+  margin: 8px 0 2px;
+}
+.kg-card {
+  margin-top: 4px;
+  font-size: 0.9em;
+  line-height: 1.35;
+}
+.kg-ok {
+  color: #7dffb2;
+}
+.kg-bad {
+  color: #ff9d9d;
+}

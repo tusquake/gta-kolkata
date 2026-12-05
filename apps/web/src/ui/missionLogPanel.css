@@ -151,3 +151,11 @@
 #mission-log .ml-tag {
   opacity: 0.85;
 }
+#mission-log .ml-medal {
+  color: #ffd36b;
+}
+#mission-log .ml-hearts {
+  color: #ff7a93;
+  font-size: 14px;
+  white-space: nowrap;
+}

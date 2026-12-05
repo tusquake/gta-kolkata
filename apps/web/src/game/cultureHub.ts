@@ -37,6 +37,8 @@ export class CultureHub {
   /** Set by the progression system: stall price multiplier (reputation) and sprint stamina saving. */
   priceFactor = 1;
   staminaSaving = 0;
+  /** Shop price multiplier (1 normally, below 1 on halkhata day). */
+  shopFactor = 1;
 
   constructor(
     wallet: Wallet,
@@ -58,7 +60,13 @@ export class CultureHub {
       onFirstEat: (food) =>
         this.notify(food.bengali, `${food.english}: new on your food trail`, 'good'),
     });
-    this.shop = new Shop({ wallet });
+    // Halkhata day: the shop charges `shopFactor` of the listed price.
+    this.shop = new Shop({
+      wallet: {
+        getMoney: () => wallet.getMoney() / this.shopFactor,
+        spend: (n) => wallet.spend(Math.round(n * this.shopFactor)),
+      },
+    });
     this.codexPanel = new CodexPanel(this.codex, { lang });
     this.achievementsPanel = new AchievementsPanel(this.achievements, { lang });
     this.shopPanel = new ShopPanel(this.shop, {

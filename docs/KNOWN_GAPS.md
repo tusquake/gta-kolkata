@@ -21,3 +21,10 @@
 - Shop hours tint the shared shop material rather than closing individual shops (no shutter model).
 - Reputation never decays; "help" deeds are not triggered anywhere yet.
 - Phone, gigs and properties text is Bengali and English only (no Hindi yet).
+- Round 2 (24 more features) is unit-tested; only parts were seen live (Guide panel, mission log
+  sections, lathi pickup, dodge, queues). Not seen live: road users, kids, errands, the Bisarjan
+  figures, fair, quizzes, speed-camera fines, parking, headlights, cockpit camera, PWA install.
+- There are no bus stops in the world, so no bus-stop queues; the fair uses the Victoria lawn.
+- Bonds, medals, hidden-mission progress, fines and bays are not in the save slots, only in
+  `gta-kolkata:*` local storage. Paying fines is only at the booth ring, not via the phone.
+- The service-worker install and update flow needs a manual check on a deployed build.

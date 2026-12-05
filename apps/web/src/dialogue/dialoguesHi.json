@@ -1552,5 +1552,359 @@
     "romanised": "Suraj uge to saare hisaab chuk jaate hain, jaante hain?",
     "englishMeaning": "When the sun rises, all accounts get settled, you know?",
     "reviewed": false
+  },
+  "gossip-race-race-1": {
+    "hindiScript": "सुना है आपने रेस में कमाल की गाड़ी चलाई!",
+    "romanised": "Suna hai aapne race mein kamaal ki gaadi chalai!",
+    "englishMeaning": "I heard you drove brilliantly in that race!",
+    "reviewed": false
+  },
+  "gossip-race-race-2": {
+    "hindiScript": "वो रेस वाले आप ही हैं ना? पूरा मोहल्ला बातें कर रहा है।",
+    "romanised": "Wo race wale aap hi hain na? Poora mohalla baatein kar raha hai.",
+    "englishMeaning": "You're the one from the race, aren't you? The whole neighbourhood is talking.",
+    "reviewed": false
+  },
+  "gossip-race-race-3": {
+    "hindiScript": "रेस में इतना अच्छा किया और मिठाई नहीं खिलाई आपने!",
+    "romanised": "Race mein itna achha kiya aur mithai nahin khilai aapne!",
+    "englishMeaning": "You did well in the race and didn't even treat us to sweets!",
+    "reviewed": false
+  },
+  "gossip-race-race-4": {
+    "hindiScript": "मेरा पोता आपके जैसा ड्राइवर बनना चाहता है।",
+    "romanised": "Mera pota aapke jaisa driver banna chahta hai.",
+    "englishMeaning": "My grandson wants to be a driver like you.",
+    "reviewed": false
+  },
+  "gossip-arrested-arrested-1": {
+    "hindiScript": "सुना है थाने का चक्कर लगाकर आए हैं? चाय तो मिली ना?",
+    "romanised": "Suna hai thane ka chakkar lagakar aaye hain? Chai to mili na?",
+    "englishMeaning": "Heard you paid the police station a little visit? Did you at least get tea?",
+    "reviewed": false
+  },
+  "gossip-arrested-arrested-2": {
+    "hindiScript": "अब पुलिस की गाड़ी दिखे तो सँभलकर चलाइएगा, दादा।",
+    "romanised": "Ab police ki gaadi dikhe to sambhalkar chalaiyega, dada.",
+    "englishMeaning": "Drive carefully around police cars from now on, brother.",
+    "reviewed": false
+  },
+  "gossip-arrested-arrested-3": {
+    "hindiScript": "गलती सबसे होती है, पर इस बार थोड़ा नियम मानकर चलिए।",
+    "romanised": "Galti sabse hoti hai, par is baar thoda niyam mankar chaliye.",
+    "englishMeaning": "Everyone makes mistakes, but follow the rules a little this time.",
+    "reviewed": false
+  },
+  "gossip-arrested-arrested-4": {
+    "hindiScript": "मोहल्ले में बात फैल गई कि आप पकड़े गए थे, पर मैंने यक़ीन नहीं किया!",
+    "romanised": "Mohalle mein baat phail gayi ki aap pakde gaye the, par maine yaqeen nahin kiya!",
+    "englishMeaning": "The word is out that you got caught, but I didn't believe it!",
+    "reviewed": false
+  },
+  "gossip-helped-helped-1": {
+    "hindiScript": "सुना है आपने उस दिन किसी की मदद की थी? भगवान भला करे।",
+    "romanised": "Suna hai aapne us din kisi ki madad ki thi? Bhagwan bhala kare.",
+    "englishMeaning": "I hear you helped someone the other day? God bless you.",
+    "reviewed": false
+  },
+  "gossip-helped-helped-2": {
+    "hindiScript": "आजकल इस मोहल्ले में आपके जैसे लोग कम ही मिलते हैं।",
+    "romanised": "Aajkal is mohalle mein aapke jaise log kam hi milte hain.",
+    "englishMeaning": "People like you are rare in this neighbourhood these days.",
+    "reviewed": false
+  },
+  "gossip-helped-helped-3": {
+    "hindiScript": "आपकी बात सुनकर चाय की दुकान पर सब तारीफ़ कर रहे थे।",
+    "romanised": "Aapki baat sunkar chai ki dukaan par sab tareef kar rahe the.",
+    "englishMeaning": "Everyone at the tea stall was praising you.",
+    "reviewed": false
+  },
+  "gossip-helped-helped-4": {
+    "hindiScript": "अच्छे काम की ख़बर हवा से पहले पहुँच जाती है, जानते हैं ना?",
+    "romanised": "Achhe kaam ki khabar hawa se pehle pahunch jaati hai, jaante hain na?",
+    "englishMeaning": "News of good deeds travels faster than the wind, you know.",
+    "reviewed": false
+  },
+  "gossip-fought-fought-1": {
+    "hindiScript": "सुना है कल सड़क पर थोड़ी हाथापाई हुई थी? आप ठीक हैं ना?",
+    "romanised": "Suna hai kal sadak par thodi haathapaai hui thi? Aap theek hain na?",
+    "englishMeaning": "Heard there was a little scuffle in the street yesterday? Are you alright?",
+    "reviewed": false
+  },
+  "gossip-fought-fought-2": {
+    "hindiScript": "मारपीट से कुछ नहीं होता, दादा, एक कप चाय पी लीजिए।",
+    "romanised": "Maarpeet se kuchh nahin hota, dada, ek cup chai pee lijiye.",
+    "englishMeaning": "Fighting gets you nowhere, brother; have a cup of tea instead.",
+    "reviewed": false
+  },
+  "gossip-fought-fought-3": {
+    "hindiScript": "सब आपके घूँसे की बातें कर रहे हैं, पर ज़रा शांत हो जाइए।",
+    "romanised": "Sab aapke ghoonse ki baatein kar rahe hain, par zara shaant ho jaiye.",
+    "englishMeaning": "Everyone is talking about your punch, but do calm down a little.",
+    "reviewed": false
+  },
+  "gossip-fought-fought-4": {
+    "hindiScript": "उस मोड़ के लड़के अब आपको देखकर रास्ता बदल लेते हैं!",
+    "romanised": "Us mod ke ladke ab aapko dekhkar raasta badal lete hain!",
+    "englishMeaning": "The boys at that corner cross the road when they see you now!",
+    "reviewed": false
+  },
+  "gossip-mission-mission-1": {
+    "hindiScript": "सुना है आपने एक बड़ा काम निपटाया! पूरे मोहल्ले को पता है।",
+    "romanised": "Suna hai aapne ek bada kaam niptaya! Poore mohalle ko pata hai.",
+    "englishMeaning": "Heard you pulled off a big job! The whole neighbourhood knows.",
+    "reviewed": false
+  },
+  "gossip-mission-mission-2": {
+    "hindiScript": "आपके काम की बात सुनकर मेरे बेटे ने कहा, मैं भी ऐसा बनूँगा।",
+    "romanised": "Aapke kaam ki baat sunkar mere bete ne kaha, main bhi aisa banunga.",
+    "englishMeaning": "My son heard about your work and said, I'll be like that too.",
+    "reviewed": false
+  },
+  "gossip-mission-mission-3": {
+    "hindiScript": "काम पूरा हो गया? तो ज़रा दम ले लीजिए, चाय मेरी तरफ़ से।",
+    "romanised": "Kaam poora ho gaya? To zara dam le lijiye, chai meri taraf se.",
+    "englishMeaning": "Finished the job? Then take a breather, the tea is on me.",
+    "reviewed": false
+  },
+  "gossip-mission-mission-4": {
+    "hindiScript": "इस शहर में काम करने वालों की क़दर है, जानते हैं?",
+    "romanised": "Is shehar mein kaam karne waalon ki qadr hai, jaante hain?",
+    "englishMeaning": "This city values people who get things done, you know.",
+    "reviewed": false
+  },
+  "errand-offer-offer-1": {
+    "hindiScript": "भाई, एक छोटा सा काम कर देंगे? अभी, कुछ ख़ास नहीं।",
+    "romanised": "Bhai, ek chhota sa kaam kar denge? Abhi, kuchh khaas nahin.",
+    "englishMeaning": "Brother, could you do me a tiny favour? Right now, it's nothing much.",
+    "reviewed": false
+  },
+  "errand-offer-offer-2": {
+    "hindiScript": "दादा, थोड़ी मदद चाहिए। ज़रा दौड़कर एक काम कर आएँगे?",
+    "romanised": "Dada, thodi madad chahiye. Zara daudkar ek kaam kar aayenge?",
+    "englishMeaning": "Brother, I need a little help. Could you run a quick errand?",
+    "reviewed": false
+  },
+  "errand-offer-offer-3": {
+    "hindiScript": "सुनिए, आप भले आदमी लगते हैं। मेरा एक काम कर देंगे?",
+    "romanised": "Suniye, aap bhale aadmi lagte hain. Mera ek kaam kar denge?",
+    "englishMeaning": "Excuse me, you look like a kind person. Would you do something for me?",
+    "reviewed": false
+  },
+  "errand-done-done-1": {
+    "hindiScript": "वाह! ठीक समय पर कर दिया। बहुत धन्यवाद!",
+    "romanised": "Waah! Theek samay par kar diya. Bahut dhanyavaad!",
+    "englishMeaning": "Wonderful! Done just in time. Thank you so much!",
+    "reviewed": false
+  },
+  "errand-done-done-2": {
+    "hindiScript": "आप न होते तो क्या होता! ये लीजिए, थोड़ी बख़्शीश।",
+    "romanised": "Aap na hote to kya hota! Ye lijiye, thodi bakhshish.",
+    "englishMeaning": "What would I have done without you! Here, a small tip.",
+    "reviewed": false
+  },
+  "errand-done-done-3": {
+    "hindiScript": "भगवान आपका भला करे, भाई। मोहल्ले में ऐसे लोग कम हैं।",
+    "romanised": "Bhagwan aapka bhala kare, bhai. Mohalle mein aise log kam hain.",
+    "englishMeaning": "God bless you, brother. People like you are rare around here.",
+    "reviewed": false
+  },
+  "errand-reminder-reminder-1": {
+    "hindiScript": "भूले तो नहीं? मैं इंतज़ार कर रहा हूँ।",
+    "romanised": "Bhoole to nahin? Main intezaar kar raha hoon.",
+    "englishMeaning": "You haven't forgotten, have you? I'm still waiting.",
+    "reviewed": false
+  },
+  "errand-reminder-reminder-2": {
+    "hindiScript": "ज़रा जल्दी करेंगे? वक़्त निकल रहा है।",
+    "romanised": "Zara jaldi karenge? Waqt nikal raha hai.",
+    "englishMeaning": "Could you hurry a little? Time is running out.",
+    "reviewed": false
+  },
+  "errand-reminder-reminder-3": {
+    "hindiScript": "काम हो जाए तो आकर बता जाइएगा।",
+    "romanised": "Kaam ho jaaye to aakar bata jaiyega.",
+    "englishMeaning": "Come and tell me once it is done.",
+    "reviewed": false
+  },
+  "bond-thakuma-1": {
+    "hindiScript": "तू मेरे घर की रोशनी है, बेटा।",
+    "romanised": "Tu mere ghar ki roshni hai, beta.",
+    "englishMeaning": "You are the light of my house, dear one.",
+    "reviewed": false
+  },
+  "bond-thakuma-2": {
+    "hindiScript": "चिट्ठी लिखना मत भूलना, मैं राह देखती रहती हूँ।",
+    "romanised": "Chitthi likhna mat bhoolna, main raah dekhti rehti hoon.",
+    "englishMeaning": "Don't forget to write; I wait watching the road.",
+    "reviewed": false
+  },
+  "bond-pishi-1": {
+    "hindiScript": "आज तेरे लिए नारियल के लड्डू बनाए हैं।",
+    "romanised": "Aaj tere liye nariyal ke laddoo banaye hain.",
+    "englishMeaning": "I made coconut laddoos for you today.",
+    "reviewed": false
+  },
+  "bond-pishi-2": {
+    "hindiScript": "तू आता है तो घर भर जाता है।",
+    "romanised": "Tu aata hai to ghar bhar jaata hai.",
+    "englishMeaning": "The house feels full when you come.",
+    "reviewed": false
+  },
+  "bond-taxi-dada-1": {
+    "hindiScript": "चल, आज बिना मीटर के घुमा दूँगा।",
+    "romanised": "Chal, aaj bina meter ke ghuma doonga.",
+    "englishMeaning": "Come on, today I'll take you round without the meter.",
+    "reviewed": false
+  },
+  "bond-taxi-dada-2": {
+    "hindiScript": "इस शहर की हर गली मेरी जानी हुई है, तेरे लिए शॉर्टकट है।",
+    "romanised": "Is shehar ki har gali meri jaani hui hai, tere liye shortcut hai.",
+    "englishMeaning": "I know every lane in this city; I have a shortcut for you.",
+    "reviewed": false
+  },
+  "bond-chawala-kaku-1": {
+    "hindiScript": "बैठो, बैठो, आज भाँड़ की चाय मेरी तरफ से।",
+    "romanised": "Baitho, baitho, aaj bhaand ki chai meri taraf se.",
+    "englishMeaning": "Sit, sit, today's chai in a bhaar is on me.",
+    "reviewed": false
+  },
+  "bond-chawala-kaku-2": {
+    "hindiScript": "अदरक-इलायची का गुप्त माप सिर्फ़ तुझे बताऊँगा।",
+    "romanised": "Adrak-elaichi ka gupt maap sirf tujhe bataunga.",
+    "englishMeaning": "I'll tell only you the secret measure of ginger and cardamom.",
+    "reviewed": false
+  },
+  "bond-college-friend-1": {
+    "hindiScript": "कॉलेज का वो अड्डा याद है? तेरे बिना जमता नहीं था।",
+    "romanised": "College ka wo adda yaad hai? Tere bina jamta nahi tha.",
+    "englishMeaning": "Remember the college adda? It was never the same without you.",
+    "reviewed": false
+  },
+  "bond-college-friend-2": {
+    "hindiScript": "चल, एक दिन कॉफ़ी हाउस में पूरा दिन बिताएँ।",
+    "romanised": "Chal, ek din Coffee House mein poora din bitayein.",
+    "englishMeaning": "Come, let's spend a whole day at the Coffee House.",
+    "reviewed": false
+  },
+  "bond-idol-maker-1": {
+    "hindiScript": "मिट्टी का यह हाथ तेरे लिए ज़रा अलग से गढ़ा है।",
+    "romanised": "Mitti ka yeh haath tere liye zara alag se gadha hai.",
+    "englishMeaning": "I shaped this clay hand a little differently, just for you.",
+    "reviewed": false
+  },
+  "bond-idol-maker-2": {
+    "hindiScript": "माँ की आँखें बनाते समय तुझे बुलाऊँगा, वादा रहा।",
+    "romanised": "Maa ki aankhein banate samay tujhe bulaunga, wada raha.",
+    "englishMeaning": "I'll call you when I paint the Mother's eyes, I promise.",
+    "reviewed": false
+  },
+  "bond-bookseller-1": {
+    "hindiScript": "यह पुरानी किताब तेरे लिए अलग रख छोड़ी है।",
+    "romanised": "Yeh purani kitaab tere liye alag rakh chhodi hai.",
+    "englishMeaning": "I've kept this old book aside for you.",
+    "reviewed": false
+  },
+  "bond-bookseller-2": {
+    "hindiScript": "किताब पढ़ने का असली सुख किसी को सुनाने में है। बैठो, सुनो।",
+    "romanised": "Kitaab padhne ka asli sukh kisi ko sunane mein hai. Baitho, suno.",
+    "englishMeaning": "The real joy of reading is telling it to someone. Sit, listen.",
+    "reviewed": false
+  },
+  "bond-bhola-1": {
+    "hindiScript": "गाड़ी जैसे तेल के बिना नहीं चलती, शहर भी दोस्तों के बिना नहीं। तू मेरा दोस्त है।",
+    "romanised": "Gaadi jaise tel ke bina nahi chalti, shehar bhi doston ke bina nahi. Tu mera dost hai.",
+    "englishMeaning": "A car doesn't run without oil, nor a city without friends. You're my friend.",
+    "reviewed": false
+  },
+  "bond-bhola-2": {
+    "hindiScript": "तेरी टैक्सी की आवाज़ मैं दूर से ही पहचान लेता हूँ।",
+    "romanised": "Teri taxi ki awaaz main door se hi pehchaan leta hoon.",
+    "englishMeaning": "I know the sound of your taxi from far away.",
+    "reviewed": false
+  },
+  "bond-munni-didi-1": {
+    "hindiScript": "आ, आज फुचके में ज़्यादा इमली का पानी दूँगी, तेरी पसंद जानती हूँ।",
+    "romanised": "Aa, aaj fuchke mein zyada imli ka paani doongi, teri pasand jaanti hoon.",
+    "englishMeaning": "Come, extra tamarind water in your fuchka today; I know what you like.",
+    "reviewed": false
+  },
+  "bond-munni-didi-2": {
+    "hindiScript": "रात के शहर में तू अकेला नहीं है, याद रखना।",
+    "romanised": "Raat ke shehar mein tu akela nahi hai, yaad rakhna.",
+    "englishMeaning": "You aren't alone in the night city; remember that.",
+    "reviewed": false
+  },
+  "bond-lahiri-babu-1": {
+    "hindiScript": "तुम्हें एक सच बताऊँ, यह घड़ी सचमुच पुरानी है। आज के लिए तो ज़रूर।",
+    "romanised": "Tumhein ek sach bataoon, yeh ghadi sachmuch purani hai. Aaj ke liye to zaroor.",
+    "englishMeaning": "A true word for you: this clock really is old. Today, at least.",
+    "reviewed": false
+  },
+  "bond-lahiri-babu-2": {
+    "hindiScript": "तुम आते हो तो मैं दाम ज़रा कम ही बताता हूँ।",
+    "romanised": "Tum aate ho to main daam zara kam hi bataata hoon.",
+    "englishMeaning": "When you come, I name the price a bit lower.",
+    "reviewed": false
+  },
+  "bond-montu-1": {
+    "hindiScript": "तेरा टिकट मैंने पहले से रख लिया है, लाइन नहीं लगेगी।",
+    "romanised": "Tera ticket maine pehle se rakh liya hai, line nahi lagegi.",
+    "englishMeaning": "I've kept your ticket aside already; no queue for you.",
+    "reviewed": false
+  },
+  "bond-montu-2": {
+    "hindiScript": "तू सही आदमी है, इसलिए तुझसे मैं ईमानदार दाम ही लेता हूँ।",
+    "romanised": "Tu sahi aadmi hai, isliye tujhse main imaandaar daam hi leta hoon.",
+    "englishMeaning": "You're a decent sort, so from you I only ask the honest price.",
+    "reviewed": false
+  },
+  "bond-depot-babu-1": {
+    "hindiScript": "बही में तेरे नाम के आगे मैं हमेशा 'दोस्त' लिख देता हूँ।",
+    "romanised": "Bahi mein tere naam ke aage main hamesha 'dost' likh deta hoon.",
+    "englishMeaning": "In my ledger I always write 'friend' beside your name.",
+    "reviewed": false
+  },
+  "bond-depot-babu-2": {
+    "hindiScript": "ट्राम की आख़िरी घंटी तेरे लिए ज़रा देर से बजाऊँगा।",
+    "romanised": "Tram ki aakhri ghanti tere liye zara der se bajaunga.",
+    "englishMeaning": "I'll ring the last tram bell a little late for you.",
+    "reviewed": false
+  },
+  "bond-daroga-haldar-1": {
+    "hindiScript": "अरे, देर से आया हूँ तो नाराज़ मत होना, चाय पियोगे?",
+    "romanised": "Arre, der se aaya hoon to naraaz mat hona, chai piyoge?",
+    "englishMeaning": "Oh, don't be cross that I'm late; will you have tea?",
+    "reviewed": false
+  },
+  "bond-daroga-haldar-2": {
+    "hindiScript": "तुम जैसे लोग हों तो मेरा काम बहुत आसान हो जाता है।",
+    "romanised": "Tum jaise log hon to mera kaam bahut aasaan ho jaata hai.",
+    "englishMeaning": "With people like you around, my job gets a lot easier.",
+    "reviewed": false
+  },
+  "bond-shyamal-babu-1": {
+    "hindiScript": "सिनेमा की एक सीट तुम्हारे लिए हमेशा ख़ाली रहेगी।",
+    "romanised": "Cinema ki ek seat tumhare liye hamesha khaali rahegi.",
+    "englishMeaning": "A seat at the cinema will always be empty for you.",
+    "reviewed": false
+  },
+  "bond-shyamal-babu-2": {
+    "hindiScript": "पर्दे के पीछे की कहानियाँ तुम्हें ही सुनाने का मन करता है।",
+    "romanised": "Parde ke peeche ki kahaniyan tumhein hi sunane ka man karta hai.",
+    "englishMeaning": "I feel like telling you the stories behind the screen.",
+    "reviewed": false
+  },
+  "bond-tram-conductor-1": {
+    "hindiScript": "तेरे लिए खिड़की वाली सीट मैं पकड़कर रखूँगा।",
+    "romanised": "Tere liye khidki wali seat main pakadkar rakhunga.",
+    "englishMeaning": "I'll hold the window seat for you.",
+    "reviewed": false
+  },
+  "bond-tram-conductor-2": {
+    "hindiScript": "टिकट नहीं चाहिए, तेरी मुस्कान ही किराया है।",
+    "romanised": "Ticket nahi chahiye, teri muskaan hi kiraya hai.",
+    "englishMeaning": "No ticket needed; your smile is the fare.",
+    "reviewed": false
   }
 }

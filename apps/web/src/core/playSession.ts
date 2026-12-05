@@ -167,6 +167,11 @@ export class PlaySession {
         ? {
             heading: this.current.physics.heading(),
             speed: Math.abs(this.current.physics.forwardSpeed()),
+            body: this.current.position,
+            eye: {
+              fwd: this.current.spec.bodyLength * 0.08,
+              up: Math.min(1.8, Math.max(0.7, this.current.spec.half.y + 0.6)),
+            },
           }
         : null,
       this.physics,
