@@ -337,6 +337,13 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     'missions',
     5,
   ),
+  c(
+    'raater-shohor-complete',
+    'রাতের রাজা',
+    'Raater Raja',
+    'রাতের শহর কাহিনি শেষ করো।',
+    'Finish the Raater Shohor (Night City) story.',
+  ),
 ];
 
 export const ACHIEVEMENT_BY_ID: Record<string, AchievementDef> = Object.fromEntries(

@@ -2,11 +2,12 @@
 // Missing keys fall back to English, then to the key itself.
 import { bn } from './bn';
 import { en, type TranslationKey } from './en';
+import { hi } from './hi';
 import { LOADING_TIPS, type LoadingTip } from './loadingTips';
 import { getMissionName, registerMissionName, type MissionName } from './missionNames';
 import { formatNumber, formatRupees, toBengaliNumerals } from './numerals';
 
-export type Language = 'bn' | 'en';
+export type Language = 'bn' | 'en' | 'hi';
 export type { TranslationKey };
 export { LOADING_TIPS, registerMissionName, formatNumber, formatRupees, toBengaliNumerals };
 export type { LoadingTip, MissionName };
@@ -49,11 +50,12 @@ export class I18n {
     this.dicts = {
       en: opts.dictionaries?.en ?? en,
       bn: opts.dictionaries?.bn ?? bn,
+      hi: opts.dictionaries?.hi ?? hi,
     };
     this.lang = opts.defaultLanguage ?? 'en';
     this.numerals = false;
     const saved = this.read(LANGUAGE_KEY);
-    if (saved === 'bn' || saved === 'en') this.lang = saved;
+    if (saved === 'bn' || saved === 'en' || saved === 'hi') this.lang = saved;
     this.numerals = this.read(NUMERALS_KEY) === '1';
   }
 
@@ -62,7 +64,7 @@ export class I18n {
   }
 
   setLanguage(lang: Language): void {
-    if (lang !== 'bn' && lang !== 'en') return;
+    if (lang !== 'bn' && lang !== 'en' && lang !== 'hi') return;
     const changed = lang !== this.lang;
     this.lang = lang;
     this.write(LANGUAGE_KEY, lang);

@@ -123,17 +123,109 @@ const CALLS: ((i: P) => P)[] = [
   ],
 ];
 
+// ---- Hindi tables: same order and length as the Bengali tables above, so ids line up. ----
+type H = readonly [script: string, rom: string];
+const hjoin = (parts: H[]): H => [
+  parts.map((p) => p[0]).join(' '),
+  parts.map((p) => p[1]).join(' '),
+];
+
+const ADDRESS_HI: H[] = [
+  ['दादा', 'dada'],
+  ['दीदी', 'didi'],
+  ['चाचा', 'chacha'],
+  ['भाई', 'bhai'],
+  ['आंटी', 'aunty'],
+  ['दोस्त', 'dost'],
+];
+const GREET_OPEN_HI: H[] = [
+  ['अरे', 'Are'],
+  ['सुनिए', 'Suniye'],
+  ['इधर देखिए', 'Idhar dekhiye'],
+  ['अरे वाह', 'Arre wah'],
+  ['नमस्कार', 'Namaskar'],
+];
+const REMARKS_HI: H[] = [
+  ['आज कितनी गर्मी है!', 'Aaj kitni garmi hai!'],
+  ['लगता है बारिश होगी।', 'Lagta hai barish hogi.'],
+  ['चाय पी ली?', 'Chai pi li?'],
+  ['कहाँ चल दिए?', 'Kahan chal diye?'],
+  ['ट्राम से जाएँगे क्या?', 'Tram se jayenge kya?'],
+  ['भीड़ तो देखिए!', 'Bheed to dekhiye!'],
+  ['शहर आज रौनक में है।', 'Shehar aaj raunak mein hai.'],
+  ['थोड़ी गपशप करेंगे?', 'Thodi gapshap karenge?'],
+  ['रास्ता जानते हैं न?', 'Raasta jaante hain na?'],
+  ['खाना खाया?', 'Khana khaya?'],
+  ['आज हवा बड़ी अच्छी है।', 'Aaj hawa badi acchi hai.'],
+  ['कॉलेज स्ट्रीट की तरफ़ जा रहे हैं?', 'College Street ki taraf ja rahe hain?'],
+  ['एक मिठाई खाएँगे?', 'Ek mithai khayenge?'],
+  ['संभलकर जाइएगा, सड़क पर गाड़ियाँ हैं।', 'Sambhalkar jaiyega, sadak par gaadiyan hain.'],
+  ['पूजा में अब ज़्यादा देर नहीं।', 'Pujo mein ab zyada der nahin.'],
+  ['बाज़ार में हिलसा आ गया है।', 'Bazaar mein hilsa aa gaya hai.'],
+  ['क्रिकेट की खबर सुनी?', 'Cricket ki khabar suni?'],
+  ['आजकल हर चीज़ का दाम बढ़ गया है।', 'Aajkal har cheez ka daam badh gaya hai.'],
+  ['मैदान की हवा खाकर आ रहे हैं?', 'Maidan ki hawa khakar aa rahe hain?'],
+  ['उस मोड़ पर नया फुचकेवाला बैठा है।', 'Us mod par naya phuchkewala baitha hai.'],
+];
+const HORN_OPEN_HI: H[] = [
+  ['अरे अरे', 'Are are'],
+  ['बाप रे', 'Baap re'],
+  ['ए', 'Ae'],
+  ['रुकिए', 'Rukiye'],
+  ['यह क्या तमाशा है', 'Yeh kya tamasha hai'],
+];
+const HORN_REMARK_HI: H[] = [
+  ['हॉर्न बजाने से क्या होगा?', 'Horn bajane se kya hoga?'],
+  ['देखकर चलाइए!', 'Dekhkar chalaiye!'],
+  ['इतनी जल्दी किस बात की?', 'Itni jaldi kis baat ki?'],
+  ['कान के पर्दे फट जाएँगे!', 'Kaan ke parde phat jayenge!'],
+  ['धीरे चलिए!', 'Dheere chaliye!'],
+  ['सड़क क्या आपकी अकेले की है?', 'Sadak kya aapki akele ki hai?'],
+  ['ज़रा सब्र कीजिए!', 'Zara sabr kijiye!'],
+  ['जाम मैंने तो नहीं लगाया!', 'Jam maine to nahin lagaya!'],
+];
+const ITEMS_HI: Record<string, H[]> = {
+  'near-chai-stall': [
+    ['चाय', 'chai'],
+    ['कुल्हड़ की चाय', 'kulhad ki chai'],
+    ['अदरक की चाय', 'adrak ki chai'],
+    ['कड़क काली चाय', 'kadak kaali chai'],
+  ],
+  'near-sweet-shop': [
+    ['रसगुल्ला', 'rasgulla'],
+    ['संदेश', 'sandesh'],
+    ['मिष्टी दोई', 'mishti doi'],
+    ['पंतुआ', 'pantua'],
+  ],
+  'near-phuchka-stall': [
+    ['फुचका', 'phuchka'],
+    ['झालमुड़ी', 'jhalmuri'],
+    ['घुघनी', 'ghugni'],
+    ['आलू काबुली', 'aloo kabli'],
+  ],
+};
+const CALLS_HI: ((i: H) => H)[] = [
+  (i) => [`गरमागरम ${i[0]}! आइए!`, `Garamagaram ${i[1]}! Aaiye!`],
+  (i) => [`बढ़िया ${i[0]} है, दादा!`, `Badhiya ${i[1]} hai, dada!`],
+  (i) => [`${i[0]} खाएँगी दीदी?`, `${i[1]} khayengi didi?`],
+  (i) => [`ताज़ा ${i[0]}, एक बार चखकर देखिए।`, `Taaza ${i[1]}, ek baar chakhkar dekhiye.`],
+  (i) => [`पूरे मोहल्ले में सबसे बढ़िया ${i[0]}!`, `Poore mohalle mein sabse badhiya ${i[1]}!`],
+];
+
 function make(
   prefix: string,
   context: string,
   category: DialogueCategory,
   items: P[],
+  hindi: H[],
 ): DialogueLine[] {
   return items.map((p, i) => ({
     id: `gen-${prefix}-${i}`,
     category,
     bengaliScript: p[0],
     romanised: p[1],
+    hindiScript: hindi[i]![0],
+    hindiRomanised: hindi[i]![1],
     englishMeaning: p[2],
     context: context as DialogueLine['context'],
     reviewed: false,
@@ -145,18 +237,26 @@ export function generateVariants(): DialogueLine[] {
   const greet: P[] = [];
   for (const o of GREET_OPEN)
     for (const a of ADDRESS) for (const r of REMARKS) greet.push(join([o, a, r]));
-  out.push(...make('near', 'player-near-npc', 'pedestrian-chatter', greet));
+  const greetHi: H[] = [];
+  for (const o of GREET_OPEN_HI)
+    for (const a of ADDRESS_HI) for (const r of REMARKS_HI) greetHi.push(hjoin([o, a, r]));
+  out.push(...make('near', 'player-near-npc', 'pedestrian-chatter', greet, greetHi));
 
   const horn: P[] = [];
   for (const o of HORN_OPEN)
     for (const a of ADDRESS) for (const r of HORN_REMARK) horn.push(join([o, a, r]));
+  const hornHi: H[] = [];
+  for (const o of HORN_OPEN_HI)
+    for (const a of ADDRESS_HI) for (const r of HORN_REMARK_HI) hornHi.push(hjoin([o, a, r]));
   for (const ctx of ['horn-honked', 'near-miss', 'traffic-jam'])
-    out.push(...make(ctx, ctx, 'traffic-reaction', horn));
+    out.push(...make(ctx, ctx, 'traffic-reaction', horn, hornHi));
 
   for (const [ctx, items] of Object.entries(ITEMS)) {
     const calls: P[] = [];
     for (const it of items) for (const c of CALLS) calls.push(c(it));
-    out.push(...make(ctx, ctx, 'shopkeeper', calls));
+    const callsHi: H[] = [];
+    for (const it of ITEMS_HI[ctx]!) for (const c of CALLS_HI) callsHi.push(c(it));
+    out.push(...make(ctx, ctx, 'shopkeeper', calls, callsHi));
   }
   return out;
 }

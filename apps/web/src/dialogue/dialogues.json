@@ -2179,5 +2179,215 @@
     "englishMeaning": "First the looks, then the merit.",
     "context": "proverb",
     "reviewed": false
+  },
+  {
+    "id": "chr-bhola-1",
+    "category": "character-chat",
+    "bengaliScript": "ভোলাদা: গাড়ির ইঞ্জিন বোঝে না, অথচ খবর রাখে সবার।",
+    "romanised": "Bhola-da gari'r engine bojhe, tobe khobor rakhe shobar.",
+    "englishMeaning": "Bhola-da understands engines, and everybody's business too.",
+    "context": "chat-bhola",
+    "speaker": "bhola",
+    "reviewed": false
+  },
+  {
+    "id": "chr-bhola-2",
+    "category": "character-chat",
+    "bengaliScript": "রুদ্র, আজ রাতে ট্যাক্সিতে তেল ভরে নিস।",
+    "romanised": "Rudra, aaj rate taxite tel bhore nis.",
+    "englishMeaning": "Rudra, fill up the taxi tonight.",
+    "context": "chat-bhola",
+    "speaker": "bhola",
+    "reviewed": false
+  },
+  {
+    "id": "chr-bhola-3",
+    "category": "character-chat",
+    "bengaliScript": "কলকাতার রাত জাগে, বুঝলি? আর রাস্তাও।",
+    "romanised": "Kolkatar raat jage, bujhli? Ar rastao.",
+    "englishMeaning": "Kolkata stays up at night, you know? So do its roads.",
+    "context": "chat-bhola",
+    "speaker": "bhola",
+    "reviewed": false
+  },
+  {
+    "id": "chr-munni-didi-1",
+    "category": "character-chat",
+    "bengaliScript": "গরম ঘুগনি খাবে? সঙ্গে একটু খবরও পাবে।",
+    "romanised": "Gorom ghugni khabe? Songge ektu khobor-o pabe.",
+    "englishMeaning": "Hot ghugni? You get a little news with it.",
+    "context": "chat-munni-didi",
+    "speaker": "munni-didi",
+    "reviewed": false
+  },
+  {
+    "id": "chr-munni-didi-2",
+    "category": "character-chat",
+    "bengaliScript": "এই রাস্তার সব কথা আমার কানে আসে, ভাই।",
+    "romanised": "Ei rastar shob kotha amar kane ashe, bhai.",
+    "englishMeaning": "Every word spoken on this street reaches my ears, brother.",
+    "context": "chat-munni-didi",
+    "speaker": "munni-didi",
+    "reviewed": false
+  },
+  {
+    "id": "chr-munni-didi-3",
+    "category": "character-chat",
+    "bengaliScript": "পোস্টার ছাপে যে, সে চুপচাপ গলিতে বসে।",
+    "romanised": "Poster chhape je, she chupchap golite bose.",
+    "englishMeaning": "The one who prints posters sits quietly in a lane.",
+    "context": "chat-munni-didi",
+    "speaker": "munni-didi",
+    "reviewed": false
+  },
+  {
+    "id": "chr-lahiri-babu-1",
+    "category": "character-chat",
+    "bengaliScript": "এ হুঁকো নবাবের আমলের, বিশ্বাস করুন!",
+    "romanised": "E huqo nobaber amoler, bishwash korun!",
+    "englishMeaning": "This hookah is from the nawab's time, believe me!",
+    "context": "chat-lahiri-babu",
+    "speaker": "lahiri-babu",
+    "reviewed": false
+  },
+  {
+    "id": "chr-lahiri-babu-2",
+    "category": "character-chat",
+    "bengaliScript": "পুরনো জিনিসের দাম আছে, তবে নতুন পুরনোরও আছে।",
+    "romanised": "Purono jinisher dam achhe, tobe notun purono-ro achhe.",
+    "englishMeaning": "Old things have value, and so do new old things.",
+    "context": "chat-lahiri-babu",
+    "speaker": "lahiri-babu",
+    "reviewed": false
+  },
+  {
+    "id": "chr-lahiri-babu-3",
+    "category": "character-chat",
+    "bengaliScript": "দর কমানোর কথা বলবেন না, লোকসান হবে!",
+    "romanised": "Dor komanor kotha bolben na, loksan hobe!",
+    "englishMeaning": "Do not talk of lowering the price, I will make a loss!",
+    "context": "chat-lahiri-babu",
+    "speaker": "lahiri-babu",
+    "reviewed": false
+  },
+  {
+    "id": "chr-montu-1",
+    "category": "character-chat",
+    "bengaliScript": "দাদা, বিশেষ পাস লাগবে? একদম আসল দেখতে!",
+    "romanised": "Dada, bishesh pass lagbe? Ekdom asol dekhte!",
+    "englishMeaning": "Brother, need a special pass? Looks completely genuine!",
+    "context": "chat-montu",
+    "speaker": "montu",
+    "reviewed": false
+  },
+  {
+    "id": "chr-montu-2",
+    "category": "character-chat",
+    "bengaliScript": "লাইন ছাড়াই ঢুকবেন, শুধু আমার কথা শুনুন।",
+    "romanised": "Line chharai dhukben, shudhu amar kotha shunun.",
+    "englishMeaning": "You will get in without the queue, just listen to me.",
+    "context": "chat-montu",
+    "speaker": "montu",
+    "reviewed": false
+  },
+  {
+    "id": "chr-montu-3",
+    "category": "character-chat",
+    "bengaliScript": "আমি কিছু জানি না, আমি শুধু হাসি।",
+    "romanised": "Ami kichhu jani na, ami shudhu hashi.",
+    "englishMeaning": "I know nothing, I only smile.",
+    "context": "chat-montu",
+    "speaker": "montu",
+    "reviewed": false
+  },
+  {
+    "id": "chr-depot-babu-1",
+    "category": "character-chat",
+    "bengaliScript": "ডিপোর খাতা আমার প্রাণ, ভাই। ছুঁয়ো না।",
+    "romanised": "Dipor khata amar pran, bhai. Chhuyo na.",
+    "englishMeaning": "The depot ledgers are my life, brother. Do not touch.",
+    "context": "chat-depot-babu",
+    "speaker": "depot-babu",
+    "reviewed": false
+  },
+  {
+    "id": "chr-depot-babu-2",
+    "category": "character-chat",
+    "bengaliScript": "ট্রাম দেরি করে, কিন্তু হিসেব কখনও ভুল হয় না।",
+    "romanised": "Tram deri kore, kintu hishab kokhono bhul hoy na.",
+    "englishMeaning": "Trams run late, but the accounts are never wrong.",
+    "context": "chat-depot-babu",
+    "speaker": "depot-babu",
+    "reviewed": false
+  },
+  {
+    "id": "chr-depot-babu-3",
+    "category": "character-chat",
+    "bengaliScript": "রাতের পাহারাদার চা খেতে গেলে ডিপো ঘুমোয়।",
+    "romanised": "Rater paharadar cha khete gele dipo ghumoy.",
+    "englishMeaning": "When the night watchman goes for tea, the depot sleeps.",
+    "context": "chat-depot-babu",
+    "speaker": "depot-babu",
+    "reviewed": false
+  },
+  {
+    "id": "chr-daroga-haldar-1",
+    "category": "character-chat",
+    "bengaliScript": "আমি সবসময় এক পা পিছনে, কিন্তু আমি পৌঁছই।",
+    "romanised": "Ami shobshomoy ek pa pichone, kintu ami pouchhoi.",
+    "englishMeaning": "I am always one step behind, but I do arrive.",
+    "context": "chat-daroga-haldar",
+    "speaker": "daroga-haldar",
+    "reviewed": false
+  },
+  {
+    "id": "chr-daroga-haldar-2",
+    "category": "character-chat",
+    "bengaliScript": "খাতাগুলো ঠিকঠাক আছে তো? সরকারি জিনিস!",
+    "romanised": "Khatagulo thikthak achhe to? Sorkari jinish!",
+    "englishMeaning": "The ledgers are all in order? Official property!",
+    "context": "chat-daroga-haldar",
+    "speaker": "daroga-haldar",
+    "reviewed": false
+  },
+  {
+    "id": "chr-daroga-haldar-3",
+    "category": "character-chat",
+    "bengaliScript": "চা দেবে? ডিউটির মধ্যে একটু চা চলে।",
+    "romanised": "Cha debe? Duty'r moddhye ektu cha chole.",
+    "englishMeaning": "Some tea? A little tea is allowed on duty.",
+    "context": "chat-daroga-haldar",
+    "speaker": "daroga-haldar",
+    "reviewed": false
+  },
+  {
+    "id": "chr-shyamal-babu-1",
+    "category": "character-chat",
+    "bengaliScript": "সিনেমা ভালোবাসি বলেই তো পাস ছাপাই।",
+    "romanised": "Cinema bhalobashi bolei to pass chhapai.",
+    "englishMeaning": "It is because I love cinema that I print the passes.",
+    "context": "chat-shyamal-babu",
+    "speaker": "shyamal-babu",
+    "reviewed": false
+  },
+  {
+    "id": "chr-shyamal-babu-2",
+    "category": "character-chat",
+    "bengaliScript": "আমার হলে ভিড় হয়, এটাই তো সাফল্য।",
+    "romanised": "Amar hole bhir hoy, etai to shafollo.",
+    "englishMeaning": "My hall is crowded, that is success.",
+    "context": "chat-shyamal-babu",
+    "speaker": "shyamal-babu",
+    "reviewed": false
+  },
+  {
+    "id": "chr-shyamal-babu-3",
+    "category": "character-chat",
+    "bengaliScript": "সূর্য উঠলে সব হিসেব মিটে যায়, জানেন?",
+    "romanised": "Surjo uthle shob hishab mite jay, janen?",
+    "englishMeaning": "When the sun rises, all accounts get settled, you know?",
+    "context": "chat-shyamal-babu",
+    "speaker": "shyamal-babu",
+    "reviewed": false
   }
 ]

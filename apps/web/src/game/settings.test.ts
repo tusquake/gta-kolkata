@@ -59,3 +59,21 @@ describe('SettingsStore', () => {
     expect(s.get().volumes.effects).toBe(DEFAULT_SETTINGS.volumes.effects);
   });
 });
+
+describe('conversation language setting', () => {
+  it('defaults to Bengali and rejects invalid values', () => {
+    expect(DEFAULT_SETTINGS.conversationLanguage).toBe('bn');
+    expect(validateSettings({ conversationLanguage: 'fr' }).conversationLanguage).toBe('bn');
+    expect(validateSettings({ conversationLanguage: 'hi' }).conversationLanguage).toBe('hi');
+  });
+  it('accepts hi as UI language', () => {
+    expect(validateSettings({ language: 'hi' }).language).toBe('hi');
+  });
+  it('persists across stores', () => {
+    const m = memory();
+    new SettingsStore(m).update({ conversationLanguage: 'hi', language: 'hi' });
+    const s = new SettingsStore(m).get();
+    expect(s.conversationLanguage).toBe('hi');
+    expect(s.language).toBe('hi');
+  });
+});

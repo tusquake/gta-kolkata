@@ -1,6 +1,7 @@
 import type { Settings, SettingsStore } from '../game/settings';
 import './settingsPanel.css';
 import { BENGALI_FONT } from './fonts';
+import { CHEATS } from '../game/cheats';
 
 const SEASON_OPTIONS: [string, string][] = [
   ['auto', 'Follow the calendar'],
@@ -63,9 +64,21 @@ export class SettingsPanel {
           [
             ['en', 'English'],
             ['bn', 'বাংলা'],
+            ['hi', 'हिन्दी'],
           ],
           s.language,
           (v) => this.store.update({ language: v as Settings['language'] }),
+        ),
+      ),
+      row(
+        'কথোপকথনের ভাষা · बातचीत की भाषा · Conversation language',
+        select(
+          [
+            ['bn', 'বাংলা Bengali'],
+            ['hi', 'हिन्दी Hindi'],
+          ],
+          s.conversationLanguage,
+          (v) => this.store.update({ conversationLanguage: v as Settings['conversationLanguage'] }),
         ),
       ),
       row(
@@ -137,6 +150,8 @@ export class SettingsPanel {
     );
     card.append(row('গ্রাফিক্স মান · Quality', q));
 
+    card.append(cheatsHelp());
+
     const close = document.createElement('button');
     close.className = 'close';
     close.textContent = 'ঠিক আছে · Done';
@@ -196,4 +211,31 @@ function range(
   el.value = String(value);
   el.addEventListener('input', () => on(Number(el.value)));
   return el;
+}
+
+/** Collapsible list of the typed cheat codes. */
+function cheatsHelp(): HTMLElement {
+  const d = document.createElement('details');
+  d.style.cssText = 'margin:8px 0;font-size:13px';
+  const sum = document.createElement('summary');
+  sum.textContent = 'চিট কোড · Cheats (for fun; may disable achievements)';
+  sum.style.cursor = 'pointer';
+  d.append(sum);
+  const note = document.createElement('div');
+  note.textContent =
+    'Press ` (backtick) while playing, then type a code within 12 seconds. Letters only.';
+  note.style.cssText = 'opacity:.75;margin:4px 0';
+  d.append(note);
+  for (const c of CHEATS) {
+    const r = document.createElement('div');
+    r.style.cssText = 'display:flex;gap:8px;margin:2px 0';
+    const code = document.createElement('code');
+    code.textContent = c.code;
+    code.style.cssText = 'min-width:110px;color:#ffd36b';
+    const text = document.createElement('span');
+    text.textContent = c.english;
+    r.append(code, text);
+    d.append(r);
+  }
+  return d;
 }

@@ -257,8 +257,16 @@ export class AudioEngine {
 
   /** Speaks a dialogue line (native Bengali voice if installed, else a murmur), by distance. */
   speak(
-    line: { id: string; bengaliScript: string; romanised: string; speaker?: string },
+    line: {
+      id: string;
+      bengaliScript: string;
+      romanised: string;
+      hindiScript?: string;
+      hindiRomanised?: string;
+      speaker?: string;
+    },
     distance: number,
+    lang: 'bn' | 'hi' = 'bn',
   ): void {
     const ctx = this.ctx;
     if (!ctx || ctx.state !== 'running' || this.mixer.muted) return;
@@ -266,11 +274,13 @@ export class AudioEngine {
     if (vol <= 0.02) return;
     if (ctx.currentTime < this.voiceBusyUntil && distance > 6) return; // don't talk over a close voice
     const profile = voiceFor(line.speaker, line.id);
-    if (speakNative(line.bengaliScript, profile, vol)) {
+    const hindi = lang === 'hi' && !!line.hindiScript && !!line.hindiRomanised;
+    const script = hindi ? line.hindiScript! : line.bengaliScript;
+    if (speakNative(script, profile, vol, hindi ? 'hi' : 'bn')) {
       this.voiceBusyUntil = ctx.currentTime + 3.5;
       return;
     }
-    const plan = planSyllables(line.romanised, profile);
+    const plan = planSyllables(hindi ? line.hindiRomanised! : line.romanised, profile);
     const len = playMurmur(ctx, this.mixer.bus('voice'), plan, profile, vol);
     this.voiceBusyUntil = ctx.currentTime + len;
   }

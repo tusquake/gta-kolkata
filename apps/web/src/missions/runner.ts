@@ -46,6 +46,10 @@ export interface MissionDef {
   failEvents?: string[];
   /** Story missions form the main storyline (chapter id from the story data). */
   chapter?: string;
+  /** Second storyline ("Raater Shohor"): arc id, chapter id within the arc, and who you play. */
+  arc?: string;
+  arcChapter?: string;
+  protagonist?: string;
   start: { x: number; z: number };
   reward: number;
   timeLimit?: number;

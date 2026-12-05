@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bn } from './bn';
 import { en } from './en';
+import { hi } from './hi';
 import { I18n, LOADING_TIPS, type I18nStorage } from './index';
 import { formatNumber, formatRupees, fromBengaliNumerals, toBengaliNumerals } from './numerals';
 
@@ -136,5 +137,27 @@ describe('numerals', () => {
     expect(formatNumber(100000)).toBe('1,00,000');
     expect(formatNumber(-12345)).toBe('-12,345');
     expect(formatRupees(450, true)).toBe('₹ ৪৫০');
+  });
+});
+
+describe('Hindi dictionary', () => {
+  it('only uses keys that exist in en, with matching placeholders and Devanagari text', () => {
+    const ph = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+    for (const [k, v] of Object.entries(hi)) {
+      expect(k in en, k).toBe(true);
+      expect(v.trim(), k).not.toBe('');
+      expect(ph(v), k).toBe(ph((en as Record<string, string>)[k]!));
+    }
+    expect(Object.keys(hi).length).toBeGreaterThan(100);
+  });
+  it('switches to Hindi and falls back to English for missing keys', () => {
+    const i = new I18n({
+      storage: null,
+      dictionaries: { en: { a: 'A', b: 'B' }, hi: { a: 'अ' } },
+    });
+    i.setLanguage('hi');
+    expect(i.language).toBe('hi');
+    expect(i.t('a')).toBe('अ');
+    expect(i.t('b')).toBe('B');
   });
 });

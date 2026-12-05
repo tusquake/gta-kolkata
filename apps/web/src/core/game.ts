@@ -7,6 +7,9 @@ import { GuideHud } from '../ui/guideHud';
 import { StoryNpcs, type StoryNpc } from '../story/storyNpcs';
 import { GaragePanel } from '../ui/garagePanel';
 import { PhotoMode } from '../ui/photoMode';
+import { Extras } from '../game/extras';
+import { TRAM_LINE_Z, TRAM_STOPS } from '../npc/tram';
+import { FOOT_OFFSET } from '../characters/player';
 import { Garage, paintCost, factoryStyle } from '../vehicles/garage';
 import { applyStyle } from '../vehicles/style';
 import { parseStyle, type VehicleStyle } from '../vehicles/vehicleStyle';
@@ -16,6 +19,7 @@ import { MetroWorld } from '../metro/metroWorld';
 import { METRO_STATIONS, stationById, type MetroStation } from '../metro/metroData';
 import { Ride, routeBetween } from '../metro/metroRide';
 import { MetroPanel } from '../ui/metroPanel';
+import { CombatHub } from '../combat/combatHub';
 import { ChaosMeter } from '../game/chaos';
 import { ChaseTarget } from '../game/chaseTarget';
 import { DialogueDirector } from '../game/dialogueDirector';
@@ -27,7 +31,14 @@ import { LetterPanel } from '../story/lettersPanel';
 import { Discovery } from '../game/discovery';
 import { CultureHub } from '../game/cultureHub';
 import { SettingsStore, type Settings } from '../game/settings';
+import type { Lang } from '../culture/types';
 import { SettingsPanel } from '../ui/settingsPanel';
+import { MissionLogPanel } from '../ui/missionLogPanel';
+import { StoryHud } from '../ui/storyHud';
+import type { Look } from '../characters/characterModel';
+import { ProtagonistState, protagonistById, type ProtagonistId } from '../story/protagonists';
+import { NIGHT_ACHIEVEMENT_ID, NIGHT_FINALE_ID, currentNightChapter } from '../story/nightCity';
+import { trackedWaypoint } from '../story/missionLog';
 import { setBengaliNumerals, setLanguage } from '../i18n';
 import { FestivalSchedule } from '../culture/calendar/festivals';
 import { ALL_SITES, landmarkName } from '../world/landmarkSites';
@@ -108,6 +119,8 @@ export class Game {
   lights!: TrafficLights;
   chaos = new ChaosMeter();
   police!: PoliceChase;
+  /** Health, melee, wanted stars, busted/wasted (combat/combatHub.ts documents its API). */
+  combat!: CombatHub;
   chaseTarget = new ChaseTarget();
   missions!: MissionRunner;
   markers!: MissionMarkers;
@@ -157,11 +170,22 @@ export class Game {
   private vehicleStyles: Record<string, VehicleStyle> = loadStyles();
   private conchDay = -1;
   private pendingShot = false;
+  /** Fun extras: cheat codes, postcards, Puja night, daily challenge (game/extras.ts). */
+  extras!: Extras;
+  /** Mirrors the LEGENDARY cheat (the combat system holds the real flag: combat.godMode). */
+  godMode = false;
+  /** Set by the SLOWMO cheat (1 = normal). */
+  private timeScale = 1;
   private miniGameActive = false;
   private prevMode: 'onFoot' | 'driving' | 'riding' = 'onFoot';
   private lastDock = '';
   settings!: SettingsStore;
   settingsPanel!: SettingsPanel;
+  missionLog!: MissionLogPanel;
+  protagonists = new ProtagonistState();
+  private storyHud = new StoryHud();
+  private trackedMission: string | null = null;
+  private baseLook: Partial<Look> | null = null;
   culture!: CultureHub;
   /** Calm mode: quieter ambience, no sudden stingers. */
   calm = false;
@@ -233,12 +257,15 @@ export class Game {
         spend: (n) => (this.money >= n ? ((this.money -= n), true) : false),
       },
       (title, sub, kind) => this.hud.toast(title, sub, kind, 2600),
-      this.settings.get().language,
+      cultureLang(this.settings.get().language),
       (item) => {
         const hex = item.colors?.primary;
         if (hex) this.session.player.model.recolor(parseInt(hex.replace('#', ''), 16));
       },
-      (foodId) => this.missions.fire(`ate:${foodId}`),
+      (foodId) => {
+        this.missions.fire(`ate:${foodId}`);
+        this.combat?.onAte();
+      },
     );
     const festivalList = new FestivalSchedule().festivals.map((f) => ({
       id: f.id,
@@ -258,7 +285,7 @@ export class Game {
     this.letters = new Letters();
     this.letterPanel = new LetterPanel(this.letters);
     this.setupGuide();
-    this.dialogue.onSpeak = (line, dist) => this.audio.speak(line, dist);
+    this.dialogue.onSpeak = (line, dist, lang) => this.audio.speak(line, dist, lang);
     this.dialogue.onLine = (line) => {
       if (this.phrasebook.hear(line.id) && this.phrasePanel.isOpen) this.phrasePanel.refresh();
     };
@@ -266,6 +293,7 @@ export class Game {
     await this.spawnVehicles();
     this.spawnNpcs();
     this.setupMissions();
+    this.setupMissionLog();
     this.ambient = new AmbientLife(this.world.landmarks.stalls);
     this.game.scene.add(this.ambient.group);
     this.storyNpcs = new StoryNpcs();
@@ -292,13 +320,34 @@ export class Game {
       onEnd: (result) => this.onPoliceEnd(result),
     });
     this.game.scene.add(this.police.group, this.chaseTarget.group, this.markers.group);
+    this.combat = new CombatHub({
+      session: this.session,
+      input: this.input,
+      physics: this.physics,
+      pedestrians: this.pedestrians,
+      stamina: this.culture.food.stamina,
+      police: this.police,
+      routes: this.routes,
+      getMoney: () => this.money,
+      addMoney: (d) => (this.money = Math.max(0, this.money + d)),
+      notify: (t, sub, kind) => this.hud.toast(t, sub, kind, 3200),
+      missions: this.missions,
+      hour: () => this.world.clock.hour,
+      sacred: () => !!this.sacredHere,
+      addChaos: (a) => {
+        if (!this.sacredHere) this.chaos.add(a);
+      },
+      onRespawn: () => this.chaos.reset(),
+    });
+    this.game.scene.add(this.combat.group);
     this.minimap = new Minimap();
     this.metroWorld = new MetroWorld(this.world.landmarks.glow);
     this.game.scene.add(this.metroWorld.group);
     this.physics.setChunkBoxes('metro', this.metroWorld.boxes);
     this.metroPanel = new MetroPanel();
-    this.onChaos = (amount) => {
+    this.onChaos = (amount, reason) => {
       if (!this.sacredHere) this.chaos.add(amount); // no mayhem near places of worship
+      this.combat.onChaos(amount, reason); // crimes -> wanted stars (also ignores sacred sites)
     };
 
     this.menu = new Menu(this.canvas, {
@@ -320,6 +369,7 @@ export class Game {
       this.game.resize();
       this.postfx.resize();
     });
+    this.setupExtras();
     if (import.meta.env.DEV) Object.assign(window, { __gtak: this });
 
     if (this.letters.unlock('arrival')) {
@@ -503,13 +553,16 @@ export class Game {
         this.hud.toast(def.title, def.blurb, 'info', 4200);
         this.audio.chime(true);
         this.dialogue.say('mission-start');
+        this.onStoryMissionStart(def);
         this.refreshStoryNpcs();
         if (def.id === 'taxi-delivery') this.dialogue.say('taxi-fare-offer');
         if (def.setHour !== undefined) this.world.clock.set(def.setHour);
         if (def.id === 'durga-puja-night') this.world.weather.setMode('clear');
       },
-      onStepDone: (def, step) => {
+      onStepDone: (def, step, index) => {
         this.audio.chime(true);
+        // Raater Shohor tails: the runaway auto runs while a chase step is next.
+        if (def.protagonist && def.steps[index + 1]?.kind === 'chase') this.chaseTarget.start();
         if (step.id === 'board') this.dialogue.say('ride-start');
         if (def.id === 'runaway-auto' && step.id === 'go') this.chaseTarget.start();
         if (step.id.startsWith('drop')) this.dialogue.say('ride-end');
@@ -524,6 +577,7 @@ export class Game {
           this.hud.toast('ঠাকুমার নতুন চিঠি', 'A new letter from Thakuma (press L)', 'good', 4200);
         }
         this.refreshStoryNpcs();
+        this.onStoryMissionDone(def);
         if (def.id === 'taxi-delivery') this.culture.achievements.increment('taxi', 1);
         const spare =
           def.timeLimit !== undefined ? Math.max(0, def.timeLimit - this.missions.elapsed) : 0;
@@ -551,6 +605,92 @@ export class Game {
       return s === 'active' || s === 'available' || s === 'failed';
     });
     this.storyNpcs.setChapter(current?.id ?? null);
+    this.storyNpcs.setNightChapter(currentNightChapter((id) => m.status(id)));
+  }
+
+  // ---- mission log, tracking and the two protagonists (Raater Shohor) ---------------------
+
+  private setupMissionLog(): void {
+    this.missionLog = new MissionLogPanel({
+      defs: () => MISSIONS,
+      source: { status: (id) => this.missions.status(id) },
+      tracked: () => this.trackedMission,
+      onTrack: (id) => this.trackMission(id),
+      protagonist: () => this.protagonists.active,
+      missionActive: () => !!this.missions.active,
+      arcUnlocked: () => this.missions.unlocked(MISSIONS.find((d) => d.arc)?.id ?? ''),
+      onSwitch: (id) => this.switchProtagonist(id),
+    });
+    this.missionLog.attachToMenu();
+  }
+
+  /** Sets (or clears) the tracked mission shown on the minimap, guide arrow and top HUD. */
+  trackMission(id: string | null): void {
+    this.trackedMission = id && MISSIONS.some((d) => d.id === id) ? id : null;
+    if (!this.trackedMission) this.storyHud.setTracking(null);
+  }
+
+  private dressAs(id: ProtagonistId): void {
+    const p = protagonistById(id);
+    if (!p) return;
+    const model = this.session.player.model;
+    this.baseLook ??= { ...model.look };
+    model.applyLook(p.look);
+    this.storyHud.setProtagonist(p);
+  }
+
+  /** Manual switch from the log: new look and teleport to their home, between missions only. */
+  private switchProtagonist(id: ProtagonistId): string {
+    const r = this.protagonists.switchTo(id, !!this.missions.active);
+    if (!r.ok || !r.protagonist || !r.teleportTo) return r.reason ?? '';
+    this.dressAs(id);
+    const t = r.teleportTo;
+    this.session.forceOnFoot({ x: t.x, y: groundHeightAt(t.x, t.z) + 0.6, z: t.z });
+    this.hud.toast(r.protagonist.bengali, `Now playing as ${r.protagonist.english}`, 'info', 2600);
+    return `Now playing as ${r.protagonist.romanised}`;
+  }
+
+  private onStoryMissionStart(def: (typeof MISSIONS)[number]): void {
+    const p = this.protagonists.syncToMission(def);
+    if (p) {
+      this.dressAs(p.id);
+      this.hud.toast(p.bengali, `You are ${p.english}`, 'info', 2600);
+    }
+    this.missionLog.refresh();
+  }
+
+  private onStoryMissionDone(def: (typeof MISSIONS)[number]): void {
+    if (this.trackedMission === def.id) this.trackMission(null);
+    if (def.id === NIGHT_FINALE_ID && this.culture.achievements.unlock(NIGHT_ACHIEVEMENT_ID)) {
+      this.hud.toast('রাতের শহর', 'Title earned: Raater Raja (Night City)', 'good', 5000);
+    }
+    this.missionLog.refresh();
+  }
+
+  /** Where the tracked mission points (current objective while it runs, else its start). */
+  private trackedPoint(from: { x: number; z: number }): { x: number; z: number } | null {
+    const def = MISSIONS.find((d) => d.id === this.trackedMission);
+    if (!def) return null;
+    return trackedWaypoint(
+      def,
+      {
+        def: this.missions.active,
+        step: this.missions.step,
+        remaining: this.missions.remainingPoints(),
+      },
+      from,
+    );
+  }
+
+  private updateTracking(focus: THREE.Vector3): void {
+    const def = MISSIONS.find((d) => d.id === this.trackedMission);
+    const pt = def && !this.menu.isOpen ? this.trackedPoint(focus) : null;
+    if (!def || !pt) return this.storyHud.setTracking(null);
+    this.storyHud.setTracking({
+      title: def.title.replace(/ \(.*\)$/, ''),
+      distance: Math.hypot(pt.x - focus.x, pt.z - focus.z),
+      angle: bearingOnScreen(focus, pt, this.session.camera.yaw),
+    });
   }
 
   /** Runs a mini-game overlay (loaded on demand); the world is paused while it is open. */
@@ -650,6 +790,106 @@ export class Game {
     };
   }
 
+  /** Builds the cheat/postcard/Puja-night/daily glue and hooks the mission event stream. */
+  private setupExtras(): void {
+    const w = this.world;
+    this.extras = new Extras({
+      scene: this.game.scene,
+      toast: (bn, en, kind, ms) => this.hud.toast(bn, en, kind, ms),
+      chime: (good) => this.audio.chime(good),
+      bell: () => this.audio.stinger('bell'),
+      hour: () => w.clock.hour,
+      position: () => this.session.focus,
+      blocked: () => this.menu.isOpen || this.menu.suppressAutoShow || this.miniGameActive,
+      photoActive: () => this.photo.isActive,
+      guideVisible: () => this.guideHud.visible,
+      setCrowd: (on) => this.pedestrians.setActive(QUALITY[this.quality].pedestrians + (on ? 60 : 0)),
+      applyBoost: (dt) => this.applyCheatBoost(dt),
+      inject: (code) => this.input.inject(code),
+      consume: (code) => this.input.consume(code),
+      storage: (() => {
+        try {
+          return window.localStorage;
+        } catch {
+          return null;
+        }
+      })(),
+      addMoney: (n) => (this.money += n),
+      heal: () => {
+        this.culture.food.stamina.set(this.culture.food.stamina.max);
+        this.combat.heal(this.combat.maxHealth);
+      },
+      setHour: (h) => w.clock.set(h),
+      setWeather: (m) => w.weather.setMode(m),
+      isMonsoon: () => w.weather.mode === 'monsoon',
+      spawnVehicle: (id) => this.cheatSpawnVehicle(id),
+      teleportToTramStop: () => this.cheatTramStop(),
+      clearWanted: () => {
+        this.chaos.reset();
+        this.police.stop();
+        this.combat.clearWanted();
+      },
+      setGodMode: (on) => {
+        this.godMode = on;
+        this.combat.godMode = on;
+      },
+      setSuperJump: (on) => (this.session.player.jumpScale = on ? 2.4 : 1),
+      setTimeScale: (s) => (this.timeScale = s),
+      setKiteFestival: () => {
+        this.culture.calendar.setFestival('vishwakarma-puja');
+        return true;
+      },
+    });
+    // Daily challenge and cheats listen to the same event strings the missions use.
+    const fire = this.missions.fire.bind(this.missions);
+    this.missions.fire = (ev: string) => {
+      this.extras.onGameEvent(ev);
+      fire(ev);
+    };
+  }
+
+  /** Parks a vehicle (spec id) a few metres in front of the player. */
+  private cheatSpawnVehicle(specId: string): void {
+    const spec = ALL_SPECS[specId];
+    if (!spec) return;
+    const f = this.session.focus;
+    const yaw = this.session.camera.yaw;
+    const x = f.x - Math.sin(yaw) * 6;
+    const z = f.z - Math.cos(yaw) * 6;
+    const ground = Math.max(0, f.y - FOOT_OFFSET);
+    const v = createVehicle(
+      this.physics.world,
+      spec,
+      { x, y: ground - groundOffset(spec) + 0.1, z },
+      yaw + Math.PI,
+    );
+    const saved = this.vehicleStyles[spec.id];
+    if (saved) applyStyle(v.root, spec, saved);
+    this.game.scene.add(v.root);
+    this.vehicles.push(v);
+    this.trimVehicles();
+  }
+
+  /** Moves the player to the tram stop nearest to them. */
+  private cheatTramStop(): void {
+    const f = this.session.focus;
+    const x = TRAM_STOPS.reduce((b, s) => (Math.abs(s - f.x) < Math.abs(b - f.x) ? s : b), TRAM_STOPS[0]!);
+    this.session.forceOnFoot({ x, y: 1.2, z: TRAM_LINE_Z + 6.4 });
+    this.world.preload(new THREE.Vector3(x, 0, TRAM_LINE_Z));
+  }
+
+  /** FLYCAR: pushes the vehicle you drive forward (capped at about 140 km/h). */
+  private applyCheatBoost(dt: number): void {
+    const car = this.session.mode === 'driving' ? this.session.current : null;
+    if (!car) return;
+    const h = car.physics.heading();
+    const body = car.physics.body;
+    const v = body.linvel();
+    if (Math.hypot(v.x, v.z) > 39) return;
+    const k = 22 * dt;
+    body.setLinvel({ x: v.x + Math.sin(h) * k, y: v.y, z: v.z + Math.cos(h) * k }, true);
+  }
+
   private toggleGuide(): void {
     this.guide.setHidden(!this.guide.hidden);
     if (this.guide.hidden) this.guideHud.hide();
@@ -698,6 +938,8 @@ export class Game {
         return nearest(this.pandalTracker.unvisited());
       case 'mission':
         return nearest(MISSIONS.map((d) => ({ x: d.start.x, z: d.start.z })));
+      case 'tracked':
+        return this.trackedPoint(from);
       default:
         return null;
     }
@@ -811,6 +1053,7 @@ export class Game {
     cam.getWorldDirection(look);
     const flat = new THREE.Vector3(look.x, 0, look.z).normalize();
     let found = 0;
+    let framed: { bengali: string; english: string } | null = null;
     for (const s of ALL_SITES) {
       const to = new THREE.Vector3(s.x - cam.position.x, 0, s.z - cam.position.z);
       const d = to.length();
@@ -819,9 +1062,14 @@ export class Game {
         this.missions.fire(`photo:${s.id}`);
         this.culture.codex.unlock(s.id);
         const n = landmarkName(s.id);
+        framed ??= n;
         this.hud.toast('📷 ' + n.bengali, `${n.english} · photo saved`, 'good', 2200);
         found++;
       }
+    }
+    if (url) {
+      const f = this.session.focus;
+      this.extras.afterPhoto(this.photo.lastFrame, { landmark: framed, x: f.x, z: f.z });
     }
     if (found) this.culture.achievements.increment('photos', found);
     else
@@ -969,7 +1217,8 @@ export class Game {
   private applySettings(s: Settings): void {
     setLanguage(s.language);
     setBengaliNumerals(s.bengaliNumerals);
-    this.culture.setLanguage(s.language);
+    this.culture.setLanguage(cultureLang(s.language));
+    this.dialogue.language = s.conversationLanguage;
     const root = document.documentElement;
     root.style.setProperty('--gk-subtitle-scale', String(s.subtitleScale));
     root.dataset.colorblind = String(s.colorBlind);
@@ -1131,7 +1380,7 @@ export class Game {
         ? Math.abs(car.physics.forwardSpeed())
         : this.session.player.horizontalSpeed;
       this.police.update(dt, focus, playerSpeed);
-      if (chaos.shouldEndChase) this.police.calmDown();
+      if (chaos.shouldEndChase && this.combat.wantedStars === 0) this.police.calmDown();
       this.audio.siren(distanceGain(this.police.nearest, 20, 130));
     } else {
       this.session.extra = [];
@@ -1143,6 +1392,7 @@ export class Game {
     this.policeCooldown = 30;
     this.session.extra = [];
     this.audio.siren(0);
+    if (this.combat.onPoliceEnd(result)) return; // busted: banner, fine, respawn at a police station
     if (result === 'busted') {
       const fine = Math.min(this.money, 100);
       this.money -= fine;
@@ -1201,9 +1451,12 @@ export class Game {
   private applySave(d: ReturnType<typeof toSaveData>): void {
     this.money = d.money;
     this.chaos.value = d.chaos;
+    this.combat.reset();
     this.world.clock.set(d.hour);
     this.missions.restore(d.missions);
     this.chaseTarget.stop();
+    this.refreshStoryNpcs();
+    this.missionLog.refresh();
     const p = safePosition(d.player, START);
     this.session.forceOnFoot({ x: p.x, y: p.y + 0.4, z: p.z });
     this.world.preload(new THREE.Vector3(p.x, 0, p.z));
@@ -1228,13 +1481,14 @@ export class Game {
     new GameLoop((dt) => this.frame(dt)).start();
   }
 
-  private frame(dt: number): void {
+  private frame(rawDt: number): void {
     const { input, session, world } = this;
     this.menu.suppressAutoShow =
       this.metroPanel.isOpen ||
       this.phrasePanel.isOpen ||
       this.letterPanel.isOpen ||
       this.settingsPanel.isOpen ||
+      this.missionLog.isOpen ||
       this.culture.codexPanel.visible ||
       this.culture.achievementsPanel.visible ||
       this.culture.shopPanel.visible ||
@@ -1258,8 +1512,9 @@ export class Game {
       input.endFrame();
       return;
     }
+    const dt = rawDt * this.timeScale;
     this.time += dt;
-    this.watchPerformance(dt);
+    this.watchPerformance(rawDt);
 
     if (input.pressed('KeyV')) {
       this.freeFly = !this.freeFly;
@@ -1277,6 +1532,7 @@ export class Game {
     if (input.pressed('KeyJ')) this.togglePanel(() => this.culture.achievementsPanel.toggle());
     if (input.pressed('KeyB')) this.togglePanel(() => this.culture.shopPanel.toggle());
     if (input.pressed('KeyU')) this.togglePanel(() => this.settingsPanel.toggle());
+    if (input.pressed('Digit1')) this.togglePanel(() => this.missionLog.toggle());
     if (input.pressed('KeyY')) this.openGarage();
     if (input.pressed('KeyZ')) {
       const on = !this.settings.get().alwaysRun;
@@ -1363,6 +1619,7 @@ export class Game {
       this.culture.syncClock(world.clock.hour);
     }
     this.updateNpcs(dt);
+    this.combat.update(dt);
     this.updateDrivers(dt);
     this.updateMissions(dt, focus);
     this.updateMissionEvents();
@@ -1393,6 +1650,8 @@ export class Game {
     this.updateAudio(focus);
     this.updateTriggers(dt, focus);
     this.updateGuide(dt, focus);
+    this.extras.update(dt, input.pressed('KeyE'));
+    this.updateTracking(focus);
     this.dialogue.update();
     this.postfx.render();
     if (this.pendingShot) {
@@ -1445,6 +1704,7 @@ export class Game {
     hud.setHealth(this.status.healthy);
     hud.setStamina(this.culture.food.stamina.fraction);
     hud.setChaos(this.chaos.value, this.police.active);
+    this.combat.updateHud(hud);
 
     this.hudTimer += dt;
     if (this.hudTimer < 0.2) return;
@@ -1655,6 +1915,7 @@ export class Game {
       const p = v.position;
       blips.push({ x: p.x, z: p.z, color: '#ff3b3b', shape: 'square', edge: true });
     }
+    this.combat.blips(blips);
     for (const s of ALL_SITES) {
       // Undiscovered landmarks glow purple on the map; found ones turn a quiet cream.
       blips.push({
@@ -1664,6 +1925,8 @@ export class Game {
         shape: 'diamond',
       });
     }
+    const tracked = this.trackedPoint(focus);
+    if (tracked) blips.push({ x: tracked.x, z: tracked.z, color: '#ffd34d', shape: 'diamond', edge: true });
     blips.push({ x: this.tram.x, z: 190, color: '#2fb5a8', shape: 'square' });
     for (const v of this.vehicles) {
       const p = v.position;
@@ -1672,6 +1935,11 @@ export class Game {
     this.minimap.draw(focus.x, focus.z, this.session.camera.yaw, blips);
     this.minimap.drawFull(focus.x, focus.z, this.session.camera.yaw, blips);
   }
+}
+
+/** Culture panels have no Hindi text yet; they show English when the UI language is Hindi. */
+function cultureLang(l: Settings['language']): Lang {
+  return l === 'hi' ? 'en' : l;
 }
 
 function readJson(key: string): unknown {

@@ -31,7 +31,8 @@ export class Menu {
         <p class="tag">An original open-world adventure in a stylised Kolkata</p>
         <div class="controls">
           <b>WASD</b> move · <b>Shift</b> run · <b>Space</b> jump / handbrake · <b>F</b> enter or leave a vehicle ·
-          <b>E</b> start a mission · <b>H</b> horn · <b>mouse</b> look
+          <b>E</b> start a mission · <b>H</b> horn · <b>mouse</b> look ·
+          <b>.</b> / click punch · <b>,</b> kick · <b>Shift+.</b> heavy swing
         </div>
         <button data-a="play">Play / Resume</button>
         <div class="row">

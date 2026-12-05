@@ -52,10 +52,28 @@ at once, so give it a few seconds (a "Loading Kolkata" screen shows).
 | R / G / M                  | cycle weather / graphics quality / mute                           |
 | P                          | pause menu (save, load, quality, weather, sound, scores)          |
 | V, `[` `]`, hold T         | free camera / step the clock an hour / fast-forward time          |
+| `.` or left click          | punch (3-hit combo); Shift + `.` heavy swing; `,` kick            |
+| Digit 1                    | mission log: every mission by story, with a Track waypoint        |
+| I                          | full-screen city map                                              |
+| X / Q / Z                  | talk to someone / eat at a stall / always-run                     |
+| `/`                        | show or hide the guide card                                       |
+| `` ` `` then a code        | cheat mode (12 s), e.g. `ROSOGOLLA` for money; list in Settings (U) |
 
 Touch devices get an on-screen joystick, look pad and buttons automatically.
 
 ## What to do
+
+- **Follow the guide card** at the top of the screen: it walks you through the basics and points an
+  arrow at the next goal.
+- **Fight and the law:** punch and kick people (cartoon, no blood or guns). Crimes build a 0-5 star
+  wanted level; police chase and can arrest you (BUSTED: a fine) and you can be knocked out (WASTED:
+  hospital fee). Places of worship stay calm.
+- **Two stories:** *Ghore Pherar Golpo* (Arc 1) and *Raater Shohor* (Arc 2, switch between Rudra and
+  Mithu). Open the mission log (1) to see everything.
+- **Events:** Puja night (stand at the main pandal at night and press E), a daily challenge, and
+  postcards from photo mode (C).
+- **Hindi:** Settings (U) lets people converse in Hindi instead of Bengali, and the interface can be
+  switched to Hindi.
 
 - **Missions** (yellow beacons on the minimap): *Taxi Run*, *Howrah Bridge Dash* (race), *Postcards
   from Kolkata* (collect at six landmarks), *Runaway Auto* (chase it down Park Street), *Durga Puja

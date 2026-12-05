@@ -13,6 +13,10 @@ export class Hud {
   private readonly moneyEl = span('money');
   private readonly chaosEl = span('chaos');
   private readonly chaosFill = span('fill');
+  private readonly hpEl = span('hp');
+  private readonly hpFill = span('fill');
+  private stars = 0;
+  private chased = false;
   private readonly staminaEl = span('stamina');
   private readonly staminaFill = span('fill');
   private readonly timeEl = span('time');
@@ -31,6 +35,8 @@ export class Hud {
   constructor() {
     this.chaosEl.append(this.chaosFill);
     this.staminaEl.append(this.staminaFill);
+    this.hpEl.append(this.hpFill);
+    this.hpEl.title = 'Health: recovers slowly when you are out of trouble';
     this.staminaEl.title = 'Stamina: eat street food to recover';
     this.wanted.textContent = '🚓';
     this.wanted.hidden = true;
@@ -38,6 +44,7 @@ export class Hud {
     this.bar.append(
       this.dot,
       this.moneyEl,
+      this.hpEl,
       this.chaosEl,
       this.staminaEl,
       this.timeEl,
@@ -97,7 +104,24 @@ export class Hud {
   setChaos(value: number, chased: boolean): void {
     this.chaosFill.style.width = `${Math.round(value)}%`;
     this.chaosEl.classList.toggle('hot', value >= 60);
-    this.wanted.hidden = !chased;
+    this.chased = chased;
+    if (this.stars === 0) this.wanted.hidden = !chased;
+  }
+
+  /** Health 0..1 (thin red bar); `hurt` outlines it while in combat. */
+  setVitals(fraction: number, hurt: boolean): void {
+    this.hpFill.style.width = `${Math.round(Math.max(0, Math.min(1, fraction)) * 100)}%`;
+    this.hpEl.classList.toggle('low', fraction < 0.25);
+    this.hpEl.classList.toggle('hurt', hurt);
+  }
+
+  /** Wanted level 0..5 as stars (0 falls back to the plain police icon while chased). */
+  setWanted(stars: number): void {
+    if (stars === this.stars) return;
+    this.stars = stars;
+    this.wanted.textContent = stars > 0 ? '★'.repeat(stars) + '☆'.repeat(5 - stars) : '🚓';
+    this.wanted.hidden = stars === 0 && !this.chased;
+    this.wanted.title = stars > 0 ? `Wanted level ${stars}` : '';
   }
 
   /** Stamina 0..1 (thin bar next to the chaos meter). */

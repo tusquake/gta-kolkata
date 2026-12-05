@@ -10,6 +10,14 @@ export const NPC_IDS = [
   'college-friend',
   'idol-maker',
   'bookseller',
+  // Raater Shohor (arc 2)
+  'bhola',
+  'munni-didi',
+  'lahiri-babu',
+  'montu',
+  'depot-babu',
+  'daroga-haldar',
+  'shyamal-babu',
 ] as const;
 export type StoryNpcId = (typeof NPC_IDS)[number];
 

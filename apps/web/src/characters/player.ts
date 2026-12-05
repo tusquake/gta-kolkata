@@ -29,6 +29,8 @@ export class Player {
   private readonly kcc: RAPIER.KinematicCharacterController;
   private vel = new THREE.Vector3();
   grounded = false;
+  /** Jump strength multiplier (1 = normal; the SUPERJUMP cheat raises it). */
+  jumpScale = 1;
   heading = 0;
 
   constructor(
@@ -75,7 +77,7 @@ export class Player {
     this.vel.x += (wantX - this.vel.x) * k;
     this.vel.z += (wantZ - this.vel.z) * k;
 
-    if (this.grounded && input.jump) this.vel.y = JUMP_SPEED;
+    if (this.grounded && input.jump) this.vel.y = JUMP_SPEED * this.jumpScale;
     else if (this.grounded && this.vel.y < 0)
       this.vel.y = -1; // keep pressed onto the ground
     else this.vel.y += GRAVITY * dt;

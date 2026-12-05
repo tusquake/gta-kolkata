@@ -46,7 +46,7 @@ export const bn: Record<TranslationKey, string> = {
   'menu.title': 'GTA কলকাতা',
   'menu.tagline': 'সাজানো কলকাতায় একটি মৌলিক খোলা-জগতের অভিযান',
   'menu.controls':
-    'WASD চলা · Shift দৌড় · Space লাফ / হ্যান্ডব্রেক · F গাড়িতে ওঠা-নামা · E মিশন শুরু · H হর্ন · মাউস দিয়ে চারদিক দেখা',
+    'WASD চলা · Shift দৌড় · Space লাফ / হ্যান্ডব্রেক · F গাড়িতে ওঠা-নামা · E মিশন শুরু · H হর্ন · মাউস দিয়ে চারদিক দেখা · . বা ক্লিক ঘুষি · , লাথি · Shift+. ভারী মার',
   'menu.play': 'খেলো / চালিয়ে যাও',
   'menu.save': 'সেভ',
   'menu.load': 'লোড',
@@ -95,6 +95,8 @@ export const bn: Record<TranslationKey, string> = {
   'settings.language': 'ভাষা',
   'settings.language.bn': 'বাংলা',
   'settings.language.en': 'English',
+  'settings.language.hi': 'হিন্দি',
+  'settings.conversation': 'কথোপকথনের ভাষা',
   'settings.numerals': 'বাংলা সংখ্যা',
   'settings.volume': 'আওয়াজ',
   'settings.music': 'গান',

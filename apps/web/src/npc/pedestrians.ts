@@ -30,6 +30,12 @@ export interface Pedestrian {
   immune: number;
   /** While set (and idle) the pedestrian turns to this point: they are talking to the player. */
   lookAt?: { x: number; z: number };
+  /** Seconds left of running away after being hit or scared (combat). */
+  fleeTimer?: number;
+  /** 1 right after a light hit, decays to 0: a small cartoon stagger. */
+  flinch?: number;
+  /** Taken over by a fighter (combat/fighters.ts): hidden and not simulated until released. */
+  claimed?: boolean;
 }
 
 export interface PedestrianEvents {
@@ -146,6 +152,10 @@ export class Pedestrians {
     this.list.forEach((p, i) => {
       if (i >= this.activeCount) return;
       const root = p.model.root;
+      if (p.claimed) {
+        root.visible = false;
+        return;
+      }
       const near = Math.hypot(root.position.x - focus.x, root.position.z - focus.z) < 110;
       root.visible = near;
       if (!near && p.state !== 'knocked') {
@@ -170,6 +180,60 @@ export class Pedestrians {
         }
       }
     });
+  }
+
+  /**
+   * Combat: a blow lands on `p` from (fromX, fromZ). Light hits make them stagger; `knockdown`
+   * sends them tumbling (the same cartoon fall as a vehicle bump). Either way they run away
+   * afterwards, and bystanders nearby are startled. Returns false if they can't be hit now.
+   */
+  strike(p: Pedestrian, fromX: number, fromZ: number, knock: number, knockdown: boolean): boolean {
+    if (p.claimed || p.state === 'knocked') return false;
+    const r = p.model.root.position;
+    const c = p.route.at(p.s);
+    // Push along the pavement, away from the attacker.
+    const away = (r.x - fromX) * c.tx + (r.z - fromZ) * c.tz;
+    p.dir = away >= 0 ? 1 : -1;
+    p.s += p.dir * knock;
+    p.fleeTimer = 7;
+    if (p.state === 'cross' || p.state === 'wait') p.state = 'walk';
+    if (knockdown) {
+      p.state = 'knocked';
+      p.timer = 0;
+      p.flinch = 0;
+    } else {
+      if (p.state === 'idle') p.state = 'walk';
+      p.flinch = 1;
+    }
+    this.scare(r.x, r.z, 9, p);
+    return true;
+  }
+
+  /** Bystanders within `radius` of (x, z) run away for a few seconds. */
+  scare(x: number, z: number, radius: number, except?: Pedestrian): void {
+    this.list.forEach((q, i) => {
+      if (q === except || i >= this.activeCount || q.claimed) return;
+      if (q.state === 'knocked' || q.state === 'cross') return;
+      const m = q.model.root.position;
+      if (Math.hypot(m.x - x, m.z - z) > radius) return;
+      const c = q.route.at(q.s);
+      q.dir = (m.x - x) * c.tx + (m.z - z) * c.tz >= 0 ? 1 : -1;
+      q.fleeTimer = Math.max(q.fleeTimer ?? 0, 4);
+      if (q.state === 'idle' || q.state === 'wait') q.state = 'walk';
+    });
+  }
+
+  /** Combat takes over / returns a pedestrian (a provoked bystander becomes a fighter). */
+  claim(p: Pedestrian): void {
+    p.claimed = true;
+    p.model.root.visible = false;
+  }
+
+  release(p: Pedestrian): void {
+    p.claimed = false;
+    p.state = 'walk';
+    p.fleeTimer = 0;
+    p.model.setFall(0);
   }
 
   /** Puts a pedestrian on a random pavement spot 25-95 m from the focus. Returns false if none found. */
@@ -203,12 +267,18 @@ export class Pedestrians {
     let faceX = c.tx * p.dir;
     let faceZ = c.tz * p.dir;
     p.timer -= dt;
+    if (p.fleeTimer) p.fleeTimer = Math.max(0, p.fleeTimer - dt);
+    if (p.flinch && p.state !== 'knocked') {
+      p.flinch = Math.max(0, p.flinch - dt * 3.5);
+      p.model.setFall(p.flinch * 0.32);
+    }
 
     switch (p.state) {
       case 'walk': {
-        speed = p.speed;
+        const fleeing = (p.fleeTimer ?? 0) > 0;
+        speed = fleeing ? p.speed * 2.3 : p.speed;
         p.s += p.dir * speed * dt;
-        if (this.rng() < dt / 40) {
+        if (!fleeing && this.rng() < dt / 40) {
           p.state = 'idle';
           p.timer = 3 + this.rng() * 4;
           break;
@@ -220,7 +290,7 @@ export class Pedestrians {
             p.dir === 1 ? route.forwardDistance(p.s, cr.s) : route.forwardDistance(cr.s, p.s);
           if (ahead < speed * dt * 2 && ahead >= 0) {
             p.lastCrossing = cr.index;
-            if (this.rng() < 0.6) {
+            if (!fleeing && this.rng() < 0.6) {
               p.state = 'wait';
               p.crossing = cr.index;
               p.s = cr.s;

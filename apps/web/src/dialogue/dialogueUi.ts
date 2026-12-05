@@ -1,5 +1,6 @@
 // DOM-based dialogue UI: subtitle bar plus speech bubbles. All text via textContent.
 import './dialogue.css';
+import { lineText, type ConversationLanguage } from './language';
 import type { DialogueLine } from './types';
 
 export type ScreenPos = () => { x: number; y: number; visible: boolean };
@@ -28,6 +29,8 @@ export class DialogueUi {
   private queue: DialogueLine[] = [];
   private showing: HTMLElement | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
+  /** Language characters speak in; the subtitle and bubbles show it. */
+  language: ConversationLanguage = 'bn';
 
   constructor(root: HTMLElement = document.body) {
     this.root = root;
@@ -46,11 +49,8 @@ export class DialogueUi {
     const line = this.queue.shift();
     if (!line) return;
     const box = el('dlg-sub');
-    box.append(
-      el('dlg-bn', line.bengaliScript),
-      el('dlg-rom', line.romanised),
-      el('dlg-en', line.englishMeaning),
-    );
+    const txt = lineText(line, this.language);
+    box.append(el('dlg-bn', txt.script), el('dlg-rom', txt.romanised), el('dlg-en', txt.english));
     this.bar.appendChild(box);
     this.showing = box;
     requestAnimationFrame(() => box.classList.add('dlg-show'));
@@ -68,7 +68,8 @@ export class DialogueUi {
   bubble(id: string, line: DialogueLine, screenPos: ScreenPos): void {
     this.removeBubble(id);
     const b = el('dlg-bubble');
-    b.append(el('dlg-bn', line.bengaliScript), el('dlg-rom', line.romanised));
+    const txt = lineText(line, this.language);
+    b.append(el('dlg-bn', txt.script), el('dlg-rom', txt.romanised));
     this.root.appendChild(b);
     this.bubbles.set(id, { el: b, pos: screenPos, expires: performance.now() + BUBBLE_MS });
     requestAnimationFrame(() => b.classList.add('dlg-show'));

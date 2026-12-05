@@ -21,6 +21,8 @@ export function setupTouchControls(input: Input): boolean {
       <button data-k="KeyE">Mission</button>
       <button data-k="KeyH">Horn</button>
       <button data-k="ShiftLeft">Run</button>
+      <button data-k="Period">Punch</button>
+      <button data-k="Comma">Kick</button>
       <button data-k="KeyP">Menu</button>
     </div>`;
   document.body.appendChild(root);

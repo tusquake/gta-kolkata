@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { planSyllables, voiceFor, voiceGain } from './voice';
+import { pickVoice, planSyllables, voiceFor, voiceGain } from './voice';
 
 describe('voice', () => {
   it('plans increasing syllable times for a line', () => {
@@ -16,5 +16,14 @@ describe('voice', () => {
     expect(voiceGain(1)).toBe(1);
     expect(voiceGain(15)).toBeGreaterThan(voiceGain(25));
     expect(voiceGain(40)).toBe(0);
+  });
+});
+
+describe('pickVoice', () => {
+  const voices = [{ lang: 'en-US' }, { lang: 'hi-IN' }, { lang: 'bn_BD' }];
+  it('picks by language prefix, tolerating underscores', () => {
+    expect(pickVoice(voices, 'hi')).toBe(voices[1]);
+    expect(pickVoice(voices, 'bn')).toBe(voices[2]);
+    expect(pickVoice(voices, 'ta')).toBeNull();
   });
 });

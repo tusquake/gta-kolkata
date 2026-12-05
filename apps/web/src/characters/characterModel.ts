@@ -647,6 +647,22 @@ export class CharacterModel {
     for (const m of this.clothMeshes) m.material = material(kurta);
   }
 
+  /** Re-dresses the figure (story protagonists): merges the look and rebuilds the meshes. */
+  applyLook(look: Partial<Look>): void {
+    Object.assign(this.look, look);
+    this.root.scale.setScalar(this.look.height);
+    this.inner.remove(this.lite);
+    if (this.full) this.inner.remove(this.full);
+    this.full = null;
+    this.skirt = null;
+    this.clothMeshes.length = 0;
+    this.lite = this.buildLite();
+    this.inner.add(this.lite);
+    const near = this.detailed;
+    this.detailed = false;
+    this.setDetail(near);
+  }
+
   /** Raises an umbrella when it rains. */
   setUmbrella(on: boolean): void {
     if (on && !this.umbrella) {
@@ -738,6 +754,7 @@ export class CharacterModel {
       this.liteLegs[1]!.rotation.x = -swing;
       this.liteArms[0]!.rotation.x = -swing * 0.8;
       this.liteArms[1]!.rotation.x = swing * 0.8;
+      this.applyAttack(dt);
       return;
     }
     const A = 0.62 * sf;
@@ -765,6 +782,72 @@ export class CharacterModel {
     this.head.rotation.y = Math.sin(this.clock * 0.6) * 0.18 * (1 - sf) - Math.sin(p) * 0.05 * sf;
     this.full!.position.y = Math.abs(Math.sin(p)) * 0.035 * sf;
     if (this.skirt) this.skirt.rotation.y = Math.sin(p) * 0.12 * sf;
+    this.applyAttack(dt);
+  }
+
+  /** Swing in progress (see playAttack). */
+  private attack: { kind: string; t: number; dur: number } | null = null;
+
+  /**
+   * Cartoon attack pose on top of the walk cycle: 'punch1' (right), 'punch2' (left), 'punch3'
+   * (big two-armed), 'kick' (right leg), 'heavy' (overhead swing, e.g. a lathi). Ends by itself.
+   */
+  playAttack(kind: 'punch1' | 'punch2' | 'punch3' | 'kick' | 'heavy'): void {
+    const dur = { punch1: 0.32, punch2: 0.34, punch3: 0.55, kick: 0.6, heavy: 1.0 }[kind];
+    this.attack = { kind, t: 0, dur };
+  }
+
+  get attacking(): boolean {
+    return this.attack !== null;
+  }
+
+  private applyAttack(dt: number): void {
+    const a = this.attack;
+    if (!a) return;
+    a.t += dt;
+    const u = Math.min(1, a.t / a.dur);
+    // -0.3 (wind-up) .. 1 (fully extended) .. 0 (recovered)
+    const amp = u < 0.35 ? -0.3 * (u / 0.35) : u < 0.6 ? -0.3 + 1.3 * ((u - 0.35) / 0.25) : 1 - (u - 0.6) / 0.4;
+    if (!this.detailed) {
+      const arm = a.kind === 'punch2' ? 0 : 1;
+      if (a.kind === 'kick') this.liteLegs[1]!.rotation.x = -amp * 1.3;
+      else if (a.kind === 'heavy' || a.kind === 'punch3') {
+        this.liteArms[0]!.rotation.x = -amp * 2;
+        this.liteArms[1]!.rotation.x = -amp * 2;
+      } else this.liteArms[arm]!.rotation.x = -amp * 1.7;
+    } else {
+      switch (a.kind) {
+        case 'punch1':
+        case 'punch2': {
+          const sh = a.kind === 'punch1' ? this.shoulderR : this.shoulderL;
+          const el = a.kind === 'punch1' ? this.elbowR : this.elbowL;
+          sh.rotation.x = -amp * 1.6;
+          el.rotation.x = -(1.3 - Math.max(0, amp) * 1.2);
+          this.torso.rotation.y = (a.kind === 'punch1' ? -1 : 1) * amp * 0.35;
+          break;
+        }
+        case 'punch3':
+          this.shoulderL.rotation.x = this.shoulderR.rotation.x = -amp * 1.9;
+          this.elbowL.rotation.x = this.elbowR.rotation.x = -(1.0 - Math.max(0, amp) * 0.9);
+          this.torso.rotation.x = 0.1 + Math.max(0, amp) * 0.3;
+          break;
+        case 'kick':
+          this.hipR.rotation.x = -amp * 1.35;
+          this.kneeR.rotation.x = Math.max(0, 0.9 - Math.max(0, amp) * 0.9);
+          this.torso.rotation.x = -Math.max(0, amp) * 0.18;
+          break;
+        case 'heavy': {
+          // Lift both arms overhead, then chop down and forward.
+          const lift = u < 0.4 ? -(u / 0.4) * 2.7 : -2.7 + ((u - 0.4) / 0.25) * 2.4;
+          const v = u < 0.65 ? lift : -0.3 * (1 - (u - 0.65) / 0.35);
+          this.shoulderL.rotation.x = this.shoulderR.rotation.x = v;
+          this.elbowL.rotation.x = this.elbowR.rotation.x = -0.3;
+          this.torso.rotation.x = 0.05 + (u > 0.4 && u < 0.7 ? 0.35 : 0);
+          break;
+        }
+      }
+    }
+    if (a.t >= a.dur) this.attack = null;
   }
 
   /** Cartoon tumble: 0 standing .. 1 lying on their back. */

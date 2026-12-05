@@ -48,7 +48,7 @@ export const en = {
   'menu.title': 'GTA Kolkata',
   'menu.tagline': 'An original open-world adventure in a stylised Kolkata',
   'menu.controls':
-    'WASD move · Shift run · Space jump / handbrake · F enter or leave a vehicle · E start a mission · H horn · mouse look',
+    'WASD move · Shift run · Space jump / handbrake · F enter or leave a vehicle · E start a mission · H horn · mouse look · . or click punch · , kick · Shift+. heavy swing',
   'menu.play': 'Play / Resume',
   'menu.save': 'Save',
   'menu.load': 'Load',
@@ -101,6 +101,8 @@ export const en = {
   'settings.language': 'Language',
   'settings.language.bn': 'বাংলা',
   'settings.language.en': 'English',
+  'settings.language.hi': 'हिन्दी',
+  'settings.conversation': 'Conversation language',
   'settings.numerals': 'Bengali numerals',
   'settings.volume': 'Volume',
   'settings.music': 'Music',

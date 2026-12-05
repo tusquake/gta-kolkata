@@ -1,0 +1,1556 @@
+{
+  "greet-ki-holo-dada": {
+    "hindiScript": "क्या हुआ दादा?",
+    "romanised": "Kya hua dada?",
+    "englishMeaning": "What happened, brother?",
+    "reviewed": false
+  },
+  "greet-nomoshkar": {
+    "hindiScript": "नमस्कार! कैसे हैं आप?",
+    "romanised": "Namaskar! Kaise hain aap?",
+    "englishMeaning": "Greetings! How are you?",
+    "reviewed": false
+  },
+  "greet-ki-khobor": {
+    "hindiScript": "क्या खबर है? सब ठीक तो है?",
+    "romanised": "Kya khabar hai? Sab theek to hai?",
+    "englishMeaning": "What's the news? All well, I hope?",
+    "reviewed": false
+  },
+  "greet-ei-je-bhai": {
+    "hindiScript": "अरे भाई, ज़रा सुनिए तो?",
+    "romanised": "Are bhai, zara suniye to?",
+    "englishMeaning": "Excuse me, brother, could you listen for a moment?",
+    "reviewed": false
+  },
+  "greet-bhalo-thakben": {
+    "hindiScript": "अपना ख्याल रखिएगा!",
+    "romanised": "Apna khayal rakhiyega!",
+    "englishMeaning": "Take care!",
+    "reviewed": false
+  },
+  "taxi-kothay-jaben": {
+    "hindiScript": "कहाँ जाएँगे दादा?",
+    "romanised": "Kahan jayenge dada?",
+    "englishMeaning": "Where are you headed, brother?",
+    "reviewed": false
+  },
+  "taxi-meter-e-jabo": {
+    "hindiScript": "मीटर से चलूँगा, चिंता मत कीजिए।",
+    "romanised": "Meter se chalunga, chinta mat kijiye.",
+    "englishMeaning": "I'll go by the meter, no worries.",
+    "reviewed": false
+  },
+  "taxi-ektu-beshi": {
+    "hindiScript": "किराया थोड़ा ज़्यादा नहीं हो रहा?",
+    "romanised": "Kiraya thoda zyada nahin ho raha?",
+    "englishMeaning": "Isn't the fare getting a bit high?",
+    "reviewed": false
+  },
+  "taxi-aar-kom-hobe-na": {
+    "hindiScript": "अब और कम नहीं होगा दादा, तेल का दाम तो जानते हैं न?",
+    "romanised": "Ab aur kam nahin hoga dada, tel ka daam to jaante hain na?",
+    "englishMeaning": "It can't go any lower, brother. You know the price of fuel, right?",
+    "reviewed": false
+  },
+  "taxi-shotti-bolchi": {
+    "hindiScript": "सच कह रहा हूँ!",
+    "romanised": "Sach keh raha hoon!",
+    "englishMeaning": "I'm telling you the truth!",
+    "reviewed": false
+  },
+  "taxi-aste-aste": {
+    "hindiScript": "धीरे-धीरे चलाओ!",
+    "romanised": "Dheere-dheere chalao!",
+    "englishMeaning": "Drive slowly, please!",
+    "reviewed": false
+  },
+  "taxi-uthe-poren": {
+    "hindiScript": "बैठिए, देर हो जाएगी!",
+    "romanised": "Baithiye, der ho jayegi!",
+    "englishMeaning": "Hop in, we'll be late!",
+    "reviewed": false
+  },
+  "taxi-eshe-gechhi": {
+    "hindiScript": "पहुँच गए, उतर जाइए दादा।",
+    "romanised": "Pahunch gaye, utar jaiye dada.",
+    "englishMeaning": "We've arrived, brother. Please get down.",
+    "reviewed": false
+  },
+  "taxi-khuchro": {
+    "hindiScript": "छुट्टे पैसे हैं न?",
+    "romanised": "Chhutte paise hain na?",
+    "englishMeaning": "You have some change, right?",
+    "reviewed": false
+  },
+  "traffic-ki-jhamela": {
+    "hindiScript": "कैसी झंझट है!",
+    "romanised": "Kaisi jhanjhat hai!",
+    "englishMeaning": "What a hassle!",
+    "reviewed": false
+  },
+  "traffic-ki-jam": {
+    "hindiScript": "आज सड़क पर कितना जाम है!",
+    "romanised": "Aaj sadak par kitna jam hai!",
+    "englishMeaning": "What a traffic jam on the road today!",
+    "reviewed": false
+  },
+  "traffic-oto-horn": {
+    "hindiScript": "इतना हॉर्न क्यों बजा रहे हो? ज़रा सब्र रखो!",
+    "romanised": "Itna horn kyon baja rahe ho? Zara sabr rakho!",
+    "englishMeaning": "Why honk so much? Have a little patience!",
+    "reviewed": false
+  },
+  "traffic-are-baba": {
+    "hindiScript": "अरे बाप रे, सबको जाना है!",
+    "romanised": "Are baap re, sabko jaana hai!",
+    "englishMeaning": "Oh dear, everybody will get through!",
+    "reviewed": false
+  },
+  "traffic-bap-re": {
+    "hindiScript": "बाप रे! बाल-बाल बचे!",
+    "romanised": "Baap re! Baal-baal bache!",
+    "englishMeaning": "Goodness! That was a close one!",
+    "reviewed": false
+  },
+  "traffic-dekhe-chalao": {
+    "hindiScript": "देखकर चलाओ, भाई!",
+    "romanised": "Dekhkar chalao, bhai!",
+    "englishMeaning": "Drive carefully, brother!",
+    "reviewed": false
+  },
+  "traffic-hoichoi": {
+    "hindiScript": "यह तो पूरा हंगामा है!",
+    "romanised": "Yeh to poora hungama hai!",
+    "englishMeaning": "This is total commotion!",
+    "reviewed": false
+  },
+  "shop-ektu-cha": {
+    "hindiScript": "थोड़ी चाय पिएँगे?",
+    "romanised": "Thodi chai piyenge?",
+    "englishMeaning": "Will you have some tea?",
+    "reviewed": false
+  },
+  "shop-bharer-cha": {
+    "hindiScript": "कुल्हड़ की चाय, गरमागरम!",
+    "romanised": "Kulhad ki chai, garamagaram!",
+    "englishMeaning": "Clay-cup tea, piping hot!",
+    "reviewed": false
+  },
+  "shop-adda": {
+    "hindiScript": "बैठिए, थोड़ी गपशप करके जाइए!",
+    "romanised": "Baithiye, thodi gapshap karke jaiye!",
+    "englishMeaning": "Sit down and chat a while before you go!",
+    "reviewed": false
+  },
+  "shop-mishti-mukh": {
+    "hindiScript": "मुँह मीठा करके जाइए!",
+    "romanised": "Munh meetha karke jaiye!",
+    "englishMeaning": "Have something sweet before you go!",
+    "reviewed": false
+  },
+  "shop-rosogolla": {
+    "hindiScript": "रसगुल्ला लेंगे? एकदम ताज़ा!",
+    "romanised": "Rasgulla lenge? Ekdam taaza!",
+    "englishMeaning": "Will you take some rosogolla? Perfectly fresh!",
+    "reviewed": false
+  },
+  "shop-phuchka": {
+    "hindiScript": "फुचका खाएँगे? तीखा, खट्टा, मीठा, सब है!",
+    "romanised": "Phuchka khayenge? Teekha, khatta, meetha, sab hai!",
+    "englishMeaning": "Want some phuchka? Spicy, tangy and sweet, we have it all!",
+    "reviewed": false
+  },
+  "shop-dam-niye": {
+    "hindiScript": "दाम की चिंता मत कीजिए, बढ़िया चीज़ दूँगा।",
+    "romanised": "Daam ki chinta mat kijiye, badhiya cheez doonga.",
+    "englishMeaning": "Don't worry about the price, I'll give you good stuff.",
+    "reviewed": false
+  },
+  "mission-cholo-kaje": {
+    "hindiScript": "चलो, काम पर लगते हैं!",
+    "romanised": "Chalo, kaam par lagte hain!",
+    "englishMeaning": "Come on, let's get to work!",
+    "reviewed": false
+  },
+  "mission-tomakei": {
+    "hindiScript": "यह काम तुम्हें ही करना होगा!",
+    "romanised": "Yeh kaam tumhein hi karna hoga!",
+    "englishMeaning": "You are the one who has to do this job!",
+    "reviewed": false
+  },
+  "mission-darun": {
+    "hindiScript": "शानदार! काम खत्म!",
+    "romanised": "Shaandaar! Kaam khatam!",
+    "englishMeaning": "Fantastic! Job done!",
+    "reviewed": false
+  },
+  "mission-paka-haat": {
+    "hindiScript": "वाह, क्या पक्का हाथ है!",
+    "romanised": "Wah, kya pakka haath hai!",
+    "englishMeaning": "Wow, a truly skilled hand!",
+    "reviewed": false
+  },
+  "mission-abar-chesta": {
+    "hindiScript": "कोई बात नहीं, फिर से कोशिश करो!",
+    "romanised": "Koi baat nahin, phir se koshish karo!",
+    "englishMeaning": "No problem, try again!",
+    "reviewed": false
+  },
+  "mission-bamdike": {
+    "hindiScript": "अगले मोड़ पर बाएँ मुड़ो!",
+    "romanised": "Agle mod par baayen mudo!",
+    "englishMeaning": "Turn left at the next corner!",
+    "reviewed": false
+  },
+  "festival-joy-maa-durga": {
+    "hindiScript": "जय माँ दुर्गा!",
+    "romanised": "Jai Maa Durga!",
+    "englishMeaning": "Victory to Mother Durga!",
+    "reviewed": false
+  },
+  "festival-shubho-pujo": {
+    "hindiScript": "शुभ पूजा!",
+    "romanised": "Shubh Pujo!",
+    "englishMeaning": "Happy Puja!",
+    "reviewed": false
+  },
+  "festival-dhak": {
+    "hindiScript": "ढाक बज रहा है, पूजा आ गई!",
+    "romanised": "Dhak baj raha hai, Pujo aa gayi!",
+    "englishMeaning": "The dhak is playing, Puja has arrived!",
+    "reviewed": false
+  },
+  "festival-pandal": {
+    "hindiScript": "चलो, पंडाल घूम आएँ!",
+    "romanised": "Chalo, pandal ghoom aayen!",
+    "englishMeaning": "Come on, let's go around the pandals!",
+    "reviewed": false
+  },
+  "festival-bhog": {
+    "hindiScript": "भोग खाकर जाना ज़रूर!",
+    "romanised": "Bhog khakar jaana zaroor!",
+    "englishMeaning": "Do stay and have the bhog!",
+    "reviewed": false
+  },
+  "festival-noboborsho": {
+    "hindiScript": "शुभ नववर्ष!",
+    "romanised": "Shubh Nababarsha!",
+    "englishMeaning": "Happy Bengali New Year!",
+    "reviewed": false
+  },
+  "festival-dipaboli": {
+    "hindiScript": "शुभ दीपावली!",
+    "romanised": "Shubh Deepavali!",
+    "englishMeaning": "Happy Diwali!",
+    "reviewed": false
+  },
+  "police-thamun": {
+    "hindiScript": "अरे अरे, ज़रा रुकिए तो!",
+    "romanised": "Are are, zara rukiye to!",
+    "englishMeaning": "Hey hey, please stop for a moment!",
+    "reviewed": false
+  },
+  "police-whistle": {
+    "hindiScript": "सीटी बज रही है, संभलकर!",
+    "romanised": "Seeti baj rahi hai, sambhalkar!",
+    "englishMeaning": "The whistle is blowing, be careful!",
+    "reviewed": false
+  },
+  "police-niyom": {
+    "hindiScript": "नियम मानकर चलें तो सबका भला है!",
+    "romanised": "Niyam mankar chalein to sabka bhala hai!",
+    "englishMeaning": "Following the rules is good for everyone!",
+    "reviewed": false
+  },
+  "police-eto-tara": {
+    "hindiScript": "अरे, इतनी जल्दी किस बात की?",
+    "romanised": "Are, itni jaldi kis baat ki?",
+    "englishMeaning": "Oh, what's the big hurry?",
+    "reviewed": false
+  },
+  "rain-brishti-namlo": {
+    "hindiScript": "बारिश शुरू हो गई, छाता कहाँ है?",
+    "romanised": "Barish shuru ho gayi, chhata kahan hai?",
+    "englishMeaning": "It has started raining, where is the umbrella?",
+    "reviewed": false
+  },
+  "rain-ki-shundor": {
+    "hindiScript": "आहा, कितनी सुंदर बारिश!",
+    "romanised": "Aha, kitni sundar barish!",
+    "englishMeaning": "Ah, what lovely rain!",
+    "reviewed": false
+  },
+  "rain-khichuri-ilish": {
+    "hindiScript": "बरसात में खिचड़ी और हिलसा, मज़ा आ जाए!",
+    "romanised": "Barsaat mein khichdi aur hilsa, maza aa jaye!",
+    "englishMeaning": "Khichuri and hilsa in the monsoon, what a treat!",
+    "reviewed": false
+  },
+  "rain-jol-jome": {
+    "hindiScript": "सड़क पर पानी भर गया है, संभलकर!",
+    "romanised": "Sadak par paani bhar gaya hai, sambhalkar!",
+    "englishMeaning": "Water has collected on the road, be careful!",
+    "reviewed": false
+  },
+  "ped-abohawa": {
+    "hindiScript": "आज मौसम काफ़ी अच्छा है, है न?",
+    "romanised": "Aaj mausam kaafi accha hai, hai na?",
+    "englishMeaning": "The weather is quite nice today, isn't it?",
+    "reviewed": false
+  },
+  "ped-moydane": {
+    "hindiScript": "चलो, मैदान में थोड़ा टहलें।",
+    "romanised": "Chalo, Maidan mein thoda tahlein.",
+    "englishMeaning": "Come on, let's take a little walk at the Maidan.",
+    "reviewed": false
+  },
+  "ped-football": {
+    "hindiScript": "फ़ुटबॉल के बारे में तुम्हारा क्या ख्याल है?",
+    "romanised": "Football ke baare mein tumhara kya khayal hai?",
+    "englishMeaning": "What's your take on football?",
+    "reviewed": false
+  },
+  "ped-howrah-bridge": {
+    "hindiScript": "भाई, हावड़ा ब्रिज किस तरफ़ है?",
+    "romanised": "Bhai, Howrah Bridge kis taraf hai?",
+    "englishMeaning": "Brother, which way is Howrah Bridge?",
+    "reviewed": false
+  },
+  "time-morning-suprobhat": {
+    "hindiScript": "सुप्रभात! चाय पी ली?",
+    "romanised": "Suprabhat! Chai pi li?",
+    "englishMeaning": "Good morning! Have you had your tea?",
+    "reviewed": false
+  },
+  "time-morning-shokal": {
+    "hindiScript": "शुभ प्रभात! आपका दिन अच्छा बीते।",
+    "romanised": "Shubh prabhat! Aapka din accha beete.",
+    "englishMeaning": "Good morning! May your day go well.",
+    "reviewed": false
+  },
+  "time-afternoon-dupur": {
+    "hindiScript": "दोपहर का खाना खाया? भूखे मत घूमो।",
+    "romanised": "Dopahar ka khana khaya? Bhookhe mat ghoomo.",
+    "englishMeaning": "Have you had lunch? Do not wander around hungry.",
+    "reviewed": false
+  },
+  "time-afternoon-bhat-ghum": {
+    "hindiScript": "शुभ दोपहर! खाने के बाद वाली नींद आ रही है क्या?",
+    "romanised": "Shubh dopahar! Khane ke baad wali neend aa rahi hai kya?",
+    "englishMeaning": "Good afternoon! Feeling the after-lunch nap coming on?",
+    "reviewed": false
+  },
+  "time-evening-shondhya": {
+    "hindiScript": "शुभ संध्या! चलो, थोड़ी गपशप हो जाए।",
+    "romanised": "Shubh sandhya! Chalo, thodi gapshap ho jaye.",
+    "englishMeaning": "Good evening! Come on, let us have a little adda.",
+    "reviewed": false
+  },
+  "time-evening-shankho": {
+    "hindiScript": "शाम हो गई, शंख बज रहे हैं, कितना सुंदर!",
+    "romanised": "Shaam ho gayi, shankh baj rahe hain, kitna sundar!",
+    "englishMeaning": "Evening has come, conch shells are sounding, how lovely!",
+    "reviewed": false
+  },
+  "time-night-ratri": {
+    "hindiScript": "शुभ रात्रि, अपना ख्याल रखना!",
+    "romanised": "Shubh ratri, apna khayal rakhna!",
+    "englishMeaning": "Good night, take care!",
+    "reviewed": false
+  },
+  "time-night-bari": {
+    "hindiScript": "रात हो गई, अब घर लौटो।",
+    "romanised": "Raat ho gayi, ab ghar lauto.",
+    "englishMeaning": "It is late, head home now.",
+    "reviewed": false
+  },
+  "fam-thakuma-1": {
+    "hindiScript": "बेटा, खाना खाया?",
+    "romanised": "Beta, khana khaya?",
+    "englishMeaning": "Dear one, have you eaten?",
+    "reviewed": false
+  },
+  "fam-thakuma-2": {
+    "hindiScript": "आ, पास आकर बैठ। थोड़ी मिठाई खा ले।",
+    "romanised": "Aa, paas aakar baith. Thodi mithai kha le.",
+    "englishMeaning": "Come, sit close to me. Have a little sweet.",
+    "reviewed": false
+  },
+  "fam-thakuma-3": {
+    "hindiScript": "संभलकर जाना, सड़क पर बहुत गाड़ियाँ हैं।",
+    "romanised": "Sambhalkar jaana, sadak par bahut gaadiyan hain.",
+    "englishMeaning": "Go carefully, there is a lot of traffic on the road.",
+    "reviewed": false
+  },
+  "fam-thakuma-4": {
+    "hindiScript": "छाता ले जा, बादल घिर आए हैं।",
+    "romanised": "Chhata le ja, baadal ghir aaye hain.",
+    "englishMeaning": "Take the umbrella, clouds are gathering.",
+    "reviewed": false
+  },
+  "fam-thakuma-5": {
+    "hindiScript": "भगवान का आशीर्वाद तेरे साथ रहे।",
+    "romanised": "Bhagwan ka aashirwad tere saath rahe.",
+    "englishMeaning": "May God's blessing be with you.",
+    "reviewed": false
+  },
+  "fam-pishi-1": {
+    "hindiScript": "अरे वाह, कितना बड़ा हो गया तू!",
+    "romanised": "Arre wah, kitna bada ho gaya tu!",
+    "englishMeaning": "Oh my, how much you have grown!",
+    "reviewed": false
+  },
+  "fam-pishi-2": {
+    "hindiScript": "आज तेरे लिए पूरी और आलू दम बनाया है।",
+    "romanised": "Aaj tere liye poori aur aloo dum banaya hai.",
+    "englishMeaning": "I made luchi and aloor dom for you today.",
+    "reviewed": false
+  },
+  "fam-pishi-3": {
+    "hindiScript": "पढ़ाई कैसी चल रही है रे?",
+    "romanised": "Padhai kaisi chal rahi hai re?",
+    "englishMeaning": "How are your studies going?",
+    "reviewed": false
+  },
+  "fam-pishi-4": {
+    "hindiScript": "थोड़ी और मछली ले, बढ़िया हिलसा लाई हूँ।",
+    "romanised": "Thodi aur machhli le, badhiya hilsa laayi hoon.",
+    "englishMeaning": "Take a little more fish, I brought good hilsa.",
+    "reviewed": false
+  },
+  "chr-taxi-dada-1": {
+    "hindiScript": "बैठिए दादा, शहर घुमा दूँ!",
+    "romanised": "Baithiye dada, shehar ghuma doon!",
+    "englishMeaning": "Hop in, brother, let me show you the city!",
+    "reviewed": false
+  },
+  "chr-taxi-dada-2": {
+    "hindiScript": "इस शहर की हर गली मेरी जानी-पहचानी है।",
+    "romanised": "Is shehar ki har gali meri jaani-pehchani hai.",
+    "englishMeaning": "I know every lane of this city.",
+    "reviewed": false
+  },
+  "chr-taxi-dada-3": {
+    "hindiScript": "पीली टैक्सी यानी कोलकाता, समझे?",
+    "romanised": "Peeli taxi yaani Kolkata, samjhe?",
+    "englishMeaning": "Yellow taxi means Kolkata, you see?",
+    "reviewed": false
+  },
+  "chr-taxi-dada-4": {
+    "hindiScript": "मीटर बिल्कुल सही चल रहा है, खुद देख लीजिए।",
+    "romanised": "Meter bilkul sahi chal raha hai, khud dekh lijiye.",
+    "englishMeaning": "The meter is running fine, see for yourself.",
+    "reviewed": false
+  },
+  "chr-chawala-kaku-1": {
+    "hindiScript": "क्यों भई, आज चीनी कम या ज़्यादा?",
+    "romanised": "Kyon bhai, aaj cheeni kam ya zyada?",
+    "englishMeaning": "So, less sugar or more today?",
+    "reviewed": false
+  },
+  "chr-chawala-kaku-2": {
+    "hindiScript": "कुल्हड़ की चाय पिए बिना कोलकाता का मज़ा ही क्या!",
+    "romanised": "Kulhad ki chai piye bina Kolkata ka maza hi kya!",
+    "englishMeaning": "You have not really tasted Kolkata without tea in a bhar!",
+    "reviewed": false
+  },
+  "chr-chawala-kaku-3": {
+    "hindiScript": "बैठो बैठो, बिस्कुट भी हैं।",
+    "romanised": "Baitho baitho, biscuit bhi hain.",
+    "englishMeaning": "Sit, sit, there are biscuits too.",
+    "reviewed": false
+  },
+  "chr-chawala-kaku-4": {
+    "hindiScript": "आज नकद, कल उधार!",
+    "romanised": "Aaj nakad, kal udhaar!",
+    "englishMeaning": "Cash today, credit tomorrow!",
+    "reviewed": false
+  },
+  "chr-college-friend-1": {
+    "hindiScript": "अरे! कितने दिनों बाद! चल, कॉफ़ी हाउस चलें।",
+    "romanised": "Arre! Kitne dino baad! Chal, Coffee House chalein.",
+    "englishMeaning": "Hey! After so long! Come, let us go to the Coffee House.",
+    "reviewed": false
+  },
+  "chr-college-friend-2": {
+    "hindiScript": "तेरे वो नोट्स हैं अभी?",
+    "romanised": "Tere woh notes hain abhi?",
+    "englishMeaning": "Do you still have those notes of yours?",
+    "reviewed": false
+  },
+  "chr-college-friend-3": {
+    "hindiScript": "आज परीक्षा खत्म, चल फुचका खाते हैं!",
+    "romanised": "Aaj pariksha khatam, chal phuchka khate hain!",
+    "englishMeaning": "Exams are over today, let us go eat phuchka!",
+    "reviewed": false
+  },
+  "chr-college-friend-4": {
+    "hindiScript": "तू बिल्कुल नहीं बदला रे!",
+    "romanised": "Tu bilkul nahin badla re!",
+    "englishMeaning": "You have not changed one bit!",
+    "reviewed": false
+  },
+  "chr-idol-maker-1": {
+    "hindiScript": "माँ आ रही हैं, इसलिए हाथ रुकते ही नहीं।",
+    "romanised": "Maa aa rahi hain, isliye haath rukte hi nahin.",
+    "englishMeaning": "Ma is coming, so my hands never rest.",
+    "reviewed": false
+  },
+  "chr-idol-maker-2": {
+    "hindiScript": "चिकनी मिट्टी गंगा के किनारे से आती है।",
+    "romanised": "Chikni mitti Ganga ke kinare se aati hai.",
+    "englishMeaning": "The sticky clay comes from the banks of the Ganga.",
+    "reviewed": false
+  },
+  "chr-idol-maker-3": {
+    "hindiScript": "आँखें महालया के दिन बनेंगी, तब आना।",
+    "romanised": "Aankhein Mahalaya ke din banengi, tab aana.",
+    "englishMeaning": "The eyes are painted on Mahalaya, come then.",
+    "reviewed": false
+  },
+  "chr-idol-maker-4": {
+    "hindiScript": "प्रतिमा की आँखें बनाना सबसे कठिन काम है।",
+    "romanised": "Pratima ki aankhein banana sabse kathin kaam hai.",
+    "englishMeaning": "Painting the eyes of the idol is the hardest task.",
+    "reviewed": false
+  },
+  "chr-bookseller-1": {
+    "hindiScript": "किताबें देखिए, जी भरकर पलटिए, कोई पैसा नहीं लगेगा!",
+    "romanised": "Kitabein dekhiye, ji bharkar palatiye, koi paisa nahin lagega!",
+    "englishMeaning": "Look at the books, browse as you like, it costs nothing!",
+    "reviewed": false
+  },
+  "chr-bookseller-2": {
+    "hindiScript": "टैगोर हैं, शरतचंद्र हैं, सत्यजित भी हैं।",
+    "romanised": "Tagore hain, Sarat Chandra hain, Satyajit bhi hain.",
+    "englishMeaning": "We have Tagore, Sarat Chandra and Satyajit too.",
+    "reviewed": false
+  },
+  "chr-bookseller-3": {
+    "hindiScript": "पुरानी किताबों की खुशबू कुछ अलग ही होती है, है न?",
+    "romanised": "Purani kitabon ki khushboo kuch alag hi hoti hai, hai na?",
+    "englishMeaning": "The smell of old books is something special, is it not?",
+    "reviewed": false
+  },
+  "chr-bookseller-4": {
+    "hindiScript": "यह किताब शुरू करेंगे तो छोड़ नहीं पाएँगे।",
+    "romanised": "Yeh kitab shuru karenge to chhod nahin payenge.",
+    "englishMeaning": "Once you start this book you will not put it down.",
+    "reviewed": false
+  },
+  "fest-bijoya-1": {
+    "hindiScript": "शुभ विजया!",
+    "romanised": "Shubh Bijoya!",
+    "englishMeaning": "Happy Bijoya!",
+    "reviewed": false
+  },
+  "fest-bijoya-2": {
+    "hindiScript": "विजया की प्रणाम लीजिए, मिठाई खाइए।",
+    "romanised": "Bijoya ka pranam lijiye, mithai khaiye.",
+    "englishMeaning": "Accept my Bijoya greetings, have some sweets.",
+    "reviewed": false
+  },
+  "fest-bijoya-3": {
+    "hindiScript": "अगले साल फिर होगा!",
+    "romanised": "Agle saal phir hoga!",
+    "englishMeaning": "It will happen again next year!",
+    "reviewed": false
+  },
+  "fest-sharodiya-1": {
+    "hindiScript": "शुभ शारदीया!",
+    "romanised": "Shubh Sharodiya!",
+    "englishMeaning": "Happy Sharodiya!",
+    "reviewed": false
+  },
+  "fest-sharodiya-2": {
+    "hindiScript": "खेतों में काश के फूल झूम रहे हैं, पूजा आ गई!",
+    "romanised": "Kheton mein kaash ke phool jhoom rahe hain, Pujo aa gayi!",
+    "englishMeaning": "Kash flowers sway in the fields, Pujo has arrived!",
+    "reviewed": false
+  },
+  "fest-poila-boishakh-1": {
+    "hindiScript": "शुभ पोइला बोइशाख!",
+    "romanised": "Shubh Poila Boishakh!",
+    "englishMeaning": "Happy Poila Boishakh!",
+    "reviewed": false
+  },
+  "fest-poila-boishakh-2": {
+    "hindiScript": "हालखाता पर मुँह मीठा करके जाइए!",
+    "romanised": "Halkhata par munh meetha karke jaiye!",
+    "englishMeaning": "Have a sweet at the new account book ceremony!",
+    "reviewed": false
+  },
+  "fest-poila-boishakh-3": {
+    "hindiScript": "नया साल, नए कपड़े, नई उम्मीदें!",
+    "romanised": "Naya saal, naye kapde, nayi ummeedein!",
+    "englishMeaning": "New year, new clothes, new hopes!",
+    "reviewed": false
+  },
+  "fest-eid-1": {
+    "hindiScript": "ईद मुबारक!",
+    "romanised": "Eid Mubarak!",
+    "englishMeaning": "Eid Mubarak!",
+    "reviewed": false
+  },
+  "fest-eid-2": {
+    "hindiScript": "ईद मुबारक! आइए, सिवइयाँ खाकर जाइए।",
+    "romanised": "Eid Mubarak! Aaiye, sevaiyan khakar jaiye.",
+    "englishMeaning": "Eid Mubarak! Come, have some sweet vermicelli.",
+    "reviewed": false
+  },
+  "fest-christmas-1": {
+    "hindiScript": "मेरी क्रिसमस!",
+    "romanised": "Merry Christmas!",
+    "englishMeaning": "Merry Christmas!",
+    "reviewed": false
+  },
+  "fest-christmas-2": {
+    "hindiScript": "पार्क स्ट्रीट रोशनी का मेला है, केक खाया?",
+    "romanised": "Park Street roshni ka mela hai, cake khaya?",
+    "englishMeaning": "Park Street is a fair of lights, have you had cake?",
+    "reviewed": false
+  },
+  "fest-diwali-1": {
+    "hindiScript": "शुभ काली पूजा! दीये जलाओ!",
+    "romanised": "Shubh Kali Puja! Diye jalao!",
+    "englishMeaning": "Happy Kali Puja! Light the lamps!",
+    "reviewed": false
+  },
+  "fest-diwali-2": {
+    "hindiScript": "शुभ दीपावली! हर तरफ़ रोशनी भर जाए!",
+    "romanised": "Shubh Deepavali! Har taraf roshni bhar jaye!",
+    "englishMeaning": "Happy Diwali! May everything fill with light!",
+    "reviewed": false
+  },
+  "fest-diwali-3": {
+    "hindiScript": "छत दीयों और मोमबत्तियों से जगमगा रही है।",
+    "romanised": "Chhat diyon aur mombattiyon se jagmaga rahi hai.",
+    "englishMeaning": "The rooftop glitters with lamps and candles.",
+    "reviewed": false
+  },
+  "fest-bhai-phonta-1": {
+    "hindiScript": "शुभ भाई फोंटा!",
+    "romanised": "Shubh Bhai Phonta!",
+    "englishMeaning": "Happy Bhai Phonta!",
+    "reviewed": false
+  },
+  "fest-bhai-phonta-2": {
+    "hindiScript": "भाई के माथे पर तिलक लगाया, सारी ज़िंदगी सुखी रहो।",
+    "romanised": "Bhai ke maathe par tilak lagaya, saari zindagi sukhi raho.",
+    "englishMeaning": "I put the tilak on my brother's forehead, stay well all your life.",
+    "reviewed": false
+  },
+  "fest-bhai-phonta-3": {
+    "hindiScript": "फोंटा के दिन मिठाई और तोहफ़े, दोनों चाहिए!",
+    "romanised": "Phonta ke din mithai aur tohfe, dono chahiye!",
+    "englishMeaning": "On Phonta day we want both sweets and gifts!",
+    "reviewed": false
+  },
+  "fest-saraswati-1": {
+    "hindiScript": "जय माँ सरस्वती!",
+    "romanised": "Jai Maa Saraswati!",
+    "englishMeaning": "Hail Ma Saraswati!",
+    "reviewed": false
+  },
+  "fest-saraswati-2": {
+    "hindiScript": "आज सब बसंती रंग की साड़ी में सजे हैं!",
+    "romanised": "Aaj sab basanti rang ki saree mein saje hain!",
+    "englishMeaning": "Everyone is dressed up in saffron-yellow saris today!",
+    "reviewed": false
+  },
+  "fest-saraswati-3": {
+    "hindiScript": "किताब-कॉपी माँ के चरणों में रख आओ।",
+    "romanised": "Kitaab-copy Maa ke charanon mein rakh aao.",
+    "englishMeaning": "Go and place your books and notebooks at the Goddess's feet.",
+    "reviewed": false
+  },
+  "fest-rabindra-1": {
+    "hindiScript": "पच्चीस बैसाख पर रवींद्रनाथ को प्रणाम!",
+    "romanised": "Pachchees Baisakh par Rabindranath ko pranam!",
+    "englishMeaning": "Salutations to Tagore on the twenty-fifth of Boishakh!",
+    "reviewed": false
+  },
+  "fest-rabindra-2": {
+    "hindiScript": "आज हर मोहल्ले में रवींद्र संगीत बज रहा है।",
+    "romanised": "Aaj har mohalle mein Rabindra Sangeet baj raha hai.",
+    "englishMeaning": "Tagore songs are playing in every neighbourhood today.",
+    "reviewed": false
+  },
+  "fest-boi-mela-1": {
+    "hindiScript": "पुस्तक मेले चलेंगे? नई किताबों की वो खुशबू!",
+    "romanised": "Pustak mele chalenge? Nayi kitabon ki woh khushboo!",
+    "englishMeaning": "Going to the Book Fair? That new-book smell!",
+    "reviewed": false
+  },
+  "fest-boi-mela-2": {
+    "hindiScript": "भीड़ चीरकर एक किताब ली, फिर भी खुशी हुई!",
+    "romanised": "Bheed cheerkar ek kitab li, phir bhi khushi hui!",
+    "englishMeaning": "I pushed through the crowd for one book, and I am still happy!",
+    "reviewed": false
+  },
+  "fest-boi-mela-3": {
+    "hindiScript": "पुस्तक मेला यानी किताबें, गपशप और रोल।",
+    "romanised": "Pustak mela yaani kitabein, gapshap aur roll.",
+    "englishMeaning": "Book Fair means books, adda and rolls.",
+    "reviewed": false
+  },
+  "adda-1": {
+    "hindiScript": "बैठ जाएँ, गपशप करें!",
+    "romanised": "Baith jayen, gapshap karein!",
+    "englishMeaning": "Let us sit down and chat!",
+    "reviewed": false
+  },
+  "adda-2": {
+    "hindiScript": "अड्डा यानी चाय, मुरमुरे और किस्से।",
+    "romanised": "Adda yaani chai, murmure aur kisse.",
+    "englishMeaning": "Adda means tea, puffed rice and stories.",
+    "reviewed": false
+  },
+  "adda-3": {
+    "hindiScript": "बातों-बातों में शाम हो गई!",
+    "romanised": "Baaton-baaton mein shaam ho gayi!",
+    "englishMeaning": "Chatting away, evening has fallen!",
+    "reviewed": false
+  },
+  "adda-4": {
+    "hindiScript": "चबूतरे पर बैठकर अड्डा, इससे बड़ा सुख नहीं।",
+    "romanised": "Chabootre par baithkar adda, isse bada sukh nahin.",
+    "englishMeaning": "Adda on the front step, there is no joy greater.",
+    "reviewed": false
+  },
+  "adda-5": {
+    "hindiScript": "आज के अड्डे का विषय क्या है? सिनेमा या खेल?",
+    "romanised": "Aaj ke adde ka vishay kya hai? Cinema ya khel?",
+    "englishMeaning": "What is today's adda topic? Cinema or sport?",
+    "reviewed": false
+  },
+  "adda-6": {
+    "hindiScript": "एक कप चाय और हो जाए!",
+    "romanised": "Ek cup chai aur ho jaye!",
+    "englishMeaning": "Let us have one more cup of tea!",
+    "reviewed": false
+  },
+  "adda-7": {
+    "hindiScript": "वह किस्सा फिर से सुनाओ ज़रा!",
+    "romanised": "Woh kissa phir se sunao zara!",
+    "englishMeaning": "Tell that story again, will you!",
+    "reviewed": false
+  },
+  "food-phuchka-1": {
+    "hindiScript": "फुचका, फुचका! तीखा पानी एकदम धमाकेदार!",
+    "romanised": "Phuchka, phuchka! Teekha paani ekdam dhamakedar!",
+    "englishMeaning": "Phuchka, phuchka! The tangy water is fiery!",
+    "reviewed": false
+  },
+  "food-phuchka-2": {
+    "hindiScript": "एक और दो, एक और!",
+    "romanised": "Ek aur do, ek aur!",
+    "englishMeaning": "Give me one more, and one more!",
+    "reviewed": false
+  },
+  "food-phuchka-3": {
+    "hindiScript": "आख़िर में एक मीठे पानी का फुचका, मुफ़्त में!",
+    "romanised": "Aakhir mein ek meethe paani ka phuchka, muft mein!",
+    "englishMeaning": "One last sweet-water phuchka, on the house!",
+    "reviewed": false
+  },
+  "food-jhalmuri-1": {
+    "hindiScript": "झालमुड़ी! तीखा डालूँ या कम तीखा?",
+    "romanised": "Jhalmuri! Teekha daalun ya kam teekha?",
+    "englishMeaning": "Jhalmuri! Spicy, or less spicy?",
+    "reviewed": false
+  },
+  "food-jhalmuri-2": {
+    "hindiScript": "झालमुड़ी में सरसों का तेल तो डलना ही चाहिए।",
+    "romanised": "Jhalmuri mein sarson ka tel to dalna hi chahiye.",
+    "englishMeaning": "Mustard oil must go into jhalmuri.",
+    "reviewed": false
+  },
+  "food-mishti-doi-1": {
+    "hindiScript": "मिष्टी दोई, मिट्टी के बर्तन में जमी!",
+    "romanised": "Mishti doi, mitti ke bartan mein jami!",
+    "englishMeaning": "Sweet yoghurt, set in a clay pot!",
+    "reviewed": false
+  },
+  "food-mishti-doi-2": {
+    "hindiScript": "मिष्टी दोई का स्वाद ही अलग है, चखकर देखिए।",
+    "romanised": "Mishti doi ka swaad hi alag hai, chakhkar dekhiye.",
+    "englishMeaning": "Mishti doi has a taste all its own, do try it.",
+    "reviewed": false
+  },
+  "food-kathi-roll-1": {
+    "hindiScript": "गरमागरम काठी रोल! अंडे के साथ?",
+    "romanised": "Garamagaram kathi roll! Ande ke saath?",
+    "englishMeaning": "Hot hot kathi roll! With egg?",
+    "reviewed": false
+  },
+  "food-kathi-roll-2": {
+    "hindiScript": "एक एग रोल, प्याज़ और मिर्च ज़्यादा डालना!",
+    "romanised": "Ek egg roll, pyaaz aur mirch zyada daalna!",
+    "englishMeaning": "One egg roll, with extra onion and chilli!",
+    "reviewed": false
+  },
+  "food-ghugni-1": {
+    "hindiScript": "घुघनी, घुघनी! गरमागरम मटर की घुघनी!",
+    "romanised": "Ghugni, ghugni! Garamagaram matar ki ghugni!",
+    "englishMeaning": "Ghugni, ghugni! Hot yellow-pea ghugni!",
+    "reviewed": false
+  },
+  "food-ghugni-2": {
+    "hindiScript": "घुघनी पर प्याज़ और नींबू, लाजवाब!",
+    "romanised": "Ghugni par pyaaz aur nimbu, lajawab!",
+    "englishMeaning": "Onion and lemon over the ghugni, wonderful!",
+    "reviewed": false
+  },
+  "food-chop-cutlet-1": {
+    "hindiScript": "वेजिटेबल चॉप, मछली का कटलेट, गरमागरम!",
+    "romanised": "Vegetable chop, machhli ka cutlet, garamagaram!",
+    "englishMeaning": "Vegetable chop, fish cutlet, piping hot!",
+    "reviewed": false
+  },
+  "food-chop-cutlet-2": {
+    "hindiScript": "कसुंदी के साथ चॉप, क्या जोड़ी है!",
+    "romanised": "Kasundi ke saath chop, kya jodi hai!",
+    "englishMeaning": "Chop with kasundi, it is a perfect match!",
+    "reviewed": false
+  },
+  "food-cha-bhar-1": {
+    "hindiScript": "कुल्हड़ की चाय, मिट्टी की खुशबू!",
+    "romanised": "Kulhad ki chai, mitti ki khushboo!",
+    "englishMeaning": "Tea in a clay cup, with the scent of earth!",
+    "reviewed": false
+  },
+  "food-cha-bhar-2": {
+    "hindiScript": "चाय खत्म? कुल्हड़ फेंक दीजिए, मिट्टी में मिल जाएगा।",
+    "romanised": "Chai khatam? Kulhad phenk dijiye, mitti mein mil jayega.",
+    "englishMeaning": "Finished your tea? Toss the cup, it returns to the earth.",
+    "reviewed": false
+  },
+  "conductor-tram-1": {
+    "hindiScript": "टिकट, टिकट! टिकट कटाया आपने?",
+    "romanised": "Ticket, ticket! Ticket kataya aapne?",
+    "englishMeaning": "Tickets, tickets! Have you bought your ticket?",
+    "reviewed": false
+  },
+  "conductor-tram-2": {
+    "hindiScript": "टन टन! ट्राम चल रही है, चढ़ जाइए!",
+    "romanised": "Tan tan! Tram chal rahi hai, chadh jaiye!",
+    "englishMeaning": "Ding ding! The tram is leaving, hop on!",
+    "reviewed": false
+  },
+  "conductor-tram-3": {
+    "hindiScript": "आराम से चढ़िए दीदी, ट्राम धीमे चलती है।",
+    "romanised": "Aaram se chadhiye didi, tram dheemi chalti hai.",
+    "englishMeaning": "Climb up slowly, didi, the tram goes at an easy pace.",
+    "reviewed": false
+  },
+  "conductor-tram-4": {
+    "hindiScript": "खिड़की के पास बैठिए, कोलकाता देखिए।",
+    "romanised": "Khidki ke paas baithiye, Kolkata dekhiye.",
+    "englishMeaning": "Sit by the window and watch Kolkata go by.",
+    "reviewed": false
+  },
+  "conductor-bus-1": {
+    "hindiScript": "और आगे बढ़िए, दादा!",
+    "romanised": "Aur aage badhiye, dada!",
+    "englishMeaning": "Move further ahead, brother!",
+    "reviewed": false
+  },
+  "conductor-bus-2": {
+    "hindiScript": "पीछे बहुत जगह है, आगे भीड़ मत कीजिए!",
+    "romanised": "Peeche bahut jagah hai, aage bheed mat kijiye!",
+    "englishMeaning": "Plenty of room at the back, do not crowd the front!",
+    "reviewed": false
+  },
+  "conductor-bus-3": {
+    "hindiScript": "धर्मतल्ला, धर्मतल्ला! कौन उतरेगा?",
+    "romanised": "Dharmatalla, Dharmatalla! Kaun utrega?",
+    "englishMeaning": "Dharmatala, Dharmatala! Who is getting off?",
+    "reviewed": false
+  },
+  "conductor-bus-4": {
+    "hindiScript": "किराया दीजिए, छुट्टे वापस मिल जाएँगे।",
+    "romanised": "Kiraya dijiye, chhutte wapas mil jayenge.",
+    "englishMeaning": "Pay the fare, you will get your change back.",
+    "reviewed": false
+  },
+  "conductor-bus-5": {
+    "hindiScript": "दरवाज़े पर मत लटकिए दादा, अंदर आइए!",
+    "romanised": "Darwaze par mat latakiye dada, andar aaiye!",
+    "englishMeaning": "Do not hang on the door, brother, come inside!",
+    "reviewed": false
+  },
+  "conductor-bus-6": {
+    "hindiScript": "दीदी, आगे वाली सीट पर बैठिए।",
+    "romanised": "Didi, aage wali seat par baithiye.",
+    "englishMeaning": "Didi, please take the front seat.",
+    "reviewed": false
+  },
+  "market-1": {
+    "hindiScript": "दादा, इसका दाम कितना है?",
+    "romanised": "Dada, iska daam kitna hai?",
+    "englishMeaning": "Brother, how much is this?",
+    "reviewed": false
+  },
+  "market-2": {
+    "hindiScript": "दीदी, थोड़ा कम नहीं होगा?",
+    "romanised": "Didi, thoda kam nahin hoga?",
+    "englishMeaning": "Sister, can it not be a little less?",
+    "reviewed": false
+  },
+  "market-3": {
+    "hindiScript": "अच्छा, आख़िरी बात: सौ रुपये!",
+    "romanised": "Accha, aakhiri baat: sau rupaye!",
+    "englishMeaning": "All right, final word: one hundred rupees!",
+    "reviewed": false
+  },
+  "market-4": {
+    "hindiScript": "इस दाम में तो मेरा नुकसान है, यक़ीन कीजिए।",
+    "romanised": "Is daam mein to mera nuksaan hai, yaqeen kijiye.",
+    "englishMeaning": "At this price I lose money, believe me.",
+    "reviewed": false
+  },
+  "market-5": {
+    "hindiScript": "ठीक है, आप जाने-पहचाने हैं इसलिए कम कर दिया।",
+    "romanised": "Theek hai, aap jaane-pehchane hain isliye kam kar diya.",
+    "englishMeaning": "Fine, since you are a familiar face I will lower it.",
+    "reviewed": false
+  },
+  "market-6": {
+    "hindiScript": "थोड़ा और मुफ़्त में डालिए, तब लूँगा!",
+    "romanised": "Thoda aur muft mein daaliye, tab loonga!",
+    "englishMeaning": "Add a little extra for free, then I will buy!",
+    "reviewed": false
+  },
+  "market-7": {
+    "hindiScript": "मोलभाव करके खरीदने का मज़ा ही अलग है!",
+    "romanised": "Molbhaav karke kharidne ka maza hi alag hai!",
+    "englishMeaning": "The fun of buying is in the haggling!",
+    "reviewed": false
+  },
+  "market-8": {
+    "hindiScript": "दो लूँ तो कितना पड़ेगा?",
+    "romanised": "Do loon to kitna padega?",
+    "englishMeaning": "How much if I take two?",
+    "reviewed": false
+  },
+  "season-shorot-1": {
+    "hindiScript": "शरद का आकाश नीला है, बादल जैसे रुई।",
+    "romanised": "Sharad ka aakash neela hai, baadal jaise rui.",
+    "englishMeaning": "The autumn sky is blue, the clouds like cotton.",
+    "reviewed": false
+  },
+  "season-shorot-2": {
+    "hindiScript": "शिउली के फूलों की खुशबू के साथ भोर हुई।",
+    "romanised": "Shiuli ke phoolon ki khushboo ke saath bhor hui.",
+    "englishMeaning": "Dawn broke with the scent of shiuli flowers.",
+    "reviewed": false
+  },
+  "season-borsha-1": {
+    "hindiScript": "झमाझम बारिश, आज बाहर निकलना नहीं!",
+    "romanised": "Jhamajham barish, aaj bahar nikalna nahin!",
+    "englishMeaning": "Pouring rain, no going out today!",
+    "reviewed": false
+  },
+  "season-borsha-2": {
+    "hindiScript": "बरसात के दिन भुनी खिचड़ी और तला हिलसा!",
+    "romanised": "Barsaat ke din bhuni khichdi aur tala hilsa!",
+    "englishMeaning": "On a monsoon day, bhuni khichuri and fried hilsa!",
+    "reviewed": false
+  },
+  "season-borsha-3": {
+    "hindiScript": "बादल गरज रहे हैं, छत से कपड़े उतार लाओ!",
+    "romanised": "Baadal garaj rahe hain, chhat se kapde utaar lao!",
+    "englishMeaning": "Thunder is rumbling, bring the clothes in from the roof!",
+    "reviewed": false
+  },
+  "season-sheet-1": {
+    "hindiScript": "सर्दी की सुबह नोलेन गुड़ की खीर, आहा!",
+    "romanised": "Sardi ki subah nolen gud ki kheer, aha!",
+    "englishMeaning": "Nolen gur payesh on a winter morning, ah!",
+    "reviewed": false
+  },
+  "season-sheet-2": {
+    "hindiScript": "संतरे और धूप, सर्दी का सुख।",
+    "romanised": "Santre aur dhoop, sardi ka sukh.",
+    "englishMeaning": "Oranges and sunshine, the joy of winter.",
+    "reviewed": false
+  },
+  "season-sheet-3": {
+    "hindiScript": "शॉल ओढ़ लो, ठंड पड़ गई है।",
+    "romanised": "Shawl odh lo, thand pad gayi hai.",
+    "englishMeaning": "Wrap a shawl around you, it has turned cold.",
+    "reviewed": false
+  },
+  "season-grishmo-1": {
+    "hindiScript": "कितनी गर्मी! नारियल पानी पिएँगे?",
+    "romanised": "Kitni garmi! Nariyal paani piyenge?",
+    "englishMeaning": "What heat! Will you have coconut water?",
+    "reviewed": false
+  },
+  "season-grishmo-2": {
+    "hindiScript": "आम का मौसम है, आम का शरबत पिएँगे?",
+    "romanised": "Aam ka mausam hai, aam ka sharbat piyenge?",
+    "englishMeaning": "It is mango season, will you have a mango drink?",
+    "reviewed": false
+  },
+  "season-grishmo-3": {
+    "hindiScript": "दोपहर की धूप तेज़ है, छाता लेकर निकलो।",
+    "romanised": "Dopahar ki dhoop tez hai, chhata lekar niklo.",
+    "englishMeaning": "The afternoon sun is harsh, take an umbrella.",
+    "reviewed": false
+  },
+  "season-boshonto-1": {
+    "hindiScript": "बसंत की हवा चल पड़ी, कोयल कूक रही है।",
+    "romanised": "Basant ki hawa chal padi, koyal kook rahi hai.",
+    "englishMeaning": "The spring breeze has set in, a koel is calling.",
+    "reviewed": false
+  },
+  "season-boshonto-2": {
+    "hindiScript": "पलाश और सेमल खिले हैं, होली आ रही है!",
+    "romanised": "Palash aur semal khile hain, Holi aa rahi hai!",
+    "englishMeaning": "Palash and shimul are in bloom, Dol is coming!",
+    "reviewed": false
+  },
+  "season-boshonto-3": {
+    "hindiScript": "बसंत में मन खुश हो जाता है।",
+    "romanised": "Basant mein man khush ho jata hai.",
+    "englishMeaning": "Spring puts the heart at ease.",
+    "reviewed": false
+  },
+  "visit-victoria-memorial": {
+    "hindiScript": "विक्टोरिया के बाग़ में शाम की सैर का मज़ा ही अलग है।",
+    "romanised": "Victoria ke baagh mein shaam ki sair ka maza hi alag hai.",
+    "englishMeaning": "An afternoon stroll in the Victoria gardens is something special.",
+    "reviewed": false
+  },
+  "visit-howrah-bridge": {
+    "hindiScript": "हावड़ा ब्रिज, कोलकाता का लोहे का हार!",
+    "romanised": "Howrah Bridge, Kolkata ka lohe ka haar!",
+    "englishMeaning": "Howrah Bridge, Kolkata's necklace of iron!",
+    "reviewed": false
+  },
+  "visit-eden-gardens": {
+    "hindiScript": "क्रिकेट के दिन ईडन में पूरा शहर गूँज उठता है!",
+    "romanised": "Cricket ke din Eden mein poora shehar goonj uthta hai!",
+    "englishMeaning": "On a cricket day at Eden, the whole city roars!",
+    "reviewed": false
+  },
+  "visit-science-city": {
+    "hindiScript": "चलो आज साइंस सिटी में कुछ नया सीखें!",
+    "romanised": "Chalo aaj Science City mein kuchh naya seekhein!",
+    "englishMeaning": "Let us learn something new at Science City today!",
+    "reviewed": false
+  },
+  "visit-princep-ghat": {
+    "hindiScript": "प्रिंसेप घाट पर गंगा की हवा से मन खिल जाता है।",
+    "romanised": "Prinsep Ghat par Ganga ki hawa se man khil jata hai.",
+    "englishMeaning": "The Ganga breeze at Prinsep Ghat lifts the spirits.",
+    "reviewed": false
+  },
+  "visit-puja-pandals": {
+    "hindiScript": "पूजा पंडालों में कितनी रोशनी, कितनी भीड़, कितना आनंद!",
+    "romanised": "Puja pandalon mein kitni roshni, kitni bheed, kitna anand!",
+    "englishMeaning": "So many lights, so much crowd, so much joy at the Puja pandals!",
+    "reviewed": false
+  },
+  "visit-birla-planetarium": {
+    "hindiScript": "प्लैनेटेरियम में बैठकर तारों की कहानियाँ सुनें।",
+    "romanised": "Planetarium mein baithkar taaron ki kahaniyan sunein.",
+    "englishMeaning": "Let us sit in the planetarium and hear the stories of the stars.",
+    "reviewed": false
+  },
+  "visit-st-pauls-cathedral": {
+    "hindiScript": "सेंट पॉल्स की घंटी बज रही है, कितनी शांत जगह है।",
+    "romanised": "St. Paul's ki ghanti baj rahi hai, kitni shaant jagah hai.",
+    "englishMeaning": "St. Paul's bell is ringing, what a peaceful place.",
+    "reviewed": false
+  },
+  "visit-marble-palace": {
+    "hindiScript": "मार्बल पैलेस में पुराने दिनों की कितनी कहानियाँ जमा हैं।",
+    "romanised": "Marble Palace mein purane dinon ki kitni kahaniyan jama hain.",
+    "englishMeaning": "So many stories of old days are gathered in the Marble Palace.",
+    "reviewed": false
+  },
+  "visit-jorasanko-thakurbari": {
+    "hindiScript": "जोड़ासाँको ठाकुरबाड़ी, जहाँ रवींद्रनाथ का बचपन बीता।",
+    "romanised": "Jorasanko Thakurbari, jahan Rabindranath ka bachpan beeta.",
+    "englishMeaning": "Jorasanko Thakurbari, where Tagore's childhood passed.",
+    "reviewed": false
+  },
+  "visit-dakshineswar-kali-temple": {
+    "hindiScript": "माँ भवतारिणी को प्रणाम करता हूँ।",
+    "romanised": "Maa Bhavtarini ko pranam karta hoon.",
+    "englishMeaning": "I bow in reverence to Ma Bhavatarini.",
+    "reviewed": false
+  },
+  "visit-belur-math": {
+    "hindiScript": "बेलूर मठ के गंगा घाट पर मन शांत हो जाता है।",
+    "romanised": "Belur Math ke Ganga ghat par man shaant ho jata hai.",
+    "englishMeaning": "The heart grows calm at the Ganga ghat of Belur Math.",
+    "reviewed": false
+  },
+  "visit-kalighat-temple": {
+    "hindiScript": "कालीघाट में माँ काली को श्रद्धा से प्रणाम।",
+    "romanised": "Kalighat mein Maa Kali ko shraddha se pranam.",
+    "englishMeaning": "A devoted bow to Ma Kali at Kalighat.",
+    "reviewed": false
+  },
+  "visit-nakhoda-mosque": {
+    "hindiScript": "नाखुदा मस्जिद की मीनारें आसमान छू रही हैं, कैसी गंभीर शांति!",
+    "romanised": "Nakhoda Masjid ki meenarein aasman chhu rahi hain, kaisi gambhir shaanti!",
+    "englishMeaning": "The minarets of Nakhoda Mosque touch the sky, what solemn peace!",
+    "reviewed": false
+  },
+  "visit-pareshnath-jain-temple": {
+    "hindiScript": "पारसनाथ मंदिर का शीशे का काम देखकर मंत्रमुग्ध हो जाता हूँ।",
+    "romanised": "Parasnath mandir ka sheeshe ka kaam dekhkar mantramugdh ho jata hoon.",
+    "englishMeaning": "I am enchanted by the glasswork of the Pareshnath temple.",
+    "reviewed": false
+  },
+  "visit-armenian-church": {
+    "hindiScript": "अर्मेनियाई गिरजे की प्राचीन खामोशी मन को शांति देती है।",
+    "romanised": "Armeniyai girje ki prachin khamoshi man ko shaanti deti hai.",
+    "englishMeaning": "The ancient quiet of the Armenian church brings peace to the mind.",
+    "reviewed": false
+  },
+  "visit-mother-house": {
+    "hindiScript": "मदर हाउस में मदर टेरेसा की सेवा याद आती है।",
+    "romanised": "Mother House mein Mother Teresa ki seva yaad aati hai.",
+    "englishMeaning": "At Mother House I remember Mother Teresa's service.",
+    "reviewed": false
+  },
+  "visit-shahid-minar": {
+    "hindiScript": "शहीद मीनार के नीचे खड़े होकर इतिहास को श्रद्धांजलि देता हूँ।",
+    "romanised": "Shaheed Minar ke neeche khade hokar itihas ko shraddhanjali deta hoon.",
+    "englishMeaning": "Standing beneath the Shahid Minar, I pay respect to history.",
+    "reviewed": false
+  },
+  "visit-fort-william": {
+    "hindiScript": "फ़ोर्ट विलियम के ठीक बगल में मैदान की खुली हवा!",
+    "romanised": "Fort William ke theek bagal mein Maidan ki khuli hawa!",
+    "englishMeaning": "Right beside Fort William, the open air of the Maidan!",
+    "reviewed": false
+  },
+  "visit-raj-bhavan": {
+    "hindiScript": "राजभवन के सामने सजा बगीचा और सुंदर वास्तुकला।",
+    "romanised": "Raj Bhavan ke saamne saja bagicha aur sundar vaastukala.",
+    "englishMeaning": "Tidy gardens and fine architecture before Raj Bhavan.",
+    "reviewed": false
+  },
+  "visit-writers-building": {
+    "hindiScript": "राइटर्स बिल्डिंग का लाल रंग शाम की रोशनी में जगमगाता है।",
+    "romanised": "Writers' Building ka laal rang shaam ki roshni mein jagmagata hai.",
+    "englishMeaning": "The red of Writers' Building glows in the afternoon light.",
+    "reviewed": false
+  },
+  "visit-general-post-office": {
+    "hindiScript": "जीपीओ का विशाल गुंबद, जैसे चिट्ठी लिखने के दिन लौट आए।",
+    "romanised": "GPO ka vishaal gumbad, jaise chitthi likhne ke din laut aaye.",
+    "englishMeaning": "The great dome of the GPO, as if the days of letter writing came back.",
+    "reviewed": false
+  },
+  "visit-calcutta-high-court": {
+    "hindiScript": "हाईकोर्ट के सामने खड़े होकर उसकी गरिमा महसूस होती है।",
+    "romanised": "High Court ke saamne khade hokar uski garima mahsoos hoti hai.",
+    "englishMeaning": "Standing before the High Court, one feels its gravity.",
+    "reviewed": false
+  },
+  "visit-town-hall": {
+    "hindiScript": "टाउन हॉल के खंभे कितनी पुरानी सभाओं के गवाह हैं।",
+    "romanised": "Town Hall ke khambhe kitni purani sabhaon ke gawah hain.",
+    "englishMeaning": "The pillars of Town Hall are witnesses to so many old gatherings.",
+    "reviewed": false
+  },
+  "visit-rabindra-sadan": {
+    "hindiScript": "रवींद्र सदन में आज कौन सा कार्यक्रम है, गाना या नाटक?",
+    "romanised": "Rabindra Sadan mein aaj kaun sa karyakram hai, gaana ya naatak?",
+    "englishMeaning": "Which programme is at Rabindra Sadan today, music or drama?",
+    "reviewed": false
+  },
+  "visit-nandan": {
+    "hindiScript": "नंदन में अच्छा सिनेमा और अड्डा, दोनों खूब जमते हैं।",
+    "romanised": "Nandan mein accha cinema aur adda, dono khoob jamte hain.",
+    "englishMeaning": "Good cinema and adda both thrive at Nandan.",
+    "reviewed": false
+  },
+  "visit-academy-of-fine-arts": {
+    "hindiScript": "एकेडमी ऑफ़ फ़ाइन आर्ट्स में चित्र देखकर आँखों को सुकून मिला।",
+    "romanised": "Academy of Fine Arts mein chitra dekhkar aankhon ko sukoon mila.",
+    "englishMeaning": "My eyes were soothed by the paintings at the Academy of Fine Arts.",
+    "reviewed": false
+  },
+  "visit-indian-museum": {
+    "hindiScript": "इंडियन म्यूज़ियम में घुसते ही हज़ार साल का इतिहास बुलाता है।",
+    "romanised": "Indian Museum mein ghuste hi hazaar saal ka itihas bulata hai.",
+    "englishMeaning": "Step into the Indian Museum and a thousand years of history beckon.",
+    "reviewed": false
+  },
+  "visit-sealdah-station": {
+    "hindiScript": "सियालदह स्टेशन पर लोगों की भीड़ है, फिर भी सब सही रास्ता ढूँढ लेते हैं।",
+    "romanised": "Sealdah Station par logon ki bheed hai, phir bhi sab sahi raasta dhoondh lete hain.",
+    "englishMeaning": "Sealdah Station is packed with people, yet everyone finds the right way.",
+    "reviewed": false
+  },
+  "visit-howrah-station": {
+    "hindiScript": "हावड़ा स्टेशन से कितनी यात्राएँ शुरू होती हैं!",
+    "romanised": "Howrah Station se kitni yatrayein shuru hoti hain!",
+    "englishMeaning": "So many journeys begin at Howrah Station!",
+    "reviewed": false
+  },
+  "visit-vidyasagar-setu": {
+    "hindiScript": "विद्यासागर सेतु की केबलें जैसे वीणा के तार हों।",
+    "romanised": "Vidyasagar Setu ki cables jaise veena ke taar hon.",
+    "englishMeaning": "The cables of Vidyasagar Setu are like the strings of a veena.",
+    "reviewed": false
+  },
+  "visit-millennium-park": {
+    "hindiScript": "चलो मिलेनियम पार्क में गंगा किनारे बैठकर आइसक्रीम खाएँ।",
+    "romanised": "Chalo Millennium Park mein Ganga kinare baithkar ice-cream khayen.",
+    "englishMeaning": "Let us sit by the Ganga in Millennium Park and eat ice cream.",
+    "reviewed": false
+  },
+  "visit-mullick-ghat": {
+    "hindiScript": "मल्लिक घाट का फूल बाज़ार खुशबू से मन भर देता है।",
+    "romanised": "Mullick Ghat ka phool bazaar khushboo se man bhar deta hai.",
+    "englishMeaning": "The flower market at Mullick Ghat fills the heart with fragrance.",
+    "reviewed": false
+  },
+  "visit-kumartuli": {
+    "hindiScript": "कुम्हारटोली में मूर्ति बनाने की व्यस्तता देखकर मोहित हो जाता हूँ।",
+    "romanised": "Kumartuli mein murti banane ki vyastata dekhkar mohit ho jata hoon.",
+    "englishMeaning": "The bustle of idol making in Kumartuli leaves me spellbound.",
+    "reviewed": false
+  },
+  "visit-hogg-market": {
+    "hindiScript": "न्यू मार्केट में घुसो तो खरीदारी और मोलभाव दोनों चाहिए!",
+    "romanised": "New Market mein ghuso to kharidari aur molbhaav dono chahiye!",
+    "englishMeaning": "Step into New Market and you want shopping and haggling both!",
+    "reviewed": false
+  },
+  "visit-coffee-house": {
+    "hindiScript": "कॉफ़ी हाउस में एक कप कॉफ़ी और अंतहीन अड्डा!",
+    "romanised": "Coffee House mein ek cup coffee aur anthin adda!",
+    "englishMeaning": "A cup of coffee at the Coffee House, and endless adda!",
+    "reviewed": false
+  },
+  "visit-presidency-senate-house": {
+    "hindiScript": "प्रेसिडेंसी के बरामदों में कितने महान लोगों के क़दमों के निशान हैं।",
+    "romanised": "Presidency ke baramdon mein kitne mahaan logon ke qadmon ke nishaan hain.",
+    "englishMeaning": "The verandas of Presidency carry the footprints of so many great people.",
+    "reviewed": false
+  },
+  "visit-alipore-zoo-gate": {
+    "hindiScript": "चलो चिड़ियाघर चलें, बच्चे बहुत खुश होंगे!",
+    "romanised": "Chalo chidiyaghar chalein, bachche bahut khush honge!",
+    "englishMeaning": "Let us go to the zoo, the children will be so happy!",
+    "reviewed": false
+  },
+  "visit-great-banyan": {
+    "hindiScript": "विशाल बरगद की छाँव में बैठकर थोड़ा सुस्ता लें।",
+    "romanised": "Vishaal bargad ki chhaanv mein baithkar thoda susta lein.",
+    "englishMeaning": "Let us rest a while in the shade of the great banyan.",
+    "reviewed": false
+  },
+  "visit-eco-park": {
+    "hindiScript": "इको पार्क में हरियाली और शांति, मन खुश करने की जगह।",
+    "romanised": "Eco Park mein hariyali aur shaanti, man khush karne ki jagah.",
+    "englishMeaning": "Green and calm at Eco Park, a place to lift the heart.",
+    "reviewed": false
+  },
+  "visit-rabindra-sarobar": {
+    "hindiScript": "रवींद्र सरोवर पर सुबह-सुबह टहलना कितना अच्छा लगता है!",
+    "romanised": "Rabindra Sarobar par subah-subah tahalna kitna accha lagta hai!",
+    "englishMeaning": "How lovely it is to walk at Rabindra Sarobar at dawn!",
+    "reviewed": false
+  },
+  "visit-tangra-chinatown": {
+    "hindiScript": "टांगरा में गरमागरम मोमो और सूप, चाइनीज़ मोहल्ले का स्वाद ही अलग है!",
+    "romanised": "Tangra mein garamagaram momo aur soup, Chinese mohalle ka swaad hi alag hai!",
+    "englishMeaning": "Hot momos and soup in Tangra, the Chinese quarter has a flavour of its own!",
+    "reviewed": false
+  },
+  "visit-gariahat-crossing": {
+    "hindiScript": "गरियाहाट के मोड़ पर भीड़ और खरीदारी की धूम!",
+    "romanised": "Gariahat ke mod par bheed aur kharidari ki dhoom!",
+    "englishMeaning": "Crowds and a shopping frenzy at the Gariahat crossing!",
+    "reviewed": false
+  },
+  "visit-shyambazar-crossing": {
+    "hindiScript": "श्यामबाज़ार के पाँच रास्तों वाले मोड़ पर पहुँच गया हूँ!",
+    "romanised": "Shyambazar ke paanch raston wale mod par pahunch gaya hoon!",
+    "englishMeaning": "I have reached the five-way crossing of Shyambazar!",
+    "reviewed": false
+  },
+  "visit-dhakuria-rowing": {
+    "hindiScript": "ढाकुरिया झील पर चप्पू चलाने की लय सचमुच बहुत सुंदर है।",
+    "romanised": "Dhakuria jheel par chappu chalane ki lay sachmuch bahut sundar hai.",
+    "englishMeaning": "The rhythm of rowing on the Dhakuria lake is truly beautiful.",
+    "reviewed": false
+  },
+  "visit-metro-station": {
+    "hindiScript": "देश की पहली मेट्रो यहीं कोलकाता में है!",
+    "romanised": "Desh ki pehli metro yahin Kolkata mein hai!",
+    "englishMeaning": "The country's first metro is right here in Kolkata!",
+    "reviewed": false
+  },
+  "river-1": {
+    "hindiScript": "गंगा पर बहते-बहते चलना, आहा!",
+    "romanised": "Ganga par bahte-bahte chalna, aha!",
+    "englishMeaning": "Floating along on the Ganga, ah!",
+    "reviewed": false
+  },
+  "river-2": {
+    "hindiScript": "छोटी लॉन्च में बैठकर हावड़ा चलें?",
+    "romanised": "Chhoti launch mein baithkar Howrah chalein?",
+    "englishMeaning": "Shall we ride the little launch over to Howrah?",
+    "reviewed": false
+  },
+  "river-3": {
+    "hindiScript": "घाट पर बैठकर चाय और झालमुड़ी, और क्या चाहिए?",
+    "romanised": "Ghat par baithkar chai aur jhalmuri, aur kya chahiye?",
+    "englishMeaning": "Tea and jhalmuri on the ghat, what more could one want?",
+    "reviewed": false
+  },
+  "river-4": {
+    "hindiScript": "नदी की हवा से मन ठंडा हो गया।",
+    "romanised": "Nadi ki hawa se man thanda ho gaya.",
+    "englishMeaning": "The river breeze has cooled my heart.",
+    "reviewed": false
+  },
+  "river-5": {
+    "hindiScript": "वो देखो, हावड़ा ब्रिज पानी में झिलमिला रहा है!",
+    "romanised": "Woh dekho, Howrah Bridge paani mein jhilmila raha hai!",
+    "englishMeaning": "Look, Howrah Bridge is shimmering on the water!",
+    "reviewed": false
+  },
+  "river-6": {
+    "hindiScript": "माँझी, धीरे चलाइए, नदी देखने दीजिए।",
+    "romanised": "Manjhi, dheere chalaiye, nadi dekhne dijiye.",
+    "englishMeaning": "Boatman, row slowly, let us look at the river.",
+    "reviewed": false
+  },
+  "river-7": {
+    "hindiScript": "सूरज डूब रहा है, गंगा सुनहरी हो गई।",
+    "romanised": "Suraj doob raha hai, Ganga sunahri ho gayi.",
+    "englishMeaning": "The sun is setting, the Ganga has turned golden.",
+    "reviewed": false
+  },
+  "river-8": {
+    "hindiScript": "घाट पर नावों की भीड़ है, माँझी आवाज़ें लगा रहे हैं।",
+    "romanised": "Ghat par naavon ki bheed hai, manjhi aawazein laga rahe hain.",
+    "englishMeaning": "Boats crowd the ghat, boatmen are calling out.",
+    "reviewed": false
+  },
+  "mission-hint-shoja": {
+    "hindiScript": "सीधे आगे जाओ, मोड़ के पास ही है!",
+    "romanised": "Seedhe aage jao, mod ke paas hi hai!",
+    "englishMeaning": "Go straight ahead, it is near the corner!",
+    "reviewed": false
+  },
+  "mission-hint-dandike": {
+    "hindiScript": "दाएँ मुड़ो, वो रहा, दिख रहा है!",
+    "romanised": "Dayen mudo, woh raha, dikh raha hai!",
+    "englishMeaning": "Turn right, there it is, you can see it!",
+    "reviewed": false
+  },
+  "mission-hint-manchitro": {
+    "hindiScript": "एक बार नक्शा देख लो।",
+    "romanised": "Ek baar naksha dekh lo.",
+    "englishMeaning": "Take a quick look at the map.",
+    "reviewed": false
+  },
+  "mission-hint-tarahuro": {
+    "hindiScript": "जल्दबाज़ी नहीं, संभलकर चलाओ!",
+    "romanised": "Jaldbaazi nahin, sambhalkar chalao!",
+    "englishMeaning": "No rush, drive carefully!",
+    "reviewed": false
+  },
+  "mission-hint-chihnito": {
+    "hindiScript": "निशान वाली जगह की तरफ़ जाओ।",
+    "romanised": "Nishaan wali jagah ki taraf jao.",
+    "englishMeaning": "Head towards the marked spot.",
+    "reviewed": false
+  },
+  "mission-complete-shabash": {
+    "hindiScript": "शाबाश! घर जाकर मिठाई खाई जाए।",
+    "romanised": "Shabash! Ghar jakar mithai khayi jaye.",
+    "englishMeaning": "Well done! Let us go home and have sweets.",
+    "reviewed": false
+  },
+  "mission-fail-abar-hobe": {
+    "hindiScript": "नहीं हुआ तो क्या, अगली बार हो जाएगा!",
+    "romanised": "Nahin hua to kya, agli baar ho jayega!",
+    "englishMeaning": "So it did not work, it will next time!",
+    "reviewed": false
+  },
+  "mission-start-chalo-ashi": {
+    "hindiScript": "चलो, यह काम निपटा आते हैं।",
+    "romanised": "Chalo, yeh kaam nipta aate hain.",
+    "englishMeaning": "Come on, let us get this job done.",
+    "reviewed": false
+  },
+  "proverb-1": {
+    "hindiScript": "जितने मत, उतने रास्ते।",
+    "romanised": "Jitne mat, utne raaste.",
+    "englishMeaning": "As many opinions, so many paths.",
+    "reviewed": false
+  },
+  "proverb-2": {
+    "hindiScript": "सब्र का फल मीठा होता है।",
+    "romanised": "Sabr ka phal meetha hota hai.",
+    "englishMeaning": "Patience bears fruit.",
+    "reviewed": false
+  },
+  "proverb-3": {
+    "hindiScript": "अति लोभ से बुनकर बर्बाद।",
+    "romanised": "Ati lobh se bunkar barbaad.",
+    "englishMeaning": "Too much greed ruins the weaver.",
+    "reviewed": false
+  },
+  "proverb-4": {
+    "hindiScript": "दस की लाठी, एक का बोझ।",
+    "romanised": "Das ki lathi, ek ka bojh.",
+    "englishMeaning": "The stick of ten is the burden of one: shared work is light work.",
+    "reviewed": false
+  },
+  "proverb-5": {
+    "hindiScript": "जैसी करनी, वैसी भरनी।",
+    "romanised": "Jaisi karni, waisi bharni.",
+    "englishMeaning": "As the deed, so the result.",
+    "reviewed": false
+  },
+  "proverb-6": {
+    "hindiScript": "पहले दर्शनधारी, फिर गुणविचारी।",
+    "romanised": "Pehle darshandhari, phir gunvichari.",
+    "englishMeaning": "First the looks, then the merit.",
+    "reviewed": false
+  },
+  "chr-bhola-1": {
+    "hindiScript": "भोला-दा गाड़ी का इंजन समझते हैं, और सबकी खबर भी रखते हैं।",
+    "romanised": "Bhola-da gaadi ka engine samajhte hain, aur sabki khabar bhi rakhte hain.",
+    "englishMeaning": "Bhola-da understands engines, and everybody's business too.",
+    "reviewed": false
+  },
+  "chr-bhola-2": {
+    "hindiScript": "रुद्र, आज रात टैक्सी में तेल भरवा ले।",
+    "romanised": "Rudra, aaj raat taxi mein tel bharwa le.",
+    "englishMeaning": "Rudra, fill up the taxi tonight.",
+    "reviewed": false
+  },
+  "chr-bhola-3": {
+    "hindiScript": "कोलकाता की रात जागती है, समझा? और उसकी सड़कें भी।",
+    "romanised": "Kolkata ki raat jaagti hai, samjha? Aur uski sadkein bhi.",
+    "englishMeaning": "Kolkata stays up at night, you know? So do its roads.",
+    "reviewed": false
+  },
+  "chr-munni-didi-1": {
+    "hindiScript": "गरमागरम घुघनी खाओगे? साथ में थोड़ी खबर भी मिलेगी।",
+    "romanised": "Garamagaram ghugni khaoge? Saath mein thodi khabar bhi milegi.",
+    "englishMeaning": "Hot ghugni? You get a little news with it.",
+    "reviewed": false
+  },
+  "chr-munni-didi-2": {
+    "hindiScript": "इस सड़क पर बोला गया हर शब्द मेरे कान तक आता है, भाई।",
+    "romanised": "Is sadak par bola gaya har shabd mere kaan tak aata hai, bhai.",
+    "englishMeaning": "Every word spoken on this street reaches my ears, brother.",
+    "reviewed": false
+  },
+  "chr-munni-didi-3": {
+    "hindiScript": "पोस्टर छापने वाला चुपचाप किसी गली में बैठा रहता है।",
+    "romanised": "Poster chhapne wala chupchap kisi gali mein baitha rehta hai.",
+    "englishMeaning": "The one who prints posters sits quietly in a lane.",
+    "reviewed": false
+  },
+  "chr-lahiri-babu-1": {
+    "hindiScript": "यह हुक्का नवाब के ज़माने का है, यक़ीन कीजिए!",
+    "romanised": "Yeh hukka nawab ke zamane ka hai, yaqeen kijiye!",
+    "englishMeaning": "This hookah is from the nawab's time, believe me!",
+    "reviewed": false
+  },
+  "chr-lahiri-babu-2": {
+    "hindiScript": "पुरानी चीज़ों की कीमत होती है, और नई पुरानी चीज़ों की भी।",
+    "romanised": "Purani cheezon ki keemat hoti hai, aur nayi purani cheezon ki bhi.",
+    "englishMeaning": "Old things have value, and so do new old things.",
+    "reviewed": false
+  },
+  "chr-lahiri-babu-3": {
+    "hindiScript": "दाम कम करने की बात मत कीजिए, नुकसान हो जाएगा!",
+    "romanised": "Daam kam karne ki baat mat kijiye, nuksaan ho jayega!",
+    "englishMeaning": "Do not talk of lowering the price, I will make a loss!",
+    "reviewed": false
+  },
+  "chr-montu-1": {
+    "hindiScript": "दादा, स्पेशल पास चाहिए? एकदम असली दिखता है!",
+    "romanised": "Dada, special pass chahiye? Ekdam asli dikhta hai!",
+    "englishMeaning": "Brother, need a special pass? Looks completely genuine!",
+    "reviewed": false
+  },
+  "chr-montu-2": {
+    "hindiScript": "लाइन के बिना घुस जाएँगे, बस मेरी बात सुनिए।",
+    "romanised": "Line ke bina ghus jayenge, bas meri baat suniye.",
+    "englishMeaning": "You will get in without the queue, just listen to me.",
+    "reviewed": false
+  },
+  "chr-montu-3": {
+    "hindiScript": "मैं कुछ नहीं जानता, मैं बस मुस्कुराता हूँ।",
+    "romanised": "Main kuchh nahin jaanta, main bas muskurata hoon.",
+    "englishMeaning": "I know nothing, I only smile.",
+    "reviewed": false
+  },
+  "chr-depot-babu-1": {
+    "hindiScript": "डिपो के खाते मेरी जान हैं, भाई। हाथ मत लगाना।",
+    "romanised": "Depot ke khaate meri jaan hain, bhai. Haath mat lagana.",
+    "englishMeaning": "The depot ledgers are my life, brother. Do not touch.",
+    "reviewed": false
+  },
+  "chr-depot-babu-2": {
+    "hindiScript": "ट्राम देर करती है, पर हिसाब कभी ग़लत नहीं होता।",
+    "romanised": "Tram der karti hai, par hisaab kabhi galat nahin hota.",
+    "englishMeaning": "Trams run late, but the accounts are never wrong.",
+    "reviewed": false
+  },
+  "chr-depot-babu-3": {
+    "hindiScript": "रात का पहरेदार चाय पीने जाए तो डिपो सो जाता है।",
+    "romanised": "Raat ka pehredaar chai peene jaye to depot so jata hai.",
+    "englishMeaning": "When the night watchman goes for tea, the depot sleeps.",
+    "reviewed": false
+  },
+  "chr-daroga-haldar-1": {
+    "hindiScript": "मैं हमेशा एक क़दम पीछे रहता हूँ, पर पहुँच ज़रूर जाता हूँ।",
+    "romanised": "Main hamesha ek qadam peeche rehta hoon, par pahunch zaroor jata hoon.",
+    "englishMeaning": "I am always one step behind, but I do arrive.",
+    "reviewed": false
+  },
+  "chr-daroga-haldar-2": {
+    "hindiScript": "खाते सब ठीक-ठाक हैं न? सरकारी चीज़ है!",
+    "romanised": "Khaate sab theek-thaak hain na? Sarkari cheez hai!",
+    "englishMeaning": "The ledgers are all in order? Official property!",
+    "reviewed": false
+  },
+  "chr-daroga-haldar-3": {
+    "hindiScript": "चाय पिएँगे? ड्यूटी में थोड़ी चाय चलती है।",
+    "romanised": "Chai piyenge? Duty mein thodi chai chalti hai.",
+    "englishMeaning": "Some tea? A little tea is allowed on duty.",
+    "reviewed": false
+  },
+  "chr-shyamal-babu-1": {
+    "hindiScript": "सिनेमा से प्यार है, इसीलिए तो पास छापता हूँ।",
+    "romanised": "Cinema se pyaar hai, isiliye to pass chhapta hoon.",
+    "englishMeaning": "It is because I love cinema that I print the passes.",
+    "reviewed": false
+  },
+  "chr-shyamal-babu-2": {
+    "hindiScript": "मेरे हॉल में भीड़ होती है, यही तो सफलता है।",
+    "romanised": "Mere hall mein bheed hoti hai, yahi to safalta hai.",
+    "englishMeaning": "My hall is crowded, that is success.",
+    "reviewed": false
+  },
+  "chr-shyamal-babu-3": {
+    "hindiScript": "सूरज उगे तो सारे हिसाब चुक जाते हैं, जानते हैं?",
+    "romanised": "Suraj uge to saare hisaab chuk jaate hain, jaante hain?",
+    "englishMeaning": "When the sun rises, all accounts get settled, you know?",
+    "reviewed": false
+  }
+}

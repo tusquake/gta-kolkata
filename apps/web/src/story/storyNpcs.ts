@@ -3,6 +3,7 @@ import { CharacterModel, type Look } from '../characters/characterModel';
 import { plazaOf, type Pos } from '../missions/sites';
 import { BENGALI_FONT } from '../ui/fonts';
 import { NPC_IDS, chapterInfo, type StoryNpcId } from './chapters';
+import { NIGHT_NPCS, NIGHT_NPC_IDS } from './nightCity';
 import { STORY_HOME } from './story';
 
 export { NPC_IDS };
@@ -28,7 +29,7 @@ export interface StoryNpc {
 
 const at = (p: Pos, dx: number, dz: number): Pos => ({ x: p.x + dx, z: p.z + dz });
 
-export const STORY_NPCS: readonly StoryNpc[] = [
+const ARC1_NPCS: readonly StoryNpc[] = [
   {
     id: 'thakuma',
     bengali: 'ঠাকুমা',
@@ -127,6 +128,23 @@ export const STORY_NPCS: readonly StoryNpc[] = [
   },
 ];
 
+/** Raater Shohor (arc 2) characters, shown only while their night chapter is current. */
+const NIGHT_STORY_NPCS: StoryNpc[] = NIGHT_NPCS.map((n) => ({
+  id: n.id as StoryNpcId,
+  bengali: n.bengali,
+  english: n.english,
+  role: n.role,
+  speaker: n.speaker,
+  kurta: n.kurta,
+  skin: n.skin,
+  trousers: n.trousers,
+  home: n.home,
+  yaw: n.yaw,
+}));
+export const STORY_NPCS: readonly StoryNpc[] = [...ARC1_NPCS, ...NIGHT_STORY_NPCS];
+
+export const isNightNpc = (id: string): boolean => NIGHT_NPC_IDS.includes(id);
+
 export const npcById = (id: string): StoryNpc | undefined => STORY_NPCS.find((n) => n.id === id);
 
 /** Speakers that have `chat-<speaker>` lines in dialogues.json. */
@@ -138,6 +156,7 @@ export const SPEAKERS_WITH_CHAT: readonly string[] = [
   'college-friend',
   'idol-maker',
   'bookseller',
+  ...NIGHT_NPC_IDS,
 ];
 /** Generic context used when a speaker has no chat lines of their own. */
 export const FALLBACK_CONTEXT = 'player-near-npc';
@@ -264,11 +283,18 @@ export class StoryNpcs {
   private readonly figures = new Map<string, Figure>();
   private master = true;
   private chapter: string | null = null;
+  private nightChapter: string | null = null;
 
   constructor(private readonly npcs: readonly StoryNpc[] = STORY_NPCS) {
     this.group.name = 'story-npcs';
     for (const npc of npcs) {
-      const model = new CharacterModel(npc.kurta, npc.skin, npc.trousers, STORY_LOOKS[npc.id]);
+      const night = NIGHT_NPCS.find((n) => n.id === npc.id);
+      const model = new CharacterModel(
+        npc.kurta,
+        npc.skin,
+        npc.trousers,
+        STORY_LOOKS[npc.id] ?? night?.look,
+      );
       model.setDetail(true);
       model.root.position.set(npc.home.x, 0, npc.home.z);
       model.root.rotation.y = npc.yaw;
@@ -278,7 +304,7 @@ export class StoryNpcs {
       this.figures.set(npc.id, {
         npc,
         model,
-        shown: true,
+        shown: !night,
         x: npc.home.x,
         z: npc.home.z,
         greetCooldown: 0,
@@ -301,8 +327,27 @@ export class StoryNpcs {
   setChapter(chapterId: string | null): void {
     this.chapter = chapterId;
     const info = chapterId ? chapterInfo(chapterId) : null;
-    for (const f of this.figures.values()) f.shown = !info || info.npcs.includes(f.npc.id);
+    for (const f of this.figures.values())
+      if (!isNightNpc(f.npc.id)) f.shown = !info || info.npcs.includes(f.npc.id);
     this.refresh();
+  }
+
+  /**
+   * Raater Shohor: show the arc-2 characters of this night chapter (`'all'` shows every one,
+   * null hides them all).
+   */
+  setNightChapter(chapterId: string | null): void {
+    this.nightChapter = chapterId;
+    for (const f of this.figures.values()) {
+      const night = NIGHT_NPCS.find((n) => n.id === f.npc.id);
+      if (night)
+        f.shown = chapterId === 'all' || (!!chapterId && night.chapters.includes(chapterId));
+    }
+    this.refresh();
+  }
+
+  get currentNightChapter(): string | null {
+    return this.nightChapter;
   }
 
   /** Per-character override. */
@@ -356,7 +401,9 @@ export class StoryNpcs {
   talkLines(id: string, chapterId?: string): string[] {
     const npc = this.npcs.find((n) => n.id === id);
     if (!npc) return [];
-    if (chapterId) {
+    if (isNightNpc(npc.id)) {
+      if (!this.isShown(npc.id)) return [];
+    } else if (chapterId) {
       const info = chapterInfo(chapterId);
       if (info && !info.npcs.includes(npc.id)) return [];
     }

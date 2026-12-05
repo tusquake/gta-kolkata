@@ -1,7 +1,11 @@
 export type SeasonMode = 'auto' | 'shorot' | 'borsha' | 'sheet' | 'grishmo' | 'boshonto';
 
+import { isConversationLanguage, type ConversationLanguage } from '../dialogue/language';
+
 export interface Settings {
-  language: 'bn' | 'en';
+  language: 'bn' | 'en' | 'hi';
+  /** Language characters converse in (subtitles and voice). */
+  conversationLanguage: ConversationLanguage;
   bengaliNumerals: boolean;
   /** Subtitle and bubble text scale. */
   subtitleScale: number;
@@ -20,6 +24,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   language: 'en',
+  conversationLanguage: 'bn',
   bengaliNumerals: false,
   subtitleScale: 1,
   colorBlind: false,
@@ -45,7 +50,13 @@ export function validateSettings(raw: unknown, defaults: Settings = DEFAULT_SETT
     unknown
   >;
   return {
-    language: o.language === 'bn' || o.language === 'en' ? o.language : defaults.language,
+    language:
+      o.language === 'bn' || o.language === 'en' || o.language === 'hi'
+        ? o.language
+        : defaults.language,
+    conversationLanguage: isConversationLanguage(o.conversationLanguage)
+      ? o.conversationLanguage
+      : defaults.conversationLanguage,
     bengaliNumerals:
       typeof o.bengaliNumerals === 'boolean' ? o.bengaliNumerals : defaults.bengaliNumerals,
     subtitleScale: clamp(o.subtitleScale, 0.8, 2, defaults.subtitleScale),

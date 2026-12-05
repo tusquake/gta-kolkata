@@ -30,6 +30,10 @@ export const choiceEvent = (topic: string, option: string): string => `choice:${
 export const tramEvent = (what: 'board' | 'ticket' | 'alight'): string => `tram:${what}`;
 /** Bus: 'fare' per fare collected. */
 export const busFareEvent = (): string => 'bus:fare';
+/** The police caught the player (BUSTED). Fired by CombatHub; a running mission fails. */
+export const bustedEvent = (): string => 'player:busted';
+/** The player's health hit zero (WASTED). Fired by CombatHub; a running mission fails. */
+export const wastedEvent = (): string => 'player:wasted';
 /** Cargo broke (fragile cargo hit something hard). Used in `failEvents`. */
 export const FRAGILE_BROKEN = 'fragile:broken';
 
@@ -65,6 +69,7 @@ const PATTERNS: RegExp[] = [
   /^tram:(board|ticket|alight)$/,
   /^bus:fare$/,
   /^fragile:broken$/,
+  /^player:(busted|wasted)$/,
 ];
 
 /** True when the string matches one of the vocabulary shapes above. */

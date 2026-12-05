@@ -63,3 +63,11 @@ Updated after every work chunk. If work is interrupted, resume from the first un
 - [ ] Screenshot review loop done
 - [ ] Docs: README, ARCHITECTURE, ASSETS, DIALOGUE, KNOWN_GAPS
 - [ ] Final report
+
+## Update: combat, cheats, story arc 2, Hindi, extras
+- Combat (`combat/`): health, melee, wanted stars 0-5, BUSTED / WASTED respawns, night goons.
+- Cheats (`game/cheats.ts`): 15 original codes typed after the backtick key.
+- Mission log (key 1) and arc 2 "Raater Shohor" (14 missions, two protagonists).
+- Hindi conversation language and UI language; Hindi TTS voice when available.
+- Photo postcard, Puja night event, daily challenge, pandals you can walk into, guide card.
+- 789 tests, tsc and eslint clean at the time of writing.

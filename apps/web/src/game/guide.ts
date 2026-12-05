@@ -5,7 +5,7 @@
  */
 import { PANDAL_SITES } from '../world/pandalSites';
 
-export type TargetKind = 'none' | 'vehicle' | 'npc' | 'stall' | 'pandal' | 'mission';
+export type TargetKind = 'none' | 'vehicle' | 'npc' | 'stall' | 'pandal' | 'mission' | 'tracked';
 
 export interface GuideState {
   /** Metres walked or run on foot. */

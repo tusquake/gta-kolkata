@@ -1,0 +1,153 @@
+#mission-log {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 10, 16, 0.7);
+  z-index: 47;
+}
+#mission-log[hidden] {
+  display: none;
+}
+#mission-log .card {
+  width: min(680px, 96vw);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #151a26;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f1e8;
+  -webkit-overflow-scrolling: touch;
+}
+#mission-log h3 {
+  margin: 0;
+  color: #f7c600;
+  font-size: 22px;
+}
+#mission-log .ml-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#mission-log .ml-pct {
+  font-size: 13px;
+  opacity: 0.85;
+  margin: 4px 0 6px;
+}
+#mission-log .ml-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #2a3350;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+#mission-log .ml-bar > i {
+  display: block;
+  height: 100%;
+  background: #7dffb2;
+}
+#mission-log .ml-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 10px;
+  font-size: 13px;
+}
+#mission-log button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #2a3350;
+  color: #f4f1e8;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#mission-log button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#mission-log button.primary,
+#mission-log button.ml-on {
+  background: #f7c600;
+  color: #1b1b1b;
+}
+#mission-log details {
+  margin: 8px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: #1b2133;
+}
+#mission-log summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+#mission-log summary small {
+  display: block;
+  font-weight: 400;
+  opacity: 0.7;
+  font-size: 11px;
+}
+#mission-log .ml-item {
+  padding: 8px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+#mission-log .ml-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#mission-log .ml-title {
+  font-weight: 700;
+}
+#mission-log .ml-title small {
+  font-weight: 400;
+  opacity: 0.7;
+  margin-left: 6px;
+}
+#mission-log .ml-blurb {
+  font-size: 13px;
+  opacity: 0.85;
+  margin: 3px 0;
+}
+#mission-log .ml-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+#mission-log .ml-status {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #2a3350;
+}
+#mission-log .ml-status.available {
+  background: #2d5a3d;
+}
+#mission-log .ml-status.active {
+  background: #7a5c00;
+}
+#mission-log .ml-status.done {
+  background: #2f5f8a;
+}
+#mission-log .ml-status.locked {
+  background: #4a2f36;
+}
+#mission-log .ml-lock {
+  opacity: 0.8;
+  font-style: italic;
+}
+#mission-log .ml-tag {
+  opacity: 0.85;
+}

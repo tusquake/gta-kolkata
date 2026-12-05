@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { DialogueUi } from '../dialogue/dialogueUi';
+import type { ConversationLanguage } from '../dialogue/language';
 import { DialogueSystem } from '../dialogue/picker';
 import { loadDialogues, type DialogueLine } from '../dialogue/types';
 import { generateVariants } from '../dialogue/variants';
@@ -15,9 +16,18 @@ export class DialogueDirector {
   /** Called with every line that is actually shown (the phrasebook listens here). */
   onLine: ((line: DialogueLine) => void) | null = null;
   /** Called to voice a line; distance is metres from the camera to the speaker. */
-  onSpeak: ((line: DialogueLine, distance: number) => void) | null = null;
+  onSpeak: ((line: DialogueLine, distance: number, lang: ConversationLanguage) => void) | null =
+    null;
 
   constructor(private readonly camera: THREE.PerspectiveCamera) {}
+
+  /** Language characters converse in (Settings: Conversation language). */
+  get language(): ConversationLanguage {
+    return this.ui.language;
+  }
+  set language(lang: ConversationLanguage) {
+    this.ui.language = lang;
+  }
 
   /** Returns the line that was shown, or null when cooling down / no line for that context. */
   say(
@@ -30,8 +40,9 @@ export class DialogueDirector {
     this.onLine?.(line);
     if (opts.subtitle !== false) this.ui.subtitle(line);
     const where = anchor?.position();
-    if (where) this.onSpeak?.(line, where.distanceTo(this.camera.position));
-    else if (context.startsWith('mission-') || context.startsWith('taxi-')) this.onSpeak?.(line, 2);
+    if (where) this.onSpeak?.(line, where.distanceTo(this.camera.position), this.language);
+    else if (context.startsWith('mission-') || context.startsWith('taxi-'))
+      this.onSpeak?.(line, 2, this.language);
     if (anchor) {
       this.ui.bubble(anchor.id, line, () => {
         const p = anchor.position();

@@ -1,5 +1,7 @@
 // Types and typed loader for the dialogue data (dialogues.json).
 import data from './dialogues.json';
+import hindi from './dialoguesHi.json';
+import { attachHindi, type HindiEntry } from './language';
 
 export type DialogueCategory =
   | 'greeting'
@@ -98,6 +100,10 @@ export interface DialogueLine {
   category: DialogueCategory;
   bengaliScript: string;
   romanised: string;
+  /** Hindi (Devanagari) version, when one exists. Use lineText() to pick by language. */
+  hindiScript?: string;
+  /** Hindi in Latin letters. */
+  hindiRomanised?: string;
   englishMeaning: string;
   context: DialogueContext;
   /** Optional character who says the line, e.g. 'thakuma', 'taxi-dada', 'tram-conductor'. */
@@ -106,7 +112,7 @@ export interface DialogueLine {
   reviewed: boolean;
 }
 
-/** Returns all bundled dialogue lines. */
+/** Returns all bundled dialogue lines (with Hindi versions attached). */
 export function loadDialogues(): DialogueLine[] {
-  return data as DialogueLine[];
+  return attachHindi(data as DialogueLine[], hindi as Record<string, HindiEntry>);
 }

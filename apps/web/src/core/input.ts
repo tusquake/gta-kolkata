@@ -19,8 +19,18 @@ export class Input {
     });
     // Fallback when the browser refuses pointer lock: drag with the mouse to look around.
     let dragging = false;
-    canvas.addEventListener('mousedown', () => (dragging = true));
-    window.addEventListener('mouseup', () => (dragging = false));
+    canvas.addEventListener('mousedown', (e) => {
+      dragging = true;
+      if (e.button === 0) {
+        // Left click doubles as the punch button ('Mouse0'; combat/combatHub.ts).
+        this.pressedThisFrame.add('Mouse0');
+        this.down.add('Mouse0');
+      }
+    });
+    window.addEventListener('mouseup', () => {
+      dragging = false;
+      this.down.delete('Mouse0');
+    });
     document.addEventListener('mousemove', (e) => {
       if (document.pointerLockElement !== this.canvas && !dragging) return;
       this.lookX += e.movementX;
@@ -59,6 +69,11 @@ export class Input {
   /** Marks a key press as handled so nothing else reacts to it this frame. */
   consume(code: string): void {
     this.pressedThisFrame.delete(code);
+  }
+
+  /** Re-delivers a key press that was held back (it counts as pressed this frame). */
+  inject(code: string): void {
+    this.pressedThisFrame.add(code);
   }
 
   /** Mouse movement since the last call. */

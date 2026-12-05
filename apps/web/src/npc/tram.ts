@@ -6,6 +6,9 @@ const LINE_Z = 190; // along Park Street
 const X_MIN = 80;
 const X_MAX = 420;
 const STOPS = [130, 250, 370];
+/** Tram stop positions (x) and the line's z, for teleports and hints. */
+export const TRAM_STOPS: readonly number[] = STOPS;
+export const TRAM_LINE_Z = LINE_Z;
 const CRUISE = 9;
 const LENGTH = 13;
 

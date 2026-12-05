@@ -1,4 +1,5 @@
 import { registerMissionName } from '../i18n/missionNames';
+import { NIGHT_MISSIONS } from '../story/nightCity';
 import { STORY_MISSIONS } from '../story/story';
 import { gather, go, happen, ring } from './build';
 import { MISSIONS } from './defs';
@@ -532,8 +533,13 @@ export const EXTRA_MISSIONS: MissionDef[] = [
   ),
 ];
 
-/** Every mission in the game: the original five, the extras, then the story chain. */
-export const ALL_MISSIONS: MissionDef[] = [...MISSIONS, ...EXTRA_MISSIONS, ...STORY_MISSIONS];
+/** Every mission in the game: the original five, the extras, the story chain, then Raater Shohor. */
+export const ALL_MISSIONS: MissionDef[] = [
+  ...MISSIONS,
+  ...EXTRA_MISSIONS,
+  ...STORY_MISSIONS,
+  ...NIGHT_MISSIONS,
+];
 
 for (const m of EXTRA_MISSIONS) {
   const n = NAMES[m.id];

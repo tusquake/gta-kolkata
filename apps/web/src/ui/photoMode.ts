@@ -41,6 +41,8 @@ export class PhotoMode {
   private readonly label = document.createElement('div');
   private index = 0;
   private active = false;
+  /** The last captured frame with the filter but without the border (for postcards). */
+  lastFrame: HTMLCanvasElement | null = null;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.frame.id = 'photo-frame';
@@ -102,6 +104,10 @@ export class PhotoMode {
       g.filter = this.filter.css;
       g.drawImage(this.canvas, 0, 0);
       g.filter = 'none';
+      this.lastFrame = document.createElement('canvas');
+      this.lastFrame.width = out.width;
+      this.lastFrame.height = out.height;
+      this.lastFrame.getContext('2d')?.drawImage(out, 0, 0);
       const w = out.width;
       const h = out.height;
       const b = Math.round(Math.min(w, h) * 0.02);

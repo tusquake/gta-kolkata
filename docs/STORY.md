@@ -69,3 +69,46 @@ event steps already satisfied earlier in the same mission stay satisfied.
 | `FRAGILE_BROKEN` | `fragile:broken` | fragile cargo hit (fails idol missions) |
 
 `isKnownEvent(str)` validates a string against these shapes.
+
+## Arc 2: Raater Shohor (রাতের শহর, "Night City")
+
+A duo crime-drama at cartoon scale: no violence, no weapons, no places of worship. The player
+alternates between two original protagonists, **Rudra** (street-smart Howrah taxi driver) and
+**Mithu** (ex-college-fest organiser turned fixer). 14 missions (`night-<slug>`) in 4 chapters,
+chained with `requires`, each tagged `protagonist` (`MissionDef.protagonist`, `arc`, `arcChapter`;
+`chapter` is left unset so arc 1 logic is untouched). **Gate:** the first mission requires
+`story-mishti` (chapter 2 of Ghore Pherar Golpo).
+
+| chapter | missions (who) |
+|---------|----------------|
+| 1 Night Falls (`raat-nameh`) | The Last Fare (R), Fest Crew Reunion (M), Parcel Before Midnight (R) |
+| 2 The Fake Antique (`nakli-jinish`) | A Very Old Hookah (M), The Wrong Passenger (R, tail), Dust and Clues (M), Swap at Midnight (R) |
+| 3 The Ticket Ring (`tikit-chakkar`) | Passes at Nandan (M), Printer's Lane (R), The Queue (M), Haldar on the Heels (R, tail) |
+| 4 The Depot Job (`depot-raat`) | Casing the Depot (M), The Depot Job (R), Sunrise at Princep Ghat (M) |
+
+Rewards rise from 300 to 1500. Finishing `NIGHT_FINALE_ID` unlocks the achievement
+`raater-shohor-complete` ("Raater Raja"). Chase steps start the runaway-auto `ChaseTarget` (game
+hook in `onStepDone`); go to Park Street first, as in Runaway Auto.
+
+Code: `story/nightCity.ts` (`NIGHT_MISSIONS`, `NIGHT_CHAPTERS`, `NIGHT_NPCS`,
+`currentNightChapter`), `story/protagonists.ts` (`PROTAGONISTS`, `ProtagonistState`).
+
+**Protagonists.** Starting a tagged mission dresses the player as that character
+(`CharacterModel.applyLook`) and shows a badge (`ui/storyHud.ts`). From the Mission Log a "Play as"
+button switches character and teleports to their home (Rudra: Howrah Station, Mithu: Coffee House),
+only when no mission is active.
+
+**Cast** (new `StoryNpcs` entries, shown only in their chapters via `setNightChapter`, chat lines in
+`dialogues.json` as `chat-<speaker>`, `reviewed: false`): `bhola`, `munni-didi`, `lahiri-babu`,
+`montu`, `depot-babu`, `daroga-haldar`, `shyamal-babu`.
+
+## Mission Log (key `1`, also a "Missions" button in the pause menu)
+
+`ui/missionLogPanel.ts` over the pure model in `story/missionLog.ts` (`buildMissionLog`,
+`lockReason`, `trackedWaypoint`). Groups: Arc 1 in four parts of four chapters, Arc 2 per chapter,
+then side missions by category. Each entry shows the bilingual title, blurb, reward, status
+(Locked with reason / Available / In progress / Done) and a Track button; the header shows overall
+completion. Nothing new is persisted (it reads `MissionRunner.completed`). Tracking sets
+`Game.trackMission(id)`: a minimap flag, a top-centre distance/arrow readout and the guide target
+kind `tracked` (`TargetKind` in `game/guide.ts`). The waypoint follows the live objective while the
+mission runs, otherwise its start.

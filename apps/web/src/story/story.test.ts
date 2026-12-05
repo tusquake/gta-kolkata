@@ -56,7 +56,7 @@ describe('story npcs', () => {
 
   it('builds figures, finds the nearest and respects chapter visibility', () => {
     const npcs = new StoryNpcs();
-    expect(npcs.group.children).toHaveLength(8);
+    expect(npcs.group.children).toHaveLength(STORY_NPCS.length);
     const thakuma = npcById('thakuma')!;
     expect(npcs.nearest({ x: thakuma.home.x + 1, z: thakuma.home.z }, 5)?.id).toBe('thakuma');
     expect(npcs.nearest({ x: 0, z: -400 }, 2)).toBeNull();

@@ -139,15 +139,34 @@ export function playMurmur(
   return end;
 }
 
-/** First installed Bengali browser voice, if any. */
-export function bengaliVoice(): SpeechSynthesisVoice | null {
-  if (typeof speechSynthesis === 'undefined') return null;
-  return speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith('bn')) ?? null;
+/** Picks the first voice whose BCP-47 tag starts with `lang` ('bn' or 'hi'). Pure for testing. */
+export function pickVoice<T extends { lang: string }>(
+  voices: readonly T[],
+  lang: string,
+): T | null {
+  const prefix = lang.toLowerCase();
+  return voices.find((v) => v.lang.toLowerCase().replace('_', '-').startsWith(prefix)) ?? null;
 }
 
-/** Reads the Bengali script aloud with a native voice. Returns false when none is installed. */
-export function speakNative(text: string, profile: VoiceProfile, volume: number): boolean {
-  const v = bengaliVoice();
+/** First installed browser voice for the language ('bn' or 'hi'), if any. */
+export function nativeVoice(lang: 'bn' | 'hi'): SpeechSynthesisVoice | null {
+  if (typeof speechSynthesis === 'undefined') return null;
+  return pickVoice(speechSynthesis.getVoices(), lang);
+}
+
+/** First installed Bengali browser voice, if any. */
+export function bengaliVoice(): SpeechSynthesisVoice | null {
+  return nativeVoice('bn');
+}
+
+/** Reads the native-script line aloud (Bengali or Hindi voice). Returns false when none is installed. */
+export function speakNative(
+  text: string,
+  profile: VoiceProfile,
+  volume: number,
+  lang: 'bn' | 'hi' = 'bn',
+): boolean {
+  const v = nativeVoice(lang);
   if (!v || volume <= 0.02) return false;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);

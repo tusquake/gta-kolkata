@@ -1,0 +1,33 @@
+#story-hud {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+  z-index: 20;
+  font-size: 12px;
+  color: #f4f1e8;
+}
+#story-hud[hidden] {
+  display: none;
+}
+#story-hud .sh-pill {
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(12, 16, 26, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  white-space: nowrap;
+}
+#story-hud .sh-who {
+  border-color: var(--sh-colour, #f7c600);
+  color: var(--sh-colour, #f7c600);
+  font-weight: 700;
+}
+#story-hud .sh-arrow {
+  display: inline-block;
+  margin-right: 4px;
+  color: #7dffb2;
+}
